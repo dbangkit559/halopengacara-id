@@ -1,0 +1,10 @@
+
+{
+  "name": "Halopengacara.id - Pusat Literasi & Edukasi Hukum",
+  "description": "Pusat literasi dan edukasi hukum Indonesia: artikel hukum, pustaka istilah, dan alat analisis AI untuk memahami hak dan kewajiban Anda.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone",
+    "geolocation"
+  ]
+}

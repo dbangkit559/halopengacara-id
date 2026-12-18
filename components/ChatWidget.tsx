@@ -1,0 +1,452 @@
+
+import React, { useState, useRef, useEffect } from 'react';
+import { X, Send, Bot, Minimize2, Sparkles, User, RefreshCw, Clock, Menu, FileText, Scale, Building2, Users, Heart, Briefcase, Home, HelpCircle, BookOpen, Search, ChevronRight } from 'lucide-react';
+import { getLegalAdvice, resetChatSession } from '../services/geminiService';
+import { ChatMessage, Lawyer } from '../types';
+import Markdown from './Markdown';
+import { useLanguage } from '../contexts/LanguageContext';
+
+interface ChatWidgetProps {
+  isOpen?: boolean;
+  setIsOpen?: (open: boolean) => void;
+  initialContext?: Lawyer | null;
+  onContextClear?: () => void;
+}
+
+const ChatWidget: React.FC<ChatWidgetProps> = ({
+  isOpen: controlledOpen,
+  setIsOpen: setControlledOpen,
+  initialContext,
+  onContextClear
+}) => {
+  const { language, t } = useLanguage();
+
+  const [internalOpen, setInternalOpen] = useState(false);
+  const isOpen = controlledOpen !== undefined ? controlledOpen : internalOpen;
+  const setIsOpen = (val: boolean) => {
+    if (setControlledOpen) setControlledOpen(val);
+    setInternalOpen(val);
+  };
+
+  const [messages, setMessages] = useState<ChatMessage[]>([]);
+  const [inputText, setInputText] = useState('');
+  const [isLoading, setIsLoading] = useState(false);
+  const [showMenu, setShowMenu] = useState(false);
+  const [activeMenuType, setActiveMenuType] = useState<'main' | 'categories' | 'help'>('main');
+  const messagesEndRef = useRef<HTMLDivElement>(null);
+  const inputRef = useRef<HTMLTextAreaElement>(null);
+  const scrollContainerRef = useRef<HTMLDivElement>(null);
+
+  // Re-create welcome message when language changes
+  useEffect(() => {
+    setMessages([{
+      id: 'welcome-' + language,
+      role: 'model',
+      text: t('chat.welcome'),
+      timestamp: new Date()
+    }]);
+    resetChatSession();
+  }, [language]);
+
+  const QUICK_PROMPTS = [
+    t('chat.prompt1'),
+    t('chat.prompt2'),
+    t('chat.prompt3'),
+    t('chat.prompt4'),
+  ];
+
+  const LEGAL_CATEGORIES = [
+    { icon: Scale, label: t('chat.hukumPidana'), prompt: t('chat.prompt1'), color: 'text-red-600' },
+    { icon: FileText, label: t('chat.hukumPerdata'), prompt: t('chat.prompt2'), color: 'text-blue-600' },
+    { icon: Briefcase, label: t('chat.hukumBisnis'), prompt: t('chat.prompt3'), color: 'text-purple-600' },
+    { icon: Building2, label: t('chat.hukumProperti'), prompt: t('chat.prompt4'), color: 'text-green-600' },
+    { icon: Users, label: t('chat.hukumKeluarga'), prompt: t('chat.prompt1'), color: 'text-pink-600' },
+    { icon: Heart, label: t('chat.hukumKesehatan'), prompt: t('chat.prompt2'), color: 'text-teal-600' },
+  ];
+
+  const HELP_MENU = [
+    { icon: Search, label: t('chat.cariPengacara'), action: 'search_lawyer' },
+    { icon: BookOpen, label: t('chat.bacaArtikel'), action: 'read_articles' },
+    { icon: HelpCircle, label: t('chat.caraMenggunakan'), action: 'how_to_use' },
+    { icon: Home, label: t('chat.kembaliBeanda'), action: 'go_home' },
+  ];
+
+  const scrollToBottom = () => {
+    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+  };
+
+  useEffect(() => { scrollToBottom(); }, [messages, isLoading]);
+
+  useEffect(() => {
+    if (isOpen && initialContext) {
+      const contextPrompt = language === 'zh'
+        ? `我正在查看${initialContext.name}的资料。您能推荐类似的律师或分析${initialContext.specialization.join('、')}在${initialContext.location}地区的法律需求吗？`
+        : language === 'en'
+          ? `I'm viewing the profile of ${initialContext.name}. Can you recommend similar lawyers or analyze the legal needs for ${initialContext.specialization.join(', ')} specialization in ${initialContext.location}?`
+          : `Saya sedang melihat profil ${initialContext.name}. Bisakah Anda memberikan saran pengacara serupa atau analisis mengenai kebutuhan hukum spesialisasi ${initialContext.specialization.join(', ')} di area ${initialContext.location}?`;
+      handleSend(contextPrompt);
+      if (onContextClear) onContextClear();
+    }
+    if (isOpen) {
+      setTimeout(() => {
+        scrollToBottom();
+        inputRef.current?.focus();
+      }, 100);
+    }
+  }, [isOpen, initialContext]);
+
+  const handleSend = async (text: string = inputText) => {
+    if (!text.trim() || isLoading) return;
+
+    const userMsg: ChatMessage = {
+      id: Date.now().toString(),
+      role: 'user',
+      text: text,
+      timestamp: new Date()
+    };
+
+    setMessages(prev => [...prev, userMsg]);
+    setInputText('');
+    setIsLoading(true);
+    setShowMenu(false);
+
+    try {
+      const responseText = await getLegalAdvice(text, language);
+      const aiMsg: ChatMessage = {
+        id: (Date.now() + 1).toString(),
+        role: 'model',
+        text: responseText,
+        timestamp: new Date()
+      };
+      setMessages(prev => [...prev, aiMsg]);
+    } catch (error) {
+      console.error(error);
+      setMessages(prev => [...prev, {
+        id: Date.now().toString(),
+        role: 'model',
+        text: t('chat.errorMsg'),
+        timestamp: new Date()
+      }]);
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const handleReset = () => {
+    setMessages([{
+      id: 'reset-' + Date.now(),
+      role: 'model',
+      text: t('chat.sessionReset'),
+      timestamp: new Date()
+    }]);
+    resetChatSession();
+    setShowMenu(false);
+  };
+
+  const handleCategorySelect = (prompt: string) => {
+    handleSend(prompt);
+    setShowMenu(false);
+  };
+
+  const handleMenuAction = (action: string) => {
+    setShowMenu(false);
+    switch (action) {
+      case 'search_lawyer':
+        handleSend(language === 'zh' ? '我想找到适合我需求的律师' : language === 'en' ? 'I want to find a lawyer suited to my needs' : 'Saya ingin mencari pengacara yang sesuai dengan kebutuhan saya');
+        break;
+      case 'read_articles':
+        window.location.href = '/articles';
+        break;
+      case 'how_to_use':
+        handleSend(language === 'zh' ? '如何使用Halopengacara.id的服务？' : language === 'en' ? 'How do I use Halopengacara.id services?' : 'Bagaimana cara menggunakan layanan Halopengacara.id?');
+        break;
+      case 'go_home':
+        window.location.href = '/';
+        break;
+    }
+  };
+
+  const toggleMenu = () => {
+    setShowMenu(!showMenu);
+    setActiveMenuType('main');
+  };
+
+  return (
+    <div className="fixed bottom-6 right-6 z-50 flex flex-col items-end font-sans">
+      {isOpen && (
+        <div className="bg-white w-[90vw] md:w-[400px] h-[600px] max-h-[80vh] rounded-2xl shadow-2xl flex flex-col border border-slate-200 mb-4 overflow-hidden animate-fade-in-up origin-bottom-right transition-all">
+          {/* Header */}
+          <div className="bg-navy-900 p-4 flex justify-between items-center text-white shadow-md z-10 shrink-0">
+            <div className="flex items-center gap-3">
+              <div className="bg-white/10 p-2 rounded-xl backdrop-blur-sm border border-white/10">
+                <Bot size={20} className="text-gold-400" />
+              </div>
+              <div>
+                <h3 className="font-bold text-sm tracking-wide">{t('chat.title')}</h3>
+                <div className="flex items-center gap-1.5">
+                  <span className={`w-1.5 h-1.5 rounded-full transition-all duration-300 ${isLoading ? 'bg-gold-400 animate-bounce' : 'bg-green-400 animate-pulse shadow-[0_0_8px_rgba(74,222,128,0.5)]'}`}></span>
+                  <span className="text-[10px] text-slate-300 font-black tracking-widest uppercase transition-all">
+                    {isLoading ? t('chat.typing') : t('chat.online')}
+                  </span>
+                </div>
+              </div>
+            </div>
+            <div className="flex gap-1">
+              <button
+                onClick={toggleMenu}
+                className={`hover:bg-white/10 p-2 rounded-lg transition-colors ${showMenu ? 'bg-white/20 text-gold-400' : 'text-slate-300 hover:text-white'}`}
+                title="Menu"
+              >
+                <Menu size={18} />
+              </button>
+              <button onClick={handleReset} className="hover:bg-white/10 p-2 rounded-lg text-slate-300 hover:text-white transition-colors" title={t('chat.resetSesi')}>
+                <RefreshCw size={18} />
+              </button>
+              <button onClick={() => setIsOpen(false)} className="hover:bg-white/10 p-2 rounded-lg text-slate-300 hover:text-white transition-colors">
+                <Minimize2 size={20} />
+              </button>
+            </div>
+          </div>
+
+          {/* Messages Area */}
+          <div
+            ref={scrollContainerRef}
+            className="flex-1 overflow-y-auto p-4 bg-slate-50 space-y-6 scroll-smooth relative"
+          >
+            {/* Menu Overlay */}
+            {showMenu && (
+              <div className="absolute inset-0 bg-white z-20 p-4 overflow-y-auto animate-slide-in-right">
+                <div className="flex items-center justify-between mb-4 pb-3 border-b border-slate-200">
+                  <div className="flex items-center gap-2">
+                    {activeMenuType !== 'main' && (
+                      <button
+                        onClick={() => setActiveMenuType('main')}
+                        className="p-1 hover:bg-slate-100 rounded-lg transition-colors"
+                      >
+                        <ChevronRight size={18} className="rotate-180 text-slate-600" />
+                      </button>
+                    )}
+                    <h3 className="font-bold text-navy-900">
+                      {activeMenuType === 'main' && t('chat.menuUtama')}
+                      {activeMenuType === 'categories' && t('chat.kategoriHukum')}
+                      {activeMenuType === 'help' && t('chat.bantuan')}
+                    </h3>
+                  </div>
+                  <button onClick={() => setShowMenu(false)} className="p-2 hover:bg-slate-100 rounded-lg transition-colors">
+                    <X size={18} className="text-slate-600" />
+                  </button>
+                </div>
+
+                {/* Main Menu */}
+                {activeMenuType === 'main' && (
+                  <div className="space-y-3">
+                    <button
+                      onClick={() => setActiveMenuType('categories')}
+                      className="w-full flex items-center justify-between p-4 bg-gradient-to-r from-navy-50 to-navy-100 hover:from-navy-100 hover:to-navy-200 rounded-xl transition-all group border border-navy-200"
+                    >
+                      <div className="flex items-center gap-3">
+                        <div className="p-2 bg-navy-900 rounded-lg">
+                          <Scale size={20} className="text-gold-400" />
+                        </div>
+                        <div className="text-left">
+                          <p className="font-semibold text-navy-900">{t('chat.kategoriHukum')}</p>
+                          <p className="text-xs text-slate-600">{t('chat.pilihBidang')}</p>
+                        </div>
+                      </div>
+                      <ChevronRight size={18} className="text-slate-400 group-hover:text-navy-900 transition-colors" />
+                    </button>
+
+                    <button
+                      onClick={() => setActiveMenuType('help')}
+                      className="w-full flex items-center justify-between p-4 bg-gradient-to-r from-gold-50 to-gold-100 hover:from-gold-100 hover:to-gold-200 rounded-xl transition-all group border border-gold-200"
+                    >
+                      <div className="flex items-center gap-3">
+                        <div className="p-2 bg-gold-600 rounded-lg">
+                          <HelpCircle size={20} className="text-white" />
+                        </div>
+                        <div className="text-left">
+                          <p className="font-semibold text-navy-900">{t('chat.bantuan')} & Navigasi</p>
+                          <p className="text-xs text-slate-600">{t('chat.aksescepat')}</p>
+                        </div>
+                      </div>
+                      <ChevronRight size={18} className="text-slate-400 group-hover:text-gold-700 transition-colors" />
+                    </button>
+                  </div>
+                )}
+
+                {/* Categories Menu */}
+                {activeMenuType === 'categories' && (
+                  <div className="space-y-2">
+                    {LEGAL_CATEGORIES.map((category, idx) => {
+                      const Icon = category.icon;
+                      return (
+                        <button
+                          key={idx}
+                          onClick={() => handleCategorySelect(category.prompt)}
+                          className="w-full flex items-center gap-3 p-3 bg-white hover:bg-slate-50 rounded-xl transition-all border border-slate-200 hover:border-slate-300 hover:shadow-md group"
+                        >
+                          <div className="p-2 bg-slate-50 rounded-lg group-hover:scale-110 transition-transform">
+                            <Icon size={20} className={category.color} />
+                          </div>
+                          <div className="text-left flex-1">
+                            <p className="font-semibold text-slate-800">{category.label}</p>
+                          </div>
+                          <ChevronRight size={16} className="text-slate-400 group-hover:text-slate-600" />
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
+
+                {/* Help Menu */}
+                {activeMenuType === 'help' && (
+                  <div className="space-y-2">
+                    {HELP_MENU.map((item, idx) => {
+                      const Icon = item.icon;
+                      return (
+                        <button
+                          key={idx}
+                          onClick={() => handleMenuAction(item.action)}
+                          className="w-full flex items-center gap-3 p-3 bg-white hover:bg-slate-50 rounded-xl transition-all border border-slate-200 hover:border-slate-300 hover:shadow-md group"
+                        >
+                          <div className="p-2 bg-slate-50 rounded-lg group-hover:scale-110 transition-transform">
+                            <Icon size={20} className="text-navy-900" />
+                          </div>
+                          <div className="text-left flex-1">
+                            <p className="font-semibold text-slate-800">{item.label}</p>
+                          </div>
+                          <ChevronRight size={16} className="text-slate-400 group-hover:text-slate-600" />
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
+            )}
+
+            {/* Chat Messages */}
+            {messages.map((msg) => (
+              <div
+                key={msg.id}
+                className={`flex ${msg.role === 'user' ? 'justify-end' : 'justify-start items-end gap-2'}`}
+              >
+                {msg.role === 'model' && (
+                  <div className="w-8 h-8 rounded-full bg-navy-100 border border-navy-200 flex items-center justify-center flex-shrink-0 mb-1 shadow-sm">
+                    <Bot size={14} className="text-navy-900" />
+                  </div>
+                )}
+                <div
+                  className={`max-w-[85%] rounded-2xl p-4 text-sm leading-relaxed shadow-sm transition-all ${msg.role === 'user'
+                    ? 'bg-navy-900 text-white rounded-br-none'
+                    : 'bg-white text-slate-700 border border-slate-100 rounded-bl-none'
+                    }`}
+                >
+                  <Markdown content={msg.text} className={msg.role === 'user' ? 'text-white prose-invert' : ''} />
+                  <span className={`text-[10px] mt-2 block opacity-70 ${msg.role === 'user' ? 'text-slate-300 text-right' : 'text-slate-400'}`}>
+                    {msg.timestamp.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                  </span>
+                </div>
+                {msg.role === 'user' && (
+                  <div className="w-8 h-8 rounded-full bg-gold-100 border border-gold-200 flex items-center justify-center flex-shrink-0 mb-1 shadow-sm">
+                    <User size={14} className="text-gold-700" />
+                  </div>
+                )}
+              </div>
+            ))}
+
+            {isLoading && (
+              <div className="flex justify-start items-end gap-2 animate-fade-in">
+                <div className="w-8 h-8 rounded-full bg-navy-100 flex items-center justify-center flex-shrink-0 mb-1 border border-navy-200">
+                  <Bot size={14} className="text-navy-900" />
+                </div>
+                <div className="flex flex-col gap-1.5">
+                  <div className="bg-white rounded-2xl rounded-bl-none p-4 shadow-sm border border-slate-100 flex items-center gap-1.5 h-[48px] w-fit">
+                    <div className="flex gap-1">
+                      <span className="w-1.5 h-1.5 bg-gold-500 rounded-full animate-bounce [animation-delay:-0.3s]"></span>
+                      <span className="w-1.5 h-1.5 bg-gold-500 rounded-full animate-bounce [animation-delay:-0.15s]"></span>
+                      <span className="w-1.5 h-1.5 bg-gold-500 rounded-full animate-bounce"></span>
+                    </div>
+                  </div>
+                  <span className="text-[9px] font-black text-slate-400 uppercase tracking-widest ml-1 italic">{t('chat.aiTyping')}</span>
+                </div>
+              </div>
+            )}
+            <div ref={messagesEndRef} className="h-1" />
+          </div>
+
+          {/* Input Area */}
+          <div className="p-4 bg-white border-t border-slate-100 relative shrink-0">
+            {!isLoading && messages.length < 5 && (
+              <div className="flex gap-2 overflow-x-auto pb-3 scrollbar-hide mb-1 mask-linear-fade">
+                {QUICK_PROMPTS.map((prompt, idx) => (
+                  <button
+                    key={idx}
+                    onClick={() => handleSend(prompt)}
+                    className="whitespace-nowrap px-3 py-1.5 bg-slate-50 hover:bg-gold-50 text-slate-600 hover:text-gold-700 border border-slate-200 hover:border-gold-300 rounded-full text-xs font-medium transition-all"
+                  >
+                    {prompt}
+                  </button>
+                ))}
+              </div>
+            )}
+
+            <div className="flex gap-2 items-end bg-slate-50 rounded-xl p-2 border border-slate-200 focus-within:ring-2 focus-within:ring-gold-400/20 focus-within:border-gold-400 transition-all shadow-inner">
+              <textarea
+                ref={inputRef}
+                value={inputText}
+                onChange={(e) => setInputText(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' && !e.shiftKey) {
+                    e.preventDefault();
+                    handleSend();
+                  }
+                }}
+                placeholder={t('chat.placeholder')}
+                className="flex-1 bg-transparent p-2 text-sm text-slate-700 outline-none placeholder:text-slate-400 resize-none max-h-24 min-h-[44px]"
+                disabled={isLoading}
+                rows={1}
+              />
+              <button
+                onClick={() => handleSend()}
+                disabled={!inputText.trim() || isLoading}
+                className="p-2.5 bg-navy-900 text-white rounded-lg hover:bg-gold-500 disabled:opacity-50 disabled:cursor-not-allowed transition-all shadow-md active:scale-95 mb-[1px]"
+              >
+                <Send size={18} />
+              </button>
+            </div>
+            <div className="flex flex-col items-center justify-center gap-1 mt-2">
+              <div className="flex items-center gap-1.5 opacity-60">
+                <Sparkles size={10} className="text-gold-500" />
+                <p className="text-[10px] text-center text-slate-500">{t('chat.footnote')}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Floating Button */}
+      {!isOpen && (
+        <button
+          onClick={() => setIsOpen(true)}
+          className="group flex items-center gap-3 bg-navy-900 hover:bg-navy-800 text-white pl-4 pr-6 py-4 rounded-full shadow-2xl hover:shadow-gold-500/20 hover:-translate-y-1 transition-all duration-300 border border-white/10"
+        >
+          <div className="relative">
+            <div className="bg-gradient-to-br from-gold-400 to-gold-600 p-2.5 rounded-full shadow-inner">
+              <Bot size={24} className="text-white" />
+            </div>
+            <span className="absolute top-0 right-0 flex h-3 w-3">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+              <span className="relative inline-flex rounded-full h-3 w-3 bg-green-500 border-2 border-navy-900"></span>
+            </span>
+          </div>
+          <div className="flex flex-col items-start">
+            <span className="font-bold text-sm tracking-wide">{t('chat.konsultasiAI')}</span>
+            <span className="text-xs text-slate-300 group-hover:text-gold-300 transition-colors">{t('chat.bantuanHukum')}</span>
+          </div>
+        </button>
+      )}
+    </div>
+  );
+};
+
+export default ChatWidget;

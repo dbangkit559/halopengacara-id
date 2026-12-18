@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Halopengacara.id | Pusat Literasi & Edukasi Hukum Indonesia</title>
+  <meta name="description" content="Halopengacara.id adalah pusat literasi dan edukasi hukum Indonesia: artikel hukum yang mudah dipahami, pustaka istilah hukum, dan alat bantu AI untuk memahami persoalan hukum Anda." />
+  <meta name="keywords" content="literasi hukum, edukasi hukum, belajar hukum, istilah hukum, hak dan kewajiban, hukum Indonesia, AI legal" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Halopengacara.id" />
+  <meta property="og:title" content="Halopengacara.id | Pusat Literasi & Edukasi Hukum Indonesia" />
+  <meta property="og:description" content="Pahami hak dan kewajiban Anda lewat bacaan, pustaka istilah hukum, dan alat analisis AI — sebelum melangkah lebih jauh." />
+  <meta property="og:locale" content="id_ID" />
+  <meta name="theme-color" content="#020617" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@700;900&display=swap"
+    rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Playfair Display', 'serif'],
+          },
+          colors: {
+            navy: {
+              950: '#020617',
+              900: '#0f172a',
+              800: '#1e293b',
+            },
+            gold: {
+              600: '#b45309',
+              500: '#d97706',
+              400: '#f59e0b',
+            }
+          },
+          boxShadow: {
+            'premium': '0 25px 50px -12px rgba(15, 23, 42, 0.08)',
+            '3xl': '0 35px 60px -15px rgba(0, 0, 0, 0.3)',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background: #f8fafc;
+      scroll-behavior: smooth;
+      color: #0f172a;
+    }
+
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 10px;
+    }
+
+    .glass-premium {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+
+    .animate-fade-in {
+      animation: fadeIn 0.8s ease-out forwards;
+    }
+
+    .animate-fade-in-up {
+      animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+
+      to {
+        opacity: 1;
+      }
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Markdown Content Styling - Enhanced Readability */
+    .prose-legal {
+      font-size: 0.9375rem;
+      line-height: 1.75;
+      color: #334155;
+    }
+
+    .prose-legal p {
+      margin-bottom: 1.25rem;
+    }
+
+    .prose-legal strong {
+      color: #020617;
+      font-weight: 800;
+    }
+
+    .prose-legal ul {
+      list-style-type: disc;
+      padding-left: 1.5rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .prose-legal ol {
+      list-style-type: decimal;
+      padding-left: 1.5rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .prose-legal li {
+      margin-bottom: 0.5rem;
+    }
+
+    .prose-legal h1,
+    .prose-legal h2,
+    .prose-legal h3 {
+      color: #020617;
+      font-weight: 900;
+      margin-top: 2rem;
+      margin-bottom: 1rem;
+      letter-spacing: -0.025em;
+    }
+
+    .prose-legal h1 {
+      font-size: 1.875rem;
+    }
+
+    .prose-legal h2 {
+      font-size: 1.5rem;
+    }
+
+    .prose-legal h3 {
+      font-size: 1.25rem;
+    }
+  </style>
+</head>
+
+<body class="custom-scrollbar overflow-x-hidden antialiased">
+  <div id="root"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
+
+</html>

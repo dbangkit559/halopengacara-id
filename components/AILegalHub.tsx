@@ -1,0 +1,375 @@
+
+import React, { useState, useRef } from 'react';
+import { auditContract, auditContractFile, getLegalNews, findLegalDocuments } from '../services/geminiService';
+import {
+    FileText, Search, ShieldAlert, CheckCircle,
+    Zap, Loader2, Sparkles, AlertTriangle,
+    ExternalLink, BookOpen, FileCheck, ChevronRight,
+    Upload, Trash2, RefreshCw, FileUp, Scale, Database, Download
+} from 'lucide-react';
+import Markdown from './Markdown';
+import { useLanguage } from '../contexts/LanguageContext';
+
+const AILegalHub: React.FC = () => {
+    const { language, t } = useLanguage();
+
+    const [contractText, setContractText] = useState('');
+    const [uploadedFile, setUploadedFile] = useState<{ name: string, data: string, mime: string } | null>(null);
+    const [auditResult, setAuditResult] = useState<any>(null);
+    const [isAuditing, setIsAuditing] = useState(false);
+    const [newsQuery, setNewsQuery] = useState('');
+    const [newsResult, setNewsResult] = useState<any>(null);
+    const [isSearching, setIsSearching] = useState(false);
+    const [inputType, setInputType] = useState<'text' | 'file'>('text');
+
+    // Document Search State
+    const [docQuery, setDocQuery] = useState('');
+    const [docResults, setDocResults] = useState<any[]>([]);
+    const [isDocSearching, setIsDocSearching] = useState(false);
+    const [hasDocSearched, setHasDocSearched] = useState(false);
+
+    const fileInputRef = useRef<HTMLInputElement>(null);
+
+    const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+        const file = e.target.files?.[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = (event) => {
+                const base64Data = (event.target?.result as string).split(',')[1];
+                setUploadedFile({ name: file.name, data: base64Data, mime: file.type });
+            };
+            reader.readAsDataURL(file);
+        }
+    };
+
+    const handleAudit = async () => {
+        setIsAuditing(true);
+        // Reset previous result
+        setAuditResult(null);
+        try {
+            let result;
+            if (inputType === 'file' && uploadedFile) {
+                result = await auditContractFile(uploadedFile.data, uploadedFile.mime, language);
+            } else if (contractText.trim()) {
+                result = await auditContract(contractText, language);
+            }
+            setAuditResult(result);
+        } catch (e) { console.error(e); }
+        finally { setIsAuditing(false); }
+    };
+
+    const handleSearchNews = async () => {
+        if (!newsQuery.trim()) return;
+        setIsSearching(true);
+        try {
+            const result = await getLegalNews(newsQuery, language);
+            setNewsResult(result);
+        } catch (e) { console.error(e); }
+        finally { setIsSearching(false); }
+    };
+
+    const handleSearchDocs = async () => {
+        if (!docQuery.trim()) return;
+        setIsDocSearching(true);
+        setHasDocSearched(true);
+        try {
+            const result = await findLegalDocuments(docQuery, language);
+            setDocResults(result.documents || []);
+        } catch (e) { console.error(e); }
+        finally { setIsDocSearching(false); }
+    };
+
+    return (
+        <div className="pt-32 pb-24 bg-slate-50 min-h-screen">
+            <div className="max-w-7xl mx-auto px-6">
+
+                {/* Header */}
+                <header className="mb-16 text-center">
+                    <div className="inline-flex items-center gap-3 px-6 py-2 rounded-full bg-navy-900 text-gold-400 text-[10px] font-black uppercase tracking-[0.4em] mb-8 shadow-xl">
+                        <Sparkles size={16} /> {t('hub.title')}
+                    </div>
+                    <h1 className="text-5xl md:text-6xl font-black text-navy-900 tracking-tighter leading-none mb-6">
+                        {t('hub.heading').includes('\\n')
+                            ? t('hub.heading').split('\\n').map((line, i) => <React.Fragment key={i}>{line}{i === 0 && <br />}</React.Fragment>)
+                            : t('hub.heading')
+                        }
+                    </h1>
+                    <p className="text-slate-500 text-xl max-w-2xl mx-auto font-medium">{t('hub.subheading')}</p>
+                </header>
+
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 mb-12">
+
+                    {/* === AI CONTRACT AUDITOR === */}
+                    <div className="bg-white rounded-[4rem] p-12 shadow-premium border border-slate-100 flex flex-col h-fit">
+                        <div className="flex items-center justify-between mb-10">
+                            <div className="flex items-center gap-4">
+                                <div className="p-4 bg-gold-100 text-gold-600 rounded-3xl"><FileCheck size={32} /></div>
+                                <div>
+                                    <h3 className="text-2xl font-black text-navy-900 tracking-tight">{t('hub.auditTitle')}</h3>
+                                    <p className="text-slate-400 text-xs font-bold uppercase tracking-widest mt-1">{t('hub.auditSubtitle')}</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        {/* Input Toggle */}
+                        <div className="flex bg-slate-50 p-1.5 rounded-2xl mb-6">
+                            <button
+                                onClick={() => setInputType('text')}
+                                className={`flex-1 py-3 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all ${inputType === 'text' ? 'bg-navy-900 text-white shadow-lg' : 'text-slate-400'}`}
+                            >
+                                {t('hub.salinTeks')}
+                            </button>
+                            <button
+                                onClick={() => setInputType('file')}
+                                className={`flex-1 py-3 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all ${inputType === 'file' ? 'bg-navy-900 text-white shadow-lg' : 'text-slate-400'}`}
+                            >
+                                {t('hub.unggahFile')}
+                            </button>
+                        </div>
+
+                        {inputType === 'text' ? (
+                            <textarea
+                                value={contractText}
+                                onChange={(e) => setContractText(e.target.value)}
+                                placeholder={t('hub.placeholder')}
+                                className="w-full h-80 p-8 bg-slate-50 border-2 border-slate-100 rounded-[2.5rem] outline-none focus:bg-white focus:border-gold-500 transition-all font-medium text-slate-700 resize-none mb-8 custom-scrollbar"
+                            />
+                        ) : (
+                            <div className="mb-8 h-80">
+                                {!uploadedFile ? (
+                                    <div
+                                        onClick={() => fileInputRef.current?.click()}
+                                        className="w-full h-full border-4 border-dashed border-slate-100 rounded-[2.5rem] flex flex-col items-center justify-center cursor-pointer hover:bg-slate-50 transition-all group"
+                                    >
+                                        <div className="w-20 h-20 bg-slate-50 rounded-[2rem] flex items-center justify-center text-slate-300 group-hover:bg-gold-500 group-hover:text-white transition-all mb-6">
+                                            <FileUp size={40} />
+                                        </div>
+                                        <p className="font-black text-navy-900 uppercase tracking-widest text-xs">{t('hub.pilihFile')}</p>
+                                        <p className="text-slate-400 text-[10px] font-bold mt-2 uppercase">{t('hub.fileFormat')}</p>
+                                        <input type="file" ref={fileInputRef} onChange={handleFileUpload} className="hidden" accept=".png,.jpg,.jpeg,.pdf" />
+                                    </div>
+                                ) : (
+                                    <div className="w-full h-full bg-navy-900 rounded-[2.5rem] p-10 flex flex-col items-center justify-center text-center relative overflow-hidden">
+                                        <div className="absolute top-0 right-0 p-8 opacity-10"><FileText size={120} /></div>
+                                        <CheckCircle size={48} className="text-green-500 mb-6" />
+                                        <h4 className="text-xl font-black text-white mb-2 tracking-tight uppercase">{uploadedFile.name}</h4>
+                                        <p className="text-slate-400 text-[10px] font-black uppercase tracking-widest">{t('hub.siapAudit')}</p>
+                                        <button
+                                            onClick={() => setUploadedFile(null)}
+                                            className="mt-8 flex items-center gap-2 text-red-400 hover:text-red-300 text-[10px] font-black uppercase tracking-widest transition-colors"
+                                        >
+                                            <Trash2 size={14} /> {t('hub.hapusFile')}
+                                        </button>
+                                    </div>
+                                )}
+                            </div>
+                        )}
+
+                        <button
+                            onClick={handleAudit}
+                            disabled={isAuditing || (inputType === 'text' ? !contractText.trim() : !uploadedFile)}
+                            className="w-full bg-navy-900 text-white py-8 rounded-[2rem] font-black uppercase tracking-[0.4em] text-xs shadow-2xl hover:bg-gold-500 transition-all flex items-center justify-center gap-4 disabled:opacity-50"
+                        >
+                            {isAuditing ? <><Loader2 className="animate-spin" /> {t('hub.menganalisis')}</> : <><Zap size={18} fill="currentColor" /> {t('hub.mulaiAudit')}</>}
+                        </button>
+
+                        {auditResult && (
+                            <div className="mt-12 animate-fade-in-up space-y-10">
+                                <div className="flex items-center justify-between p-8 bg-slate-900 rounded-[2.5rem] text-white">
+                                    <div>
+                                        <p className="text-[10px] font-black text-slate-500 uppercase tracking-widest">{t('hub.riskScore')}</p>
+                                        <p className="text-5xl font-black text-gold-500 mt-2">{auditResult.riskScore}/100</p>
+                                    </div>
+                                    <ShieldAlert size={48} className={auditResult.riskScore > 50 ? 'text-red-500' : 'text-green-500'} />
+                                </div>
+
+                                <div className="space-y-6">
+                                    <h4 className="font-black text-navy-900 uppercase text-xs tracking-widest border-l-4 border-gold-500 pl-4">{t('hub.analisisEksekutif')}</h4>
+                                    <div className="bg-slate-50 p-6 rounded-2xl">
+                                        <Markdown content={auditResult.summary} />
+                                    </div>
+
+                                    <h4 className="font-black text-navy-900 uppercase text-xs tracking-widest border-l-4 border-red-500 pl-4">{t('hub.klausulBerbahaya')}</h4>
+                                    <div className="space-y-3">
+                                        {auditResult.traps.map((trap: string, i: number) => (
+                                            <div key={i} className="flex gap-4 p-5 bg-red-50 rounded-2xl text-red-700 border border-red-100">
+                                                <AlertTriangle size={18} className="shrink-0" />
+                                                <div className="text-xs font-bold leading-relaxed italic">
+                                                    <Markdown content={trap} />
+                                                </div>
+                                            </div>
+                                        ))}
+                                        {auditResult.traps.length === 0 && <p className="text-slate-400 text-xs italic ml-4">{t('hub.tidakAdaKlausul')}</p>}
+                                    </div>
+
+                                    <h4 className="font-black text-navy-900 uppercase text-xs tracking-widest border-l-4 border-green-500 pl-4">{t('hub.rekomendasi')}</h4>
+                                    <div className="space-y-3">
+                                        {auditResult.recommendations.map((rec: string, i: number) => (
+                                            <div key={i} className="flex gap-4 p-5 bg-green-50 rounded-2xl text-green-700 border border-green-100">
+                                                <CheckCircle size={18} className="shrink-0" />
+                                                <div className="text-xs font-bold leading-relaxed">
+                                                    <Markdown content={rec} />
+                                                </div>
+                                            </div>
+                                        ))}
+                                    </div>
+                                </div>
+                            </div>
+                        )}
+                    </div>
+
+                    {/* === AI RESEARCH ENGINE === */}
+                    <div className="bg-white rounded-[4rem] p-12 shadow-premium border border-slate-100 h-fit">
+                        <div className="flex items-center gap-4 mb-10">
+                            <div className="p-4 bg-blue-100 text-blue-600 rounded-3xl"><BookOpen size={32} /></div>
+                            <div>
+                                <h3 className="text-2xl font-black text-navy-900 tracking-tight">{t('hub.researchTitle')}</h3>
+                                <p className="text-slate-400 text-xs font-bold uppercase tracking-widest mt-1">{t('hub.researchSubtitle')}</p>
+                            </div>
+                        </div>
+
+                        <div className="relative mb-12">
+                            <input
+                                type="text"
+                                value={newsQuery}
+                                onChange={(e) => setNewsQuery(e.target.value)}
+                                onKeyDown={(e) => e.key === 'Enter' && handleSearchNews()}
+                                placeholder={t('hub.researchPlaceholder')}
+                                className="w-full pl-8 pr-20 py-6 bg-slate-50 border-2 border-slate-100 rounded-3xl outline-none focus:bg-white focus:border-blue-500 transition-all font-bold text-navy-900 shadow-inner"
+                            />
+                            <button
+                                onClick={handleSearchNews}
+                                disabled={isSearching || !newsQuery.trim()}
+                                className="absolute right-3 top-3 p-3.5 bg-navy-900 text-white rounded-2xl hover:bg-blue-600 transition-all disabled:opacity-50 shadow-xl"
+                            >
+                                {isSearching ? <Loader2 className="animate-spin" size={20} /> : <Search size={20} />}
+                            </button>
+                        </div>
+
+                        {newsResult && (
+                            <div className="animate-fade-in space-y-10">
+                                <div className="bg-slate-50 p-8 rounded-[2.5rem] border border-slate-100">
+                                    <h4 className="font-black text-navy-900 uppercase text-[10px] tracking-[0.3em] mb-4 flex items-center gap-2">
+                                        <Sparkles size={14} className="text-blue-500" /> {t('hub.analisisRiset')}
+                                    </h4>
+                                    <Markdown content={newsResult.text} />
+                                </div>
+
+                                <div className="space-y-4">
+                                    <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest ml-4">{t('hub.referensiSumber')}</p>
+                                    <div className="grid grid-cols-1 gap-3">
+                                        {newsResult.sources.map((source: any, i: number) => (
+                                            <a
+                                                key={i} href={source.web?.uri} target="_blank" rel="noopener noreferrer"
+                                                className="flex items-center justify-between p-5 bg-white border border-slate-100 rounded-2xl hover:bg-blue-50 hover:border-blue-200 transition-all group"
+                                            >
+                                                <div className="flex items-center gap-4">
+                                                    <div className="bg-slate-100 p-2 rounded-lg group-hover:bg-blue-500 group-hover:text-white transition-all"><ExternalLink size={14} /></div>
+                                                    <span className="text-xs font-bold text-navy-900 group-hover:text-blue-700">{source.web?.title || t('hub.lihatDokumen')}</span>
+                                                </div>
+                                                <ChevronRight size={16} className="text-slate-300" />
+                                            </a>
+                                        ))}
+                                    </div>
+                                </div>
+                            </div>
+                        )}
+                    </div>
+                </div>
+
+                {/* === OFFICIAL DOCUMENT SEARCH === */}
+                <div className="bg-navy-900 rounded-[4rem] p-12 shadow-3xl overflow-hidden relative border border-navy-800">
+                    <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-blue-500/10 rounded-full blur-[100px] -mr-32 -mt-32 pointer-events-none"></div>
+
+                    <div className="relative z-10">
+                        <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 mb-12">
+                            <div className="flex items-center gap-6">
+                                <div className="p-5 bg-white/10 text-white rounded-3xl backdrop-blur-md border border-white/10 shadow-2xl">
+                                    <Database size={32} />
+                                </div>
+                                <div>
+                                    <h3 className="text-3xl font-black text-white tracking-tight">{t('hub.docTitle')}</h3>
+                                    <p className="text-slate-400 text-xs font-bold uppercase tracking-widest mt-2">{t('hub.docSubtitle')}</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div className="relative max-w-3xl mb-12">
+                            <input
+                                type="text"
+                                value={docQuery}
+                                onChange={(e) => setDocQuery(e.target.value)}
+                                onKeyDown={(e) => e.key === 'Enter' && handleSearchDocs()}
+                                placeholder={t('hub.docPlaceholder')}
+                                className="w-full pl-8 pr-32 py-6 bg-white/5 border border-white/10 rounded-3xl outline-none focus:bg-white/10 focus:border-gold-500 transition-all font-bold text-white placeholder:text-slate-500 shadow-inner"
+                            />
+                            <button
+                                onClick={handleSearchDocs}
+                                disabled={isDocSearching || !docQuery.trim()}
+                                className="absolute right-3 top-3 px-8 py-3.5 bg-gold-500 text-navy-900 rounded-2xl hover:bg-white transition-all disabled:opacity-50 shadow-xl font-black uppercase text-[10px] tracking-widest flex items-center gap-2"
+                            >
+                                {isDocSearching ? <Loader2 className="animate-spin" size={16} /> : <><Search size={16} /> {t('hub.cariDokumen')}</>}
+                            </button>
+                        </div>
+
+                        {hasDocSearched && (
+                            <div className="animate-fade-in">
+                                <div className="flex items-center justify-between mb-6">
+                                    <p className="text-[10px] font-black text-gold-500 uppercase tracking-widest">
+                                        {docResults.length > 0 ? `${docResults.length} ${t('hub.dokumenDitemukan')}` : t('hub.tidakAdaDokumen')}
+                                    </p>
+                                </div>
+
+                                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                                    {docResults.map((doc, idx) => (
+                                        <div key={idx} className="bg-white/5 border border-white/5 hover:border-gold-500/50 rounded-3xl p-6 transition-all hover:bg-white/10 hover:-translate-y-1 group">
+                                            <div className="flex items-start justify-between mb-4">
+                                                <span className={`px-3 py-1 rounded-lg text-[9px] font-black uppercase tracking-widest ${doc.status === 'Berlaku' || doc.status === 'Active' || doc.status === '有效' ? 'bg-green-500/20 text-green-400' : 'bg-red-500/20 text-red-400'}`}>
+                                                    {doc.status || 'N/A'}
+                                                </span>
+                                                <div className="text-slate-500 text-[10px] font-bold">{doc.year}</div>
+                                            </div>
+
+                                            <div className="mb-4">
+                                                <div className="flex items-center gap-2 text-gold-500 mb-2">
+                                                    <Scale size={14} />
+                                                    <span className="text-[10px] font-black uppercase tracking-widest">{doc.type} No. {doc.number}</span>
+                                                </div>
+                                                <h4 className="text-white font-bold leading-snug line-clamp-2" title={doc.title}>
+                                                    {doc.title || doc.about}
+                                                </h4>
+                                            </div>
+
+                                            <p className="text-slate-400 text-xs line-clamp-3 mb-6 font-medium leading-relaxed">
+                                                {doc.summary || doc.about}
+                                            </p>
+
+                                            <a
+                                                href={doc.sourceUrl}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                className="w-full py-3 bg-white/10 hover:bg-gold-500 hover:text-navy-900 text-white rounded-xl flex items-center justify-center gap-2 text-[10px] font-black uppercase tracking-widest transition-all"
+                                            >
+                                                <Download size={14} /> {t('hub.lihatDokumen')}
+                                            </a>
+                                        </div>
+                                    ))}
+                                    {docResults.length === 0 && !isDocSearching && (
+                                        <div className="col-span-full py-12 text-center border-2 border-dashed border-white/10 rounded-[3rem]">
+                                            <FileText size={48} className="text-slate-600 mx-auto mb-4" />
+                                            <p className="text-slate-400 font-bold uppercase tracking-widest text-xs">{t('hub.aiTidakMenemukan')}</p>
+                                            <p className="text-slate-600 text-[10px] mt-2">{t('hub.cobaGunakan')}</p>
+                                        </div>
+                                    )}
+                                </div>
+                            </div>
+                        )}
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    );
+};
+
+export default AILegalHub;
