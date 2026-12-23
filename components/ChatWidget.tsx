@@ -1,7 +1,8 @@
 
 import React, { useState, useRef, useEffect } from 'react';
 import { X, Send, Bot, Minimize2, Sparkles, User, RefreshCw, Clock, Menu, FileText, Scale, Building2, Users, Heart, Briefcase, Home, HelpCircle, BookOpen, Search, ChevronRight } from 'lucide-react';
-import { getLegalAdvice, resetChatSession } from '../services/geminiService';
+import { getLegalAdvice, resetChatSession, describeAIError } from '../services/geminiService';
+import LegalDisclaimer from './LegalDisclaimer';
 import { ChatMessage, Lawyer } from '../types';
 import Markdown from './Markdown';
 import { useLanguage } from '../contexts/LanguageContext';
@@ -120,11 +121,10 @@ const ChatWidget: React.FC<ChatWidgetProps> = ({
       };
       setMessages(prev => [...prev, aiMsg]);
     } catch (error) {
-      console.error(error);
       setMessages(prev => [...prev, {
         id: Date.now().toString(),
         role: 'model',
-        text: t('chat.errorMsg'),
+        text: describeAIError(error, language),
         timestamp: new Date()
       }]);
     } finally {
@@ -369,6 +369,11 @@ const ChatWidget: React.FC<ChatWidgetProps> = ({
                   </div>
                   <span className="text-[9px] font-black text-slate-400 uppercase tracking-widest ml-1 italic">{t('chat.aiTyping')}</span>
                 </div>
+              </div>
+            )}
+            {messages.some(m => m.role === 'model' && m.id !== 'welcome-' + language && !m.id.startsWith('reset-')) && (
+              <div className="rounded-xl border border-gold-500/40 bg-gold-500/[0.08] px-3 py-2.5 text-[10.5px] text-slate-600 leading-relaxed">
+                <span className="font-semibold text-navy-900">{t('chat.aiDisclaimer')}</span>
               </div>
             )}
             <div ref={messagesEndRef} className="h-1" />

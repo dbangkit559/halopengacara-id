@@ -1,6 +1,6 @@
 
 import React, { useState, useRef } from 'react';
-import { auditContract, auditContractFile, getLegalNews, findLegalDocuments } from '../services/geminiService';
+import { auditContract, auditContractFile, getLegalNews, findLegalDocuments, describeAIError } from '../services/geminiService';
 import {
     FileText, Search, ShieldAlert, CheckCircle,
     Zap, Loader2, Sparkles, AlertTriangle,
@@ -18,14 +18,18 @@ const AILegalHub: React.FC = () => {
     const [uploadedFile, setUploadedFile] = useState<{ name: string, data: string, mime: string } | null>(null);
     const [auditResult, setAuditResult] = useState<any>(null);
     const [isAuditing, setIsAuditing] = useState(false);
+    const [auditError, setAuditError] = useState<string | null>(null);
     const [newsQuery, setNewsQuery] = useState('');
     const [newsResult, setNewsResult] = useState<any>(null);
+    const [newsError, setNewsError] = useState<string | null>(null);
     const [isSearching, setIsSearching] = useState(false);
     const [inputType, setInputType] = useState<'text' | 'file'>('text');
 
     // Document Search State
     const [docQuery, setDocQuery] = useState('');
     const [docResults, setDocResults] = useState<any[]>([]);
+    const [docError, setDocError] = useState<string | null>(null);
+    const [docGrounded, setDocGrounded] = useState<boolean>(true);
     const [isDocSearching, setIsDocSearching] = useState(false);
     const [hasDocSearched, setHasDocSearched] = useState(false);
 
@@ -47,6 +51,7 @@ const AILegalHub: React.FC = () => {
         setIsAuditing(true);
         // Reset previous result
         setAuditResult(null);
+        setAuditError(null);
         try {
             let result;
             if (inputType === 'file' && uploadedFile) {
@@ -54,18 +59,26 @@ const AILegalHub: React.FC = () => {
             } else if (contractText.trim()) {
                 result = await auditContract(contractText, language);
             }
+            if (!result || typeof result.riskScore === 'undefined') {
+                throw new Error('invalid result');
+            }
             setAuditResult(result);
-        } catch (e) { console.error(e); }
+        } catch (e) {
+            setAuditError(describeAIError(e, language));
+        }
         finally { setIsAuditing(false); }
     };
 
     const handleSearchNews = async () => {
         if (!newsQuery.trim()) return;
         setIsSearching(true);
+        setNewsError(null);
         try {
             const result = await getLegalNews(newsQuery, language);
             setNewsResult(result);
-        } catch (e) { console.error(e); }
+        } catch (e) {
+            setNewsError(describeAIError(e, language));
+        }
         finally { setIsSearching(false); }
     };
 
@@ -73,10 +86,15 @@ const AILegalHub: React.FC = () => {
         if (!docQuery.trim()) return;
         setIsDocSearching(true);
         setHasDocSearched(true);
+        setDocError(null);
         try {
             const result = await findLegalDocuments(docQuery, language);
             setDocResults(result.documents || []);
-        } catch (e) { console.error(e); }
+            setDocGrounded(result.grounded !== false);
+        } catch (e) {
+            setDocError(describeAIError(e, language));
+            setDocResults([]);
+        }
         finally { setIsDocSearching(false); }
     };
 
@@ -176,6 +194,13 @@ const AILegalHub: React.FC = () => {
                             {isAuditing ? <><Loader2 className="animate-spin" /> {t('hub.menganalisis')}</> : <><Zap size={18} fill="currentColor" /> {t('hub.mulaiAudit')}</>}
                         </button>
 
+                        {auditError && (
+                            <div className="mt-8 flex items-start gap-3 p-5 rounded-2xl bg-red-50 border border-red-100 text-red-700 text-xs font-bold leading-relaxed">
+                                <AlertTriangle size={18} className="shrink-0" />
+                                <span>{auditError}</span>
+                            </div>
+                        )}
+
                         {auditResult && (
                             <div className="mt-12 animate-fade-in-up space-y-10">
                                 <div className="flex items-center justify-between p-8 bg-slate-900 rounded-[2.5rem] text-white">
@@ -217,6 +242,8 @@ const AILegalHub: React.FC = () => {
                                         ))}
                                     </div>
                                 </div>
+
+                                <LegalDisclaimer />
                             </div>
                         )}
                     </div>
@@ -249,6 +276,13 @@ const AILegalHub: React.FC = () => {
                             </button>
                         </div>
 
+                        {newsError && (
+                            <div className="mb-8 flex items-start gap-3 p-5 rounded-2xl bg-red-50 border border-red-100 text-red-700 text-xs font-bold leading-relaxed">
+                                <AlertTriangle size={18} className="shrink-0" />
+                                <span>{newsError}</span>
+                            </div>
+                        )}
+
                         {newsResult && (
                             <div className="animate-fade-in space-y-10">
                                 <div className="bg-slate-50 p-8 rounded-[2.5rem] border border-slate-100">
@@ -256,6 +290,11 @@ const AILegalHub: React.FC = () => {
                                         <Sparkles size={14} className="text-blue-500" /> {t('hub.analisisRiset')}
                                     </h4>
                                     <Markdown content={newsResult.text} />
+                                    {newsResult.grounded === false && (
+                                        <p className="mt-4 text-[11px] text-slate-500 leading-relaxed border-t border-slate-200 pt-3">
+                                            {t('hub.notGroundedNote')}
+                                        </p>
+                                    )}
                                 </div>
 
                                 <div className="space-y-4">
@@ -275,6 +314,8 @@ const AILegalHub: React.FC = () => {
                                         ))}
                                     </div>
                                 </div>
+
+                                <LegalDisclaimer />
                             </div>
                         )}
                     </div>
@@ -314,6 +355,13 @@ const AILegalHub: React.FC = () => {
                                 {isDocSearching ? <Loader2 className="animate-spin" size={16} /> : <><Search size={16} /> {t('hub.cariDokumen')}</>}
                             </button>
                         </div>
+
+                        {docError && (
+                            <div className="mb-8 flex items-start gap-3 p-5 rounded-2xl bg-red-500/10 border border-red-500/30 text-red-300 text-xs font-bold leading-relaxed">
+                                <AlertTriangle size={18} className="shrink-0" />
+                                <span>{docError}</span>
+                            </div>
+                        )}
 
                         {hasDocSearched && (
                             <div className="animate-fade-in">
@@ -365,6 +413,17 @@ const AILegalHub: React.FC = () => {
                                         </div>
                                     )}
                                 </div>
+
+                                {docResults.length > 0 && (
+                                    <>
+                                        {docGrounded === false && (
+                                            <p className="mt-6 text-[11px] text-ivory-200/70 leading-relaxed">
+                                                {t('hub.notGroundedNote')}
+                                            </p>
+                                        )}
+                                        <LegalDisclaimer className="mt-6" />
+                                    </>
+                                )}
                             </div>
                         )}
                     </div>

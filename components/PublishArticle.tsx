@@ -1,5 +1,6 @@
 
 import React, { useState } from 'react';
+import LegalDisclaimer from './LegalDisclaimer';
 import { Specialization } from '../types';
 import { ArrowLeft, Upload, Image as ImageIcon, Send, Sparkles, Loader2 } from 'lucide-react';
 import { generateArticleDraft } from '../services/geminiService';
@@ -111,6 +112,7 @@ const PublishArticle: React.FC<PublishArticleProps> = ({ onBack, onSuccess }) =>
                         <p className="text-xs text-slate-400 mt-2">
                             Tips: Masukkan judul topik, lalu klik "Buat dengan AI" untuk mendapatkan draf otomatis.
                         </p>
+                        <LegalDisclaimer className="mt-4" />
                     </div>
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">

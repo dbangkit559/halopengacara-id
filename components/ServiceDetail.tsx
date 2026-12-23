@@ -1,4 +1,5 @@
 import React, { useState, useRef } from 'react';
+import LegalDisclaimer from './LegalDisclaimer';
 import { ServicePackage } from '../types';
 import { auditContract, auditContractFile } from '../services/geminiService';
 import { useLanguage } from '../contexts/LanguageContext';
@@ -355,6 +356,7 @@ const ServiceDetail: React.FC<ServiceDetailProps> = ({ service, onBack }) => {
                                                     </div>
                                                 </div>
                                             </div>
+                                            <LegalDisclaimer />
                                         </div>
                                     )}
                                 </div>
