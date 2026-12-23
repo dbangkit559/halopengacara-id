@@ -2,7 +2,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Menu, X, Gavel, User, MessageSquare, ChevronDown, Sparkles, ChevronRight, Globe } from 'lucide-react';
 import { useLanguage, Language } from '../contexts/LanguageContext';
-import { LAWYER_MARKETPLACE_ENABLED } from '../config/features';
+import { LAWYER_MARKETPLACE_ENABLED, AUTH_ENABLED } from '../config/features';
 
 interface NavbarProps {
   onNavigate: (page: string) => void;
@@ -263,7 +263,7 @@ const Navbar: React.FC<NavbarProps> = ({ onNavigate, pendingBookings = 0, user, 
                   </div>
                 )}
               </div>
-            ) : (
+            ) : AUTH_ENABLED ? (
               <div className="flex items-center gap-3">
                 <button
                   onClick={() => handleNavClick('login')}
@@ -280,7 +280,7 @@ const Navbar: React.FC<NavbarProps> = ({ onNavigate, pendingBookings = 0, user, 
                   </button>
                 )}
               </div>
-            )}
+            ) : null}
           </div>
 
           {/* Mobile Toggle */}
@@ -311,13 +311,15 @@ const Navbar: React.FC<NavbarProps> = ({ onNavigate, pendingBookings = 0, user, 
               )}
             </div>
 
-            <button
-              onClick={() => handleNavClick('consultation-list')}
-              className="p-2.5 text-navy-950 relative"
-            >
-              <MessageSquare size={24} />
-              {pendingBookings > 0 && <span className="absolute top-1 right-1 w-3 h-3 bg-gold-500 rounded-full border-2 border-white"></span>}
-            </button>
+            {LAWYER_MARKETPLACE_ENABLED && (
+              <button
+                onClick={() => handleNavClick('consultation-list')}
+                className="p-2.5 text-navy-950 relative"
+              >
+                <MessageSquare size={24} />
+                {pendingBookings > 0 && <span className="absolute top-1 right-1 w-3 h-3 bg-gold-500 rounded-full border-2 border-white"></span>}
+              </button>
+            )}
             <button onClick={() => setIsOpen(!isOpen)} className="text-navy-950 p-2.5 hover:bg-slate-50 rounded-2xl transition-all active:scale-90">
               {isOpen ? <X size={28} /> : <Menu size={28} />}
             </button>
@@ -384,14 +386,14 @@ const Navbar: React.FC<NavbarProps> = ({ onNavigate, pendingBookings = 0, user, 
                   {t('nav.keluarAkun')}
                 </button>
               </>
-            ) : (
+            ) : AUTH_ENABLED ? (
               <>
                 <button onClick={() => handleNavClick('login')} className="w-full text-center text-navy-950 font-black py-6 border-2 border-slate-100 rounded-[2rem] uppercase text-xs tracking-[0.4em] active:bg-slate-50">{t('nav.masukAkun')}</button>
                 {LAWYER_MARKETPLACE_ENABLED && (
                   <button onClick={() => handleNavClick('register')} className="w-full bg-navy-950 text-white py-6 rounded-[2rem] font-black uppercase text-xs tracking-[0.4em] shadow-2xl active:bg-navy-900/90">{t('nav.daftarAdvokat')}</button>
                 )}
               </>
-            )}
+            ) : null}
           </div>
         </div>
       </div>

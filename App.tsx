@@ -21,7 +21,6 @@ import ConsultationRoom from './components/ConsultationRoom';
 import ConsultationSimulator from './components/ConsultationSimulator';
 import About from './components/About';
 import Contact from './components/Contact';
-import Careers from './components/Careers';
 import AdvocateDirectory from './components/AdvocateDirectory';
 
 import StaticPage from './components/StaticPage';
@@ -29,7 +28,7 @@ import ChatWidget from './components/ChatWidget';
 import LiteracyHome from './components/LiteracyHome';
 import GlossaryPage from './components/GlossaryPage';
 import ComingSoonPage from './components/ComingSoonPage';
-import { LAWYER_MARKETPLACE_ENABLED } from './config/features';
+import { LAWYER_MARKETPLACE_ENABLED, AUTH_ENABLED } from './config/features';
 import { MOCK_LAWYERS, MOCK_SERVICES, MOCK_ARTICLES, MOCK_BOOKINGS, MOCK_REGISTRATIONS } from './constants';
 import { Lawyer, User, Booking, Article, LawyerRegistration, ServicePackage } from './types';
 import { Sparkles, ArrowRight, FileSearch, Zap, Search, Filter, SortAsc, Star, ChevronDown, CheckCircle2 } from 'lucide-react';
@@ -39,7 +38,7 @@ type Page =
   | 'home' | 'directory' | 'ai-hub' | 'admin' | 'login' | 'register'
   | 'services' | 'service-detail' | 'lawyer-detail' | 'articles' | 'article-detail'
   | 'publish-article' | 'consultation-list' | 'consultation-room' | 'simulation'
-  | 'about' | 'contact' | 'careers' | 'terms' | 'privacy' | 'lawyer-portal' | 'register-client'
+  | 'about' | 'contact' | 'terms' | 'privacy' | 'lawyer-portal' | 'register-client'
   | 'glossary';
 
 type SortOption = 'default' | 'rating-desc';
@@ -461,7 +460,10 @@ const AppContent: React.FC<AppContentProps> = ({
       'directory', 'lawyer-detail', 'services', 'service-detail',
       'consultation-list', 'consultation-room', 'lawyer-portal', 'register',
     ].includes(currentPage);
-    if (marketplacePage && currentPage !== 'admin') {
+    const authPage = !AUTH_ENABLED && [
+      'login', 'register', 'register-client', 'admin', 'lawyer-portal',
+    ].includes(currentPage);
+    if ((marketplacePage && currentPage !== 'admin') || authPage) {
       return (
         <ComingSoonPage
           onBack={() => setCurrentPage('home')}
@@ -625,9 +627,8 @@ const AppContent: React.FC<AppContentProps> = ({
       case 'register-client':
         return <RegisterClient onBack={() => setCurrentPage('login')} onRegister={handleClientRegister} onSuccess={() => setCurrentPage('login')} />;
 
-      case 'about': return <About />;
+      case 'about': return <About onNavigate={(page) => setCurrentPage(page as Page)} />;
       case 'contact': return <Contact />;
-      case 'careers': return <Careers />;
       case 'terms': return <StaticPage title="Syarat & Ketentuan" type="terms" />;
       case 'privacy': return <StaticPage title="Kebijakan Privasi" type="privacy" />;
 

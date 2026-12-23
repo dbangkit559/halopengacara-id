@@ -61,7 +61,6 @@ const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             <h4 className="font-black text-navy-950 text-xs uppercase tracking-[0.4em] mb-8 border-l-2 border-gold-500 pl-4">{t('footer.perusahaan')}</h4>
             <ul className="space-y-5 text-[11px] font-black uppercase tracking-widest text-slate-400">
               <li><button onClick={() => onNavigate('about')} className="hover:text-gold-600 transition-colors text-left tracking-tight">{t('footer.tentangKami')}</button></li>
-              <li><button onClick={() => onNavigate('careers')} className="hover:text-gold-600 transition-colors text-left tracking-tight">{t('footer.karir')}</button></li>
               <li><button onClick={() => onNavigate('articles')} className="hover:text-gold-600 transition-colors text-left tracking-tight">{t('footer.blog')}</button></li>
             </ul>
           </div>

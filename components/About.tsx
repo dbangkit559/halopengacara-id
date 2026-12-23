@@ -2,7 +2,11 @@ import React from 'react';
 import { Shield, Scale, Users, Award, Globe, Zap, Heart, CheckCircle2 } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
 
-const About: React.FC = () => {
+interface AboutProps {
+    onNavigate?: (page: string) => void;
+}
+
+const About: React.FC<AboutProps> = ({ onNavigate }) => {
     const { t } = useLanguage();
 
     return (
@@ -99,8 +103,8 @@ const About: React.FC = () => {
                         <p className="text-slate-500 font-medium text-lg">{t('about.ctaSub')}</p>
                     </div>
                     <div className="flex flex-wrap justify-center gap-6">
-                        <button className="bg-navy-900 text-white px-12 py-5 rounded-2xl font-black uppercase tracking-[0.2em] text-[11px] hover:bg-gold-500 transition-all shadow-2xl shadow-navy-900/10 active:scale-95">{t('about.ctaBtn1')}</button>
-                        <button className="bg-white text-navy-900 border-2 border-slate-100 px-12 py-5 rounded-2xl font-black uppercase tracking-[0.2em] text-[11px] hover:bg-slate-50 transition-all active:scale-95">{t('about.ctaBtn2')}</button>
+                        <button onClick={() => onNavigate?.('articles')} className="bg-navy-900 text-white px-12 py-5 rounded-2xl font-black uppercase tracking-[0.2em] text-[11px] hover:bg-gold-500 transition-all shadow-2xl shadow-navy-900/10 active:scale-95">{t('about.ctaBtn1')}</button>
+                        <button onClick={() => onNavigate?.('contact')} className="bg-white text-navy-900 border-2 border-slate-100 px-12 py-5 rounded-2xl font-black uppercase tracking-[0.2em] text-[11px] hover:bg-slate-50 transition-all active:scale-95">{t('about.ctaBtn2')}</button>
                     </div>
                 </div>
             </div>
