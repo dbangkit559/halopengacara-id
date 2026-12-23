@@ -1,13 +1,19 @@
 import React from 'react';
-import { Shield, Scale, Heart, Globe } from 'lucide-react';
+import { Globe, BookOpen, Library, Sparkles, ShieldCheck, MessageSquareText, Scale, HeartHandshake, FileSearch } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
+import { ABOUT_COPY } from '../constants/legalContent';
+import LegalDisclaimer from './LegalDisclaimer';
 
 interface AboutProps {
     onNavigate?: (page: string) => void;
 }
 
+const WHAT_ICONS = [BookOpen, Library, Sparkles];
+const PRINCIPLE_ICONS = [FileSearch, MessageSquareText, Scale, ShieldCheck];
+
 const About: React.FC<AboutProps> = ({ onNavigate }) => {
-    const { t } = useLanguage();
+    const { language } = useLanguage();
+    const c = ABOUT_COPY[language] ?? ABOUT_COPY.id;
 
     return (
         <div className="bg-ivory-50 min-h-screen">
@@ -18,97 +24,130 @@ const About: React.FC<AboutProps> = ({ onNavigate }) => {
                 <div className="absolute -top-32 right-0 w-[460px] h-[460px] rounded-full bg-gold-500/[0.08] blur-[120px] pointer-events-none" />
                 <div className="relative max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 pt-36 pb-20 sm:pt-44 sm:pb-24 lg:pt-52 lg:pb-28 text-center">
                     <div className="inline-flex items-center gap-2 kicker text-gold-300 mb-6">
-                        <Globe size={13} /> {t('about.heroBadge')}
+                        <Globe size={13} /> {c.heroBadge}
                     </div>
                     <h1 className="serif-display text-4xl sm:text-5xl md:text-7xl leading-[1.08] text-ivory-50 mb-7">
-                        {t('about.heroHeading1')} <br />
-                        <span className="italic text-gold-400">{t('about.heroHeading2')}</span>
+                        {c.heroHeading1} <br />
+                        <span className="italic text-gold-400">{c.heroHeading2}</span>
                     </h1>
-                    <p className="text-base sm:text-lg md:text-xl text-ivory-200/70 max-w-2xl mx-auto leading-relaxed font-light">
-                        {t('about.heroSub')}
+                    <p className="text-base sm:text-lg md:text-xl text-ivory-200/80 max-w-2xl mx-auto leading-relaxed font-normal">
+                        {c.heroSub}
                     </p>
                 </div>
             </div>
 
             <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 py-16 sm:py-24">
 
-                {/* Story */}
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center mb-20 lg:mb-28">
-                    <div>
+                {/* Misi */}
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start mb-20 lg:mb-28">
+                    <div className="lg:col-span-5">
                         <div className="flex items-center gap-3 mb-4">
                             <span className="gold-rule" />
-                            <span className="kicker text-gold-700">{t('about.storyBadge')}</span>
+                            <span className="kicker text-gold-700">{c.missionBadge}</span>
                         </div>
-                        <h3 className="serif-display text-3xl sm:text-4xl md:text-5xl text-navy-950 leading-[1.14] mb-7">
-                            {t('about.storyHeading1')} <br /> {t('about.storyHeading2')}
-                        </h3>
-                        <div className="space-y-5 text-navy-700 text-[15px] sm:text-base leading-relaxed font-light">
-                            <p>{t('about.storyP1')}</p>
-                            <p>{t('about.storyP2')}</p>
+                        <h2 className="serif-display text-3xl sm:text-4xl text-navy-950 leading-[1.14]">
+                            {c.missionHeading}
+                        </h2>
+                    </div>
+                    <div className="lg:col-span-7 space-y-5 text-navy-700 text-[15px] sm:text-base leading-relaxed font-normal">
+                        <p>{c.missionP1}</p>
+                        <p>{c.missionP2}</p>
+                        <p className="relative pl-5 border-l-2 border-gold-500 text-navy-900 font-medium">{c.missionP3}</p>
+                    </div>
+                </div>
+
+                {/* Apa yang kami sediakan */}
+                <div className="mb-20 lg:mb-28">
+                    <div className="max-w-2xl mb-10">
+                        <div className="flex items-center gap-3 mb-4">
+                            <span className="gold-rule" />
+                            <span className="kicker text-gold-700">{c.whatBadge}</span>
                         </div>
-                        <div className="flex gap-10 pt-8 mt-8 border-t border-navy-950/[0.08]">
-                            <div>
-                                <p className="serif-display text-4xl text-navy-950 mb-1">15+</p>
-                                <p className="kicker text-navy-500">{t('about.cityCount')}</p>
+                        <h2 className="serif-display text-3xl sm:text-4xl text-navy-950 leading-[1.14]">{c.whatHeading}</h2>
+                    </div>
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+                        {c.whatItems.map((item, i) => {
+                            const Icon = WHAT_ICONS[i] ?? BookOpen;
+                            return (
+                                <div key={item.title} className="group bg-white rounded-2xl border border-navy-900/[0.08] p-7 hover:border-gold-500 hover:shadow-premium transition-all duration-500">
+                                    <span className="flex items-center justify-center w-14 h-14 rounded-2xl bg-navy-900 text-gold-400 mb-5 group-hover:bg-gold-500 group-hover:text-navy-950 transition-colors">
+                                        <Icon size={26} strokeWidth={2.3} />
+                                    </span>
+                                    <h3 className="font-display font-semibold text-lg text-navy-950 mb-2.5">{item.title}</h3>
+                                    <p className="text-slate-600 text-sm leading-relaxed font-normal">{item.desc}</p>
+                                </div>
+                            );
+                        })}
+                    </div>
+                </div>
+
+                {/* Prinsip */}
+                <div className="rounded-3xl bg-white border border-navy-950/[0.07] p-7 sm:p-12 lg:p-14 mb-20 lg:mb-28">
+                    <div className="max-w-2xl mb-10">
+                        <div className="flex items-center gap-3 mb-4">
+                            <span className="gold-rule" />
+                            <span className="kicker text-gold-700">{c.principlesBadge}</span>
+                        </div>
+                        <h2 className="serif-display text-3xl sm:text-4xl text-navy-950 leading-[1.14]">{c.principlesHeading}</h2>
+                    </div>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8">
+                        {c.principles.map((item, i) => {
+                            const Icon = PRINCIPLE_ICONS[i] ?? ShieldCheck;
+                            return (
+                                <div key={item.title} className="flex items-start gap-4">
+                                    <span className="w-11 h-11 rounded-xl bg-navy-950 text-gold-400 flex items-center justify-center shrink-0">
+                                        <Icon size={20} strokeWidth={2.2} />
+                                    </span>
+                                    <div>
+                                        <h3 className="font-display font-semibold text-navy-950 mb-1.5">{item.title}</h3>
+                                        <p className="text-slate-600 text-sm leading-relaxed font-normal">{item.desc}</p>
+                                    </div>
+                                </div>
+                            );
+                        })}
+                    </div>
+                </div>
+
+                {/* Cara kami menyusun materi + roadmap */}
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 mb-20 lg:mb-24">
+                    <div className="rounded-3xl bg-navy-950 text-ivory-100 p-8 sm:p-10 relative overflow-hidden">
+                        <div className="absolute inset-0 bg-law-lines opacity-40 pointer-events-none" />
+                        <div className="relative">
+                            <div className="inline-flex items-center gap-2 kicker text-gold-300 mb-4">
+                                <FileSearch size={13} /> {c.editorialBadge}
                             </div>
-                            <div className="w-px bg-navy-950/[0.08]" />
-                            <div>
-                                <p className="serif-display text-4xl text-navy-950 mb-1">500+</p>
-                                <p className="kicker text-navy-500">{t('about.lawyerCount')}</p>
+                            <h2 className="serif-display text-2xl sm:text-3xl text-ivory-50 mb-5 leading-[1.18]">{c.editorialHeading}</h2>
+                            <div className="space-y-4 text-ivory-200/80 text-sm sm:text-[15px] leading-relaxed font-normal">
+                                <p>{c.editorialP1}</p>
+                                <p>{c.editorialP2}</p>
                             </div>
                         </div>
                     </div>
-                    <div className="relative">
-                        <div className="grid grid-cols-2 gap-3 sm:gap-4">
-                            <div className="space-y-3 sm:space-y-4">
-                                <img src="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&q=80&w=500" className="rounded-2xl h-48 sm:h-64 w-full object-cover" alt="Lingkungan hukum" />
-                                <img src="https://images.unsplash.com/photo-1556157382-97eda2d62296?auto=format&fit=crop&q=80&w=500" className="rounded-2xl h-60 sm:h-80 w-full object-cover" alt="Pertemuan profesional" />
-                            </div>
-                            <div className="space-y-3 sm:space-y-4 pt-8">
-                                <img src="https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&q=80&w=500" className="rounded-2xl h-60 sm:h-80 w-full object-cover" alt="Diskusi tim" />
-                                <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=500" className="rounded-2xl h-48 sm:h-64 w-full object-cover" alt="Sesi konsultasi" />
-                            </div>
+                    <div className="rounded-3xl bg-white border border-navy-950/[0.07] p-8 sm:p-10">
+                        <div className="inline-flex items-center gap-2 kicker text-gold-700 mb-4">
+                            <HeartHandshake size={13} /> {c.roadmapBadge}
+                        </div>
+                        <h2 className="serif-display text-2xl sm:text-3xl text-navy-950 mb-5 leading-[1.18]">{c.roadmapHeading}</h2>
+                        <div className="space-y-4 text-navy-700 text-sm sm:text-[15px] leading-relaxed font-normal">
+                            <p>{c.roadmapP1}</p>
+                            <p>{c.roadmapP2}</p>
                         </div>
                     </div>
                 </div>
 
-                {/* Pillars */}
-                <div className="bg-ivory-50 rounded-3xl p-7 sm:p-12 lg:p-16 border border-navy-950/[0.07] mb-20 lg:mb-28">
-                    <div className="text-center mb-12 sm:mb-16">
-                        <div className="flex items-center justify-center gap-3 mb-4">
-                            <span className="gold-rule" />
-                            <span className="kicker text-gold-700">{t('about.pillarBadge')}</span>
-                            <span className="gold-rule" />
-                        </div>
-                        <h3 className="serif-display text-3xl sm:text-4xl text-navy-950">{t('about.pillarHeading')}</h3>
-                    </div>
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-8 sm:gap-10">
-                        {[
-                            { icon: <Shield size={26} strokeWidth={1.5} />, title: t('about.pillar1Title'), desc: t('about.pillar1Desc') },
-                            { icon: <Scale size={26} strokeWidth={1.5} />, title: t('about.pillar2Title'), desc: t('about.pillar2Desc') },
-                            { icon: <Heart size={26} strokeWidth={1.5} />, title: t('about.pillar3Title'), desc: t('about.pillar3Desc') }
-                        ].map((item, i) => (
-                            <div key={i} className="flex flex-col items-center text-center">
-                                <div className="w-16 h-16 rounded-full bg-navy-950 text-gold-400 flex items-center justify-center mb-6">
-                                    {item.icon}
-                                </div>
-                                <h4 className="font-serif text-xl text-navy-950 mb-3">{item.title}</h4>
-                                <p className="text-navy-600 leading-relaxed text-sm font-light">{item.desc}</p>
-                            </div>
-                        ))}
-                    </div>
-                </div>
+                {/* Disclaimer */}
+                <LegalDisclaimer variant="full" className="mb-20 lg:mb-24" />
 
                 {/* CTA */}
                 <div className="text-center max-w-2xl mx-auto">
                     <h2 className="serif-display text-3xl sm:text-4xl md:text-5xl text-navy-950 leading-[1.12] mb-5">
-                        {t('about.ctaHeading1')} <br />
-                        <span className="italic text-gold-600">{t('about.ctaHeading2')}</span>
+                        {c.ctaHeading1} <br />
+                        <span className="italic text-gold-600">{c.ctaHeading2}</span>
                     </h2>
-                    <p className="text-navy-600 font-light text-base sm:text-lg mb-9 leading-relaxed">{t('about.ctaSub')}</p>
+                    <p className="text-navy-600 text-base sm:text-lg mb-9 leading-relaxed font-normal">{c.ctaSub}</p>
                     <div className="flex flex-col sm:flex-row justify-center gap-3.5">
-                        <button onClick={() => onNavigate?.('articles')} className="btn btn-ink rounded-full">{t('about.ctaBtn1')}</button>
-                        <button onClick={() => onNavigate?.('contact')} className="btn btn-outline-ink rounded-full">{t('about.ctaBtn2')}</button>
+                        <button onClick={() => onNavigate?.('articles')} className="btn btn-ink rounded-full">{c.ctaBtn1}</button>
+                        <button onClick={() => onNavigate?.('glossary')} className="btn btn-outline-ink rounded-full">{c.ctaBtn2}</button>
                     </div>
                 </div>
             </div>

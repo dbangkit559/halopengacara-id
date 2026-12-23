@@ -629,8 +629,8 @@ const AppContent: React.FC<AppContentProps> = ({
 
       case 'about': return <About onNavigate={(page) => setCurrentPage(page as Page)} />;
       case 'contact': return <Contact />;
-      case 'terms': return <StaticPage title="Syarat & Ketentuan" type="terms" />;
-      case 'privacy': return <StaticPage title="Kebijakan Privasi" type="privacy" />;
+      case 'terms': return <StaticPage title="Syarat & Ketentuan" type="terms" onNavigate={(page) => setCurrentPage(page as Page)} />;
+      case 'privacy': return <StaticPage title="Kebijakan Privasi" type="privacy" onNavigate={(page) => setCurrentPage(page as Page)} />;
 
       case 'home':
       default:
@@ -652,6 +652,7 @@ const AppContent: React.FC<AppContentProps> = ({
         pendingBookings={bookings.filter(b => b.status === 'PENDING').length}
         user={user}
         onLogout={handleLogout}
+        darkHeader={['glossary', 'articles', 'article-detail', 'about', 'terms', 'privacy'].includes(currentPage)}
       />
       <main className="flex-grow">{renderPage()}</main>
       <Footer onNavigate={handleNavigate} />

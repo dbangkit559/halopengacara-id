@@ -9,6 +9,8 @@ interface NavbarProps {
   pendingBookings?: number;
   user?: any;
   onLogout?: () => void;
+  /** true = halaman saat ini punya header gelap (navy) di bagian atas */
+  darkHeader?: boolean;
 }
 
 const LANG_OPTIONS: { code: Language; flag: string; label: string; short: string }[] = [
@@ -17,7 +19,7 @@ const LANG_OPTIONS: { code: Language; flag: string; label: string; short: string
   { code: 'zh', flag: '🇨🇳', label: '中文', short: '中文' },
 ];
 
-const Navbar: React.FC<NavbarProps> = ({ onNavigate, pendingBookings = 0, user, onLogout }) => {
+const Navbar: React.FC<NavbarProps> = ({ onNavigate, pendingBookings = 0, user, onLogout, darkHeader = false }) => {
   const { language, setLanguage, t } = useLanguage();
 
   const [isOpen, setIsOpen] = useState(false);
@@ -105,15 +107,18 @@ const Navbar: React.FC<NavbarProps> = ({ onNavigate, pendingBookings = 0, user, 
   };
 
   const currentLang = LANG_OPTIONS.find(l => l.code === language) || LANG_OPTIONS[0];
-  // Halaman gelap di bagian atas: navbar transparan -> teks terang; setelah scroll -> teks gelap
-  const navText = isScrolled ? 'text-navy-950' : 'text-ivory-50';
-  const navLink = isScrolled ? 'text-navy-900 hover:text-gold-700' : 'text-ivory-100/85 hover:text-gold-300';
+  // Navbar transparan di atas: bila header halaman gelap -> teks terang; selain itu teks gelap.
+  // Setelah scroll, latar navbar menjadi ivory -> teks selalu gelap.
+  const light = darkHeader && !isScrolled;
+  const navText = light ? 'text-ivory-50' : 'text-navy-900';
+  const navLink = light ? 'text-ivory-50 hover:text-gold-300' : 'text-navy-900 hover:text-gold-700';
+  const iconBtn = light ? 'text-ivory-50 hover:bg-white/10' : 'text-navy-900 hover:bg-navy-900/5';
 
   return (
     <>
       <header
         className={`fixed top-0 inset-x-0 z-50 transition-all duration-500 ${isScrolled
-          ? 'bg-ivory-50/90 backdrop-blur-xl border-b border-navy-950/[0.07] py-3'
+          ? 'bg-ivory-50/90 backdrop-blur-xl border-b border-navy-950/[0.07] shadow-[0_4px_24px_rgba(11,45,107,0.06)] py-3'
           : 'bg-transparent border-b border-transparent py-5'
           }`}
       >
@@ -126,7 +131,7 @@ const Navbar: React.FC<NavbarProps> = ({ onNavigate, pendingBookings = 0, user, 
               className="group shrink-0 transition-transform duration-500 hover:scale-[1.02]"
               aria-label="Halopengacara.id — Beranda"
             >
-              <BrandLogo tone={isScrolled ? 'dark' : 'light'} size={40} tagline={t('lit.tagline')} />
+              <BrandLogo tone={light ? 'light' : 'dark'} size={40} tagline={t('lit.tagline')} />
             </button>
 
             {/* Desktop nav */}
@@ -193,12 +198,12 @@ const Navbar: React.FC<NavbarProps> = ({ onNavigate, pendingBookings = 0, user, 
                 onMouseLeave={handleLangMouseLeave}
               >
                 <button
-                  className={`flex items-center gap-2 px-3 py-2 rounded-full border transition-colors ${isScrolled ? 'border-navy-950/10 text-navy-900 hover:border-gold-500' : 'border-ivory-50/20 text-ivory-100/85 hover:border-gold-400'}`}
+                  className={`flex items-center gap-2 px-3 py-2 rounded-full border transition-colors ${light ? 'border-white/25 text-ivory-50 hover:border-gold-400' : 'border-navy-900/10 text-navy-900 hover:border-gold-500'}`}
                   aria-label="Ganti bahasa"
                 >
-                  <Globe size={14} className="text-navy-500" />
+                  <Globe size={14} className={light ? 'text-gold-300' : 'text-navy-500'} />
                   <span className="text-[10px] font-semibold uppercase tracking-[0.18em]">{currentLang.short}</span>
-                  <ChevronDown size={11} className={`text-navy-400 transition-transform duration-300 ${showLangDropdown ? 'rotate-180' : ''}`} />
+                  <ChevronDown size={11} className={`${light ? 'text-ivory-200/70' : 'text-navy-400'} transition-transform duration-300 ${showLangDropdown ? 'rotate-180' : ''}`} />
                 </button>
 
                 {showLangDropdown && (
@@ -225,7 +230,7 @@ const Navbar: React.FC<NavbarProps> = ({ onNavigate, pendingBookings = 0, user, 
               {LAWYER_MARKETPLACE_ENABLED && (
                 <button
                   onClick={() => handleNavClick('consultation-list')}
-                  className="p-2.5 text-navy-900 hover:text-gold-700 transition-colors relative rounded-full"
+                  className={`p-2.5 transition-colors relative rounded-full ${light ? 'text-ivory-50 hover:text-gold-300' : 'text-navy-900 hover:text-gold-700'}`}
                   title={t('nav.konsultasiSaya')}
                 >
                   <MessageSquare size={18} />
@@ -237,7 +242,7 @@ const Navbar: React.FC<NavbarProps> = ({ onNavigate, pendingBookings = 0, user, 
                 </button>
               )}
 
-              <div className={`w-px h-5 mx-1 ${isScrolled ? 'bg-navy-950/10' : 'bg-ivory-50/20'}`} />
+              <div className={`w-px h-5 mx-1 ${light ? 'bg-white/20' : 'bg-navy-900/10'}`} />
 
               {user ? (
                 <div
@@ -247,7 +252,7 @@ const Navbar: React.FC<NavbarProps> = ({ onNavigate, pendingBookings = 0, user, 
                 >
                   <button
                     onClick={() => handleNavClick(getDashboardPage())}
-                    className="flex items-center gap-2.5 pl-1.5 pr-4 py-1.5 rounded-full border border-navy-950/10 hover:border-gold-500 transition-colors"
+                    className={`flex items-center gap-2.5 pl-1.5 pr-4 py-1.5 rounded-full border transition-colors ${light ? 'border-white/25 hover:border-gold-400' : 'border-navy-950/10 hover:border-gold-500'}`}
                   >
                     {user.avatar ? (
                       <img src={user.avatar} className="w-7 h-7 rounded-full object-cover" alt={user.name} />
@@ -256,8 +261,8 @@ const Navbar: React.FC<NavbarProps> = ({ onNavigate, pendingBookings = 0, user, 
                         <User size={14} />
                       </span>
                     )}
-                    <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-navy-950">{getDashboardLabel()}</span>
-                    <ChevronDown size={11} className={`text-navy-400 transition-transform ${showUserDropdown ? 'rotate-180' : ''}`} />
+                    <span className={`text-[10px] font-semibold uppercase tracking-[0.16em] ${light ? 'text-ivory-50' : 'text-navy-950'}`}>{getDashboardLabel()}</span>
+                    <ChevronDown size={11} className={`${light ? 'text-ivory-200/70' : 'text-navy-400'} transition-transform ${showUserDropdown ? 'rotate-180' : ''}`} />
                   </button>
 
                   {showUserDropdown && (
@@ -284,7 +289,7 @@ const Navbar: React.FC<NavbarProps> = ({ onNavigate, pendingBookings = 0, user, 
                 <>
                   <button
                     onClick={() => handleNavClick('login')}
-                    className="px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-navy-950 hover:text-gold-700 transition-colors"
+                    className={`px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.18em] transition-colors ${light ? 'text-ivory-50 hover:text-gold-300' : 'text-navy-950 hover:text-gold-700'}`}
                   >
                     {t('nav.masuk')}
                   </button>
@@ -300,9 +305,9 @@ const Navbar: React.FC<NavbarProps> = ({ onNavigate, pendingBookings = 0, user, 
               ) : (
                 <button
                   onClick={() => handleNavClick('ai-hub')}
-                  className="btn btn-ink !py-3 !px-6 !text-[10px] rounded-full"
+                  className={`!py-3 !px-6 !text-[10px] rounded-full btn ${light ? 'btn-gold' : 'btn-ink'}`}
                 >
-                  <Sparkles size={13} className="text-gold-400" />
+                  <Sparkles size={13} className={light ? 'text-navy-950' : 'text-gold-400'} />
                   {t('lit.ctaAI')}
                 </button>
               )}
@@ -312,7 +317,7 @@ const Navbar: React.FC<NavbarProps> = ({ onNavigate, pendingBookings = 0, user, 
             <div className="lg:hidden flex items-center gap-1.5">
               <button
                 onClick={() => setShowLangDropdown(!showLangDropdown)}
-                className={`p-2.5 rounded-full transition-colors ${isScrolled ? 'text-navy-900 hover:bg-navy-950/5' : 'text-ivory-100 hover:bg-ivory-50/10'}`}
+                className={`p-2.5 rounded-full transition-colors ${iconBtn}`}
                 aria-label="Ganti bahasa"
               >
                 <Globe size={18} />
@@ -320,7 +325,7 @@ const Navbar: React.FC<NavbarProps> = ({ onNavigate, pendingBookings = 0, user, 
               {LAWYER_MARKETPLACE_ENABLED && (
                 <button
                   onClick={() => handleNavClick('consultation-list')}
-                  className="p-2.5 text-navy-900 relative rounded-full hover:bg-navy-950/5 transition-colors"
+                  className={`p-2.5 relative rounded-full transition-colors ${iconBtn}`}
                   aria-label={t('nav.konsultasiSaya')}
                 >
                   <MessageSquare size={18} />
@@ -329,7 +334,7 @@ const Navbar: React.FC<NavbarProps> = ({ onNavigate, pendingBookings = 0, user, 
               )}
               <button
                 onClick={() => setIsOpen(!isOpen)}
-                className={`p-2.5 rounded-full transition-colors active:scale-95 ${isOpen || isScrolled ? 'text-navy-950 hover:bg-navy-950/5' : 'text-ivory-50 hover:bg-ivory-50/10'}`}
+                className={`p-2.5 rounded-full transition-colors active:scale-95 ${iconBtn}`}
                 aria-label={isOpen ? 'Tutup menu' : 'Buka menu'}
                 aria-expanded={isOpen}
               >

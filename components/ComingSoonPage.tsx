@@ -54,7 +54,7 @@ const ComingSoonPage: React.FC<ComingSoonPageProps> = ({ onBack, onReadLiteracy 
             </div>
 
             <h1 className="serif-display text-3xl sm:text-4xl leading-[1.15] text-ivory-50 mb-5">{t('soon.title')}</h1>
-            <p className="text-ivory-200/70 text-base leading-relaxed font-light mb-9">{t('soon.desc')}</p>
+            <p className="text-ivory-200/70 text-base leading-relaxed mb-9">{t('soon.desc')}</p>
 
             <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-3 mb-3">
               <div className="flex-1 flex items-center gap-3 bg-ivory-50/[0.06] border border-ivory-50/[0.14] rounded-full px-5 focus-within:border-gold-500 transition-colors">

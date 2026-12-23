@@ -30,7 +30,7 @@ const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             <button onClick={() => onNavigate('home')} className="w-fit mb-6 transition-transform duration-500 hover:scale-[1.02]">
               <BrandLogo tone="light" size={42} />
             </button>
-            <p className="text-ivory-200/60 text-[15px] leading-relaxed font-light max-w-md mb-7">
+            <p className="text-ivory-200/80 text-[15px] leading-relaxed max-w-md mb-7">
               {t('footer.desc')}
             </p>
             <div className="flex gap-2.5">
@@ -51,7 +51,7 @@ const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
           <div className="grid grid-cols-2 sm:grid-cols-3 md:col-span-12 lg:col-span-7 gap-8 lg:gap-6">
             <div>
               <h4 className="kicker text-gold-400 mb-5">{t('nav.layanan')}</h4>
-              <ul className="space-y-3 text-[13px] text-ivory-200/65 font-light">
+              <ul className="space-y-3 text-[13px] text-ivory-200/80">
                 <li><button onClick={() => onNavigate('articles')} className="hover:text-gold-300 transition-colors text-left">{t('nav.literasi')}</button></li>
                 <li><button onClick={() => onNavigate('glossary')} className="hover:text-gold-300 transition-colors text-left">{t('nav.pustaka')}</button></li>
                 <li><button onClick={() => onNavigate('ai-hub')} className="hover:text-gold-300 transition-colors text-left">{t('nav.aiLegalHub')}</button></li>
@@ -64,7 +64,7 @@ const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
 
             <div>
               <h4 className="kicker text-gold-400 mb-5">{t('footer.perusahaan')}</h4>
-              <ul className="space-y-3 text-[13px] text-ivory-200/65 font-light">
+              <ul className="space-y-3 text-[13px] text-ivory-200/80">
                 <li><button onClick={() => onNavigate('about')} className="hover:text-gold-300 transition-colors text-left">{t('footer.tentangKami')}</button></li>
                 <li><button onClick={() => onNavigate('articles')} className="hover:text-gold-300 transition-colors text-left">{t('footer.blog')}</button></li>
               </ul>
@@ -72,7 +72,7 @@ const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
 
             <div className="col-span-2 sm:col-span-1">
               <h4 className="kicker text-gold-400 mb-5">{t('footer.dukungan')}</h4>
-              <ul className="space-y-3 text-[13px] text-ivory-200/65 font-light">
+              <ul className="space-y-3 text-[13px] text-ivory-200/80">
                 <li><button onClick={() => onNavigate('contact')} className="hover:text-gold-300 transition-colors text-left">{t('footer.hubungi')}</button></li>
                 <li><button onClick={() => onNavigate('terms')} className="hover:text-gold-300 transition-colors text-left">{t('footer.syarat')}</button></li>
                 <li><button onClick={() => onNavigate('privacy')} className="hover:text-gold-300 transition-colors text-left">{t('footer.kebijakan')}</button></li>

@@ -7,6 +7,7 @@ import {
 import { Article, Specialization } from '../types';
 import { useLanguage } from '../contexts/LanguageContext';
 import LiteracyHero from './LiteracyHero';
+import LegalDisclaimer from './LegalDisclaimer';
 
 interface LiteracyHomeProps {
   articles: Article[];
@@ -17,7 +18,7 @@ interface LiteracyHomeProps {
 
 const TOPICS: { spec: Specialization; icon: React.ReactNode; tint: string }[] = [
   { spec: Specialization.CIVIL, icon: <Scale size={26} strokeWidth={2.3} />, tint: 'bg-navy-900 text-gold-400 group-hover:bg-gold-500 group-hover:text-navy-950' },
-  { spec: Specialization.FAMILY, icon: <Heart size={26} strokeWidth={2.3} />, tint: 'bg-rose-600 text-white group-hover:bg-navy-900 group-hover:text-gold-400' },
+  { spec: Specialization.FAMILY, icon: <Heart size={26} strokeWidth={2.3} />, tint: 'bg-navy-900 text-gold-400 group-hover:bg-gold-500 group-hover:text-navy-950' },
   { spec: Specialization.CRIMINAL, icon: <Landmark size={26} strokeWidth={2.3} />, tint: 'bg-navy-900 text-gold-400 group-hover:bg-gold-500 group-hover:text-navy-950' },
   { spec: Specialization.CORPORATE, icon: <Briefcase size={26} strokeWidth={2.3} />, tint: 'bg-navy-900 text-gold-400 group-hover:bg-gold-500 group-hover:text-navy-950' },
   { spec: Specialization.LABOR, icon: <Users size={26} strokeWidth={2.3} />, tint: 'bg-navy-900 text-gold-400 group-hover:bg-gold-500 group-hover:text-navy-950' },
@@ -34,7 +35,7 @@ const SectionHead: React.FC<{ kicker: string; title: string; subtitle?: string; 
         <span className={`kicker ${light ? 'text-gold-300' : 'text-gold-700'}`}>{kicker}</span>
       </div>
       <h2 className={`serif-display text-3xl sm:text-4xl md:text-[2.75rem] leading-[1.12] ${light ? 'text-ivory-50' : 'text-navy-950'}`}>{title}</h2>
-      {subtitle && <p className={`mt-4 leading-relaxed font-light ${light ? 'text-ivory-200/65' : 'text-slate-600'}`}>{subtitle}</p>}
+      {subtitle && <p className={`mt-4 leading-relaxed ${light ? 'text-ivory-200/80 font-normal' : 'text-slate-600 font-normal'}`}>{subtitle}</p>}
     </div>
     {action}
   </div>
@@ -142,7 +143,7 @@ const LiteracyHome: React.FC<LiteracyHomeProps> = ({ articles, onNavigate, onArt
                   <h3 className="font-display font-semibold text-2xl sm:text-3xl lg:text-[2.1rem] leading-[1.15] text-ivory-50 mb-3 group-hover:text-gold-300 transition-colors">
                     {featured.title}
                   </h3>
-                  <p className="text-[13.5px] text-ivory-200/70 leading-relaxed line-clamp-2 font-light max-w-xl mb-5">
+                  <p className="text-[13.5px] text-ivory-200/70 leading-relaxed line-clamp-2 max-w-xl mb-5">
                     {featured.excerpt}
                   </p>
                   <div className="flex items-center justify-between">
@@ -176,7 +177,7 @@ const LiteracyHome: React.FC<LiteracyHomeProps> = ({ articles, onNavigate, onArt
                       <h3 className="font-display font-semibold text-[17px] sm:text-lg leading-snug text-ivory-50 mb-2 line-clamp-2 group-hover:text-gold-300 transition-colors">
                         {article.title}
                       </h3>
-                      <p className="text-[12.5px] text-ivory-200/55 leading-relaxed line-clamp-2 font-light">
+                      <p className="text-[12.5px] text-ivory-200/70 leading-relaxed line-clamp-2">
                         {article.excerpt}
                       </p>
                     </div>
@@ -185,7 +186,7 @@ const LiteracyHome: React.FC<LiteracyHomeProps> = ({ articles, onNavigate, onArt
 
                 {sideArticles.length < 2 && (
                   <div className="flex-1 rounded-2xl border border-dashed border-ivory-50/15 p-6 flex items-center justify-center text-center">
-                    <p className="text-ivory-200/45 text-sm font-light">{t('lit.emptyArticles')}</p>
+                    <p className="text-ivory-200/70 text-sm font-normal">{t('lit.emptyArticles')}</p>
                   </div>
                 )}
               </div>
@@ -217,7 +218,7 @@ const LiteracyHome: React.FC<LiteracyHomeProps> = ({ articles, onNavigate, onArt
                 </div>
                 <div className="flex-1">
                   <h3 className="font-display font-semibold text-xl sm:text-[1.35rem] text-navy-900 mb-2.5 leading-snug">{tool.title}</h3>
-                  <p className="text-slate-600 text-sm leading-relaxed font-light mb-6">{tool.desc}</p>
+                  <p className="text-slate-600 text-sm leading-relaxed mb-6">{tool.desc}</p>
                   <span className="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.2em] text-gold-700 group-hover:text-navy-900 transition-colors">
                     {t('lit.bukaAlat')}
                     <ArrowRight size={14} strokeWidth={2.6} className="transition-transform duration-300 group-hover:translate-x-1" />
@@ -238,7 +239,7 @@ const LiteracyHome: React.FC<LiteracyHomeProps> = ({ articles, onNavigate, onArt
           <div className="flex-1 relative">
             <span className="kicker text-gold-300 block mb-2">{t('nav.pustaka')}</span>
             <h2 className="font-display font-semibold text-2xl sm:text-3xl text-ivory-50 mb-2">{t('lit.glossTitle')}</h2>
-            <p className="text-ivory-200/65 leading-relaxed font-light max-w-2xl">{t('lit.glossSubtitle')}</p>
+            <p className="text-ivory-200/65 leading-relaxed max-w-2xl">{t('lit.glossSubtitle')}</p>
           </div>
           <button
             onClick={() => onNavigate('glossary')}
@@ -264,6 +265,11 @@ const LiteracyHome: React.FC<LiteracyHomeProps> = ({ articles, onNavigate, onArt
         </div>
       </section>
 
+      {/* ===== Disclaimer ===== */}
+      <section className="pb-16 sm:pb-20 max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
+        <LegalDisclaimer />
+      </section>
+
       {/* ===== Coming soon — lawyer services ===== */}
       <section className="pb-20 sm:pb-28 max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
         <div className="relative bg-navy-950 text-ivory-100 rounded-3xl p-8 sm:p-12 lg:p-16 overflow-hidden">
@@ -275,7 +281,7 @@ const LiteracyHome: React.FC<LiteracyHomeProps> = ({ articles, onNavigate, onArt
                 <Gavel size={14} strokeWidth={2.3} /> {t('lit.soonBadge')}
               </div>
               <h2 className="font-display font-semibold text-3xl sm:text-4xl text-ivory-50 mb-5 leading-[1.15]">{t('lit.soonTitle')}</h2>
-              <p className="text-ivory-200/70 leading-relaxed font-light mb-9 max-w-xl">{t('lit.soonDesc')}</p>
+              <p className="text-ivory-200/70 leading-relaxed mb-9 max-w-xl">{t('lit.soonDesc')}</p>
               <button onClick={() => onNavigate('articles')} className="btn btn-gold rounded-full w-full sm:w-auto">
                 {t('lit.soonCta')}
               </button>

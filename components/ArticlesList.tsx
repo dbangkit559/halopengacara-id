@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Article, Specialization } from '../types';
 import { Search, PenTool, BookOpen, Clock, ArrowRight, X } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
+import LegalDisclaimer from './LegalDisclaimer';
 
 interface ArticlesListProps {
     articles: Article[];
@@ -36,7 +37,7 @@ const ArticlesList: React.FC<ArticlesListProps> = ({ articles, onArticleClick, o
                                 <span className="kicker text-gold-300">{t('nav.literasi')}</span>
                             </div>
                             <h1 className="serif-display text-3xl sm:text-4xl md:text-5xl text-ivory-50 mb-4 leading-[1.1]">{t('blog.title')}</h1>
-                            <p className="text-ivory-200/70 text-base sm:text-lg max-w-2xl font-light leading-relaxed">{t('blog.subtitle')}</p>
+                            <p className="text-ivory-200/70 text-base sm:text-lg max-w-2xl leading-relaxed">{t('blog.subtitle')}</p>
                         </div>
                         <button
                             onClick={onPublishClick}
@@ -71,6 +72,7 @@ const ArticlesList: React.FC<ArticlesListProps> = ({ articles, onArticleClick, o
 
                     {/* Main */}
                     <div className="flex-1 min-w-0">
+                        <LegalDisclaimer className="mb-6" />
                         <div className="bg-ivory-50 rounded-2xl border border-navy-950/[0.07] mb-8 px-5 flex items-center gap-3 focus-within:border-gold-500 transition-colors">
                             <Search className="text-navy-400 shrink-0" size={18} />
                             <input
@@ -113,7 +115,7 @@ const ArticlesList: React.FC<ArticlesListProps> = ({ articles, onArticleClick, o
                                                     {article.summary}
                                                 </p>
                                             )}
-                                            <p className="text-[13px] text-navy-600 leading-relaxed line-clamp-3 mb-5 flex-1 font-light">
+                                            <p className="text-[13px] text-navy-600 leading-relaxed line-clamp-3 mb-5 flex-1">
                                                 {article.excerpt}
                                             </p>
                                             <div className="flex items-center justify-between pt-4 border-t border-navy-950/[0.06] mt-auto">
@@ -133,7 +135,7 @@ const ArticlesList: React.FC<ArticlesListProps> = ({ articles, onArticleClick, o
                             <div className="text-center py-24 bg-ivory-50 rounded-2xl border border-dashed border-navy-950/15 animate-fade-in">
                                 <BookOpen size={44} className="mx-auto text-navy-950/15 mb-5" strokeWidth={1.2} />
                                 <h3 className="font-serif text-2xl text-navy-900 mb-2">{t('blog.noArticles')}</h3>
-                                <p className="text-navy-500 text-sm font-light">{t('blog.tryKeywords')}</p>
+                                <p className="text-navy-500 text-sm">{t('blog.tryKeywords')}</p>
                             </div>
                         )}
                     </div>

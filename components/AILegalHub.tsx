@@ -9,6 +9,7 @@ import {
 } from 'lucide-react';
 import Markdown from './Markdown';
 import { useLanguage } from '../contexts/LanguageContext';
+import LegalDisclaimer from './LegalDisclaimer';
 
 const AILegalHub: React.FC = () => {
     const { language, t } = useLanguage();
@@ -96,6 +97,8 @@ const AILegalHub: React.FC = () => {
                     </h1>
                     <p className="text-slate-500 text-xl max-w-2xl mx-auto font-medium">{t('hub.subheading')}</p>
                 </header>
+
+                <LegalDisclaimer className="mb-10" />
 
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 mb-12">
 

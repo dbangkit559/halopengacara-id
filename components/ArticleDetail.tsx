@@ -1,6 +1,7 @@
 import React from 'react';
 import { Article } from '../types';
 import { ArrowLeft, Clock, Calendar, Bookmark, Facebook, Twitter, Linkedin, BookOpen } from 'lucide-react';
+import LegalDisclaimer from './LegalDisclaimer';
 
 interface ArticleDetailProps {
   article: Article;
@@ -20,7 +21,7 @@ const ArticleDetail: React.FC<ArticleDetailProps> = ({ article, onBack }) => {
         <div className="relative max-w-3xl mx-auto px-5 sm:px-8 pt-32 pb-14 sm:pt-36 sm:pb-16">
           <button
             onClick={onBack}
-            className="inline-flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.22em] text-ivory-200/60 hover:text-gold-300 mb-8 transition-colors"
+            className="flex w-fit items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.22em] text-ivory-200/60 hover:text-gold-300 mb-8 transition-colors"
           >
             <ArrowLeft size={14} /> Kembali ke Artikel
           </button>
@@ -71,6 +72,9 @@ const ArticleDetail: React.FC<ArticleDetailProps> = ({ article, onBack }) => {
             </p>
           </div>
 
+          {/* Disclaimer & Sumber */}
+          <LegalDisclaimer variant="full" className="mt-12" />
+
           {/* Share */}
           <div className="mt-14 pt-8 border-t border-navy-950/[0.08]">
             <p className="text-[10px] font-semibold text-navy-500 uppercase tracking-[0.2em] mb-4">Bagikan Artikel</p>
@@ -96,7 +100,7 @@ const ArticleDetail: React.FC<ArticleDetailProps> = ({ article, onBack }) => {
                 <BookOpen size={13} /> Literasi Hukum
               </div>
               <h2 className="serif-display text-2xl sm:text-3xl text-ivory-50 mb-3">Punya pertanyaan hukum lain?</h2>
-              <p className="text-ivory-200/70 text-sm leading-relaxed font-light max-w-lg">
+              <p className="text-ivory-200/70 text-sm leading-relaxed max-w-lg">
                 Gunakan AI Legal Hub untuk memahami dokumen atau situasi hukum Anda sebagai langkah awal. Selalu verifikasi dengan ahli hukum untuk keputusan final.
               </p>
             </div>

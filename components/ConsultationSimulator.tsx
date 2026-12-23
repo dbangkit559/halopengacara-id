@@ -9,6 +9,7 @@ import { Specialization } from '../types';
 import { getLegalSimulation } from '../services/geminiService';
 import Markdown from './Markdown';
 import { useLanguage } from '../contexts/LanguageContext';
+import LegalDisclaimer from './LegalDisclaimer';
 
 interface SimulatorProps {
     onBack: () => void;
@@ -188,6 +189,8 @@ const ConsultationSimulator: React.FC<SimulatorProps> = ({ onBack, onFindLawyer 
                         {/* STEP 3: RESULTS REPORT */}
                         {step === 3 && simulationResult && (
                             <div className="animate-fade-in-up space-y-12">
+                                <LegalDisclaimer />
+
                                 <header className="flex flex-col md:flex-row justify-between items-center gap-8 bg-slate-50 p-10 rounded-[3rem] border border-slate-100 shadow-inner">
                                     <div className="flex items-center gap-8">
                                         <div className="w-24 h-24 bg-navy-900 text-gold-500 rounded-[2rem] flex items-center justify-center shadow-2xl shadow-navy-900/20">

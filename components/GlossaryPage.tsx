@@ -3,6 +3,7 @@ import { Search, BookOpen, Scale, ArrowLeft, Library, X } from 'lucide-react';
 import { GLOSSARY_TERMS, GlossaryTerm } from '../constants/glossary';
 import { Specialization } from '../types';
 import { useLanguage } from '../contexts/LanguageContext';
+import LegalDisclaimer from './LegalDisclaimer';
 
 interface GlossaryPageProps {
   onBack: () => void;
@@ -34,7 +35,7 @@ const GlossaryPage: React.FC<GlossaryPageProps> = ({ onBack, onExploreArticles }
         <div className="relative max-w-6xl mx-auto px-5 sm:px-8 lg:px-10 pt-32 pb-14 sm:pt-36 sm:pb-16">
           <button
             onClick={onBack}
-            className="inline-flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.22em] text-ivory-200/60 hover:text-gold-300 mb-8 transition-colors"
+            className="flex w-fit items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.22em] text-ivory-200/60 hover:text-gold-300 mb-8 transition-colors"
           >
             <ArrowLeft size={14} /> {t('soon.cta')}
           </button>
@@ -42,11 +43,13 @@ const GlossaryPage: React.FC<GlossaryPageProps> = ({ onBack, onExploreArticles }
             <Library size={13} /> {t('nav.literasi')}
           </div>
           <h1 className="serif-display text-3xl sm:text-4xl md:text-5xl text-ivory-50 mb-4 leading-[1.1]">{t('glossary.title')}</h1>
-          <p className="text-ivory-200/70 text-base sm:text-lg max-w-2xl font-light leading-relaxed">{t('glossary.subtitle')}</p>
+          <p className="text-ivory-200/70 text-base sm:text-lg max-w-2xl leading-relaxed">{t('glossary.subtitle')}</p>
         </div>
       </header>
 
       <div className="max-w-6xl mx-auto px-5 sm:px-8 lg:px-10 py-10 sm:py-14">
+        <LegalDisclaimer className="mb-6" />
+
         {/* Search + filter */}
         <div className="bg-ivory-50 rounded-2xl border border-navy-950/[0.07] p-4 sm:p-5 mb-6">
           <div className="flex items-center gap-3 px-2 sm:px-3 pb-3 border-b border-navy-950/[0.07]">
@@ -92,12 +95,12 @@ const GlossaryPage: React.FC<GlossaryPageProps> = ({ onBack, onExploreArticles }
             {filtered.map((item: GlossaryTerm) => (
               <article key={item.term} className="bg-ivory-50 rounded-2xl border border-navy-950/[0.07] p-6 sm:p-7 flex flex-col gap-3 transition-all duration-500 hover:border-gold-500/50 hover:shadow-premium">
                 <div className="flex items-start justify-between gap-4">
-                  <h2 className="font-serif text-lg sm:text-xl text-navy-950 leading-snug">{item.term}</h2>
+                  <h2 className="font-display font-bold text-lg sm:text-xl text-navy-950 leading-snug">{item.term}</h2>
                   <span className="shrink-0 px-2.5 py-1 rounded-full bg-gold-500/10 text-gold-700 text-[9px] font-semibold uppercase tracking-[0.16em]">{t('spec.' + item.category)}</span>
                 </div>
-                <p className="text-[13.5px] text-navy-700 leading-relaxed">{item.definition}</p>
+                <p className="text-[14px] text-navy-700 leading-relaxed font-normal">{item.definition}</p>
                 {item.example && (
-                  <p className="text-[12.5px] text-navy-500 leading-relaxed italic border-l-2 border-gold-500 pl-3">{item.example}</p>
+                  <p className="text-[13px] text-navy-600 leading-relaxed italic font-normal border-l-2 border-gold-500 pl-3">{item.example}</p>
                 )}
                 {onExploreArticles && (
                   <button
@@ -113,7 +116,7 @@ const GlossaryPage: React.FC<GlossaryPageProps> = ({ onBack, onExploreArticles }
         ) : (
           <div className="text-center py-20 bg-ivory-50 rounded-2xl border border-dashed border-navy-950/15">
             <Scale size={36} className="mx-auto text-navy-950/15 mb-4" strokeWidth={1.2} />
-            <p className="text-navy-500 text-sm">{t('glossary.empty')}</p>
+            <p className="text-navy-500 text-sm font-normal">{t('glossary.empty')}</p>
           </div>
         )}
       </div>
