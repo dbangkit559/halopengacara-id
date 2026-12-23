@@ -1,7 +1,8 @@
 import React from 'react';
 import {
-  BookOpen, Scale, Briefcase, Heart, Home, Copyright, FileText,
-  Sparkles, ArrowRight, Library, Users, ShieldCheck, Landmark, Calculator
+  BookOpen, Scale, Briefcase, Heart, Home, Copyright,
+  Sparkles, ArrowRight, Library, Users, ShieldCheck, Landmark, Calculator, FileText, Gavel,
+  Quote, Clock, CheckCircle2
 } from 'lucide-react';
 import { Article, Specialization } from '../types';
 import { useLanguage } from '../contexts/LanguageContext';
@@ -14,186 +15,283 @@ interface LiteracyHomeProps {
   onCategoryClick?: (category: string) => void;
 }
 
-const TOPICS: { spec: Specialization; icon: React.ReactNode }[] = [
-  { spec: Specialization.CIVIL, icon: <Scale size={22} /> },
-  { spec: Specialization.FAMILY, icon: <Heart size={22} /> },
-  { spec: Specialization.CRIMINAL, icon: <Landmark size={22} /> },
-  { spec: Specialization.CORPORATE, icon: <Briefcase size={22} /> },
-  { spec: Specialization.LABOR, icon: <Users size={22} /> },
-  { spec: Specialization.PROPERTY, icon: <Home size={22} /> },
-  { spec: Specialization.INTELLECTUAL_PROPERTY, icon: <Copyright size={22} /> },
-  { spec: Specialization.TAX, icon: <Calculator size={22} /> },
+const TOPICS: { spec: Specialization; icon: React.ReactNode; tint: string }[] = [
+  { spec: Specialization.CIVIL, icon: <Scale size={26} strokeWidth={2.3} />, tint: 'bg-navy-900 text-gold-400 group-hover:bg-gold-500 group-hover:text-navy-950' },
+  { spec: Specialization.FAMILY, icon: <Heart size={26} strokeWidth={2.3} />, tint: 'bg-rose-600 text-white group-hover:bg-navy-900 group-hover:text-gold-400' },
+  { spec: Specialization.CRIMINAL, icon: <Landmark size={26} strokeWidth={2.3} />, tint: 'bg-navy-900 text-gold-400 group-hover:bg-gold-500 group-hover:text-navy-950' },
+  { spec: Specialization.CORPORATE, icon: <Briefcase size={26} strokeWidth={2.3} />, tint: 'bg-navy-900 text-gold-400 group-hover:bg-gold-500 group-hover:text-navy-950' },
+  { spec: Specialization.LABOR, icon: <Users size={26} strokeWidth={2.3} />, tint: 'bg-navy-900 text-gold-400 group-hover:bg-gold-500 group-hover:text-navy-950' },
+  { spec: Specialization.PROPERTY, icon: <Home size={26} strokeWidth={2.3} />, tint: 'bg-navy-900 text-gold-400 group-hover:bg-gold-500 group-hover:text-navy-950' },
+  { spec: Specialization.INTELLECTUAL_PROPERTY, icon: <Copyright size={26} strokeWidth={2.3} />, tint: 'bg-navy-900 text-gold-400 group-hover:bg-gold-500 group-hover:text-navy-950' },
+  { spec: Specialization.TAX, icon: <Calculator size={26} strokeWidth={2.3} />, tint: 'bg-navy-900 text-gold-400 group-hover:bg-gold-500 group-hover:text-navy-950' },
 ];
+
+const SectionHead: React.FC<{ kicker: string; title: string; subtitle?: string; light?: boolean; action?: React.ReactNode }> = ({ kicker, title, subtitle, light, action }) => (
+  <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-5 mb-10 sm:mb-14">
+    <div className="max-w-2xl">
+      <div className="flex items-center gap-3 mb-4">
+        <span className={`h-0.5 w-10 ${light ? 'bg-gold-400' : 'bg-gold-500'}`} />
+        <span className={`kicker ${light ? 'text-gold-300' : 'text-gold-700'}`}>{kicker}</span>
+      </div>
+      <h2 className={`serif-display text-3xl sm:text-4xl md:text-[2.75rem] leading-[1.12] ${light ? 'text-ivory-50' : 'text-navy-950'}`}>{title}</h2>
+      {subtitle && <p className={`mt-4 leading-relaxed font-light ${light ? 'text-ivory-200/65' : 'text-slate-600'}`}>{subtitle}</p>}
+    </div>
+    {action}
+  </div>
+);
 
 const LiteracyHome: React.FC<LiteracyHomeProps> = ({ articles, onNavigate, onArticleClick, onCategoryClick }) => {
   const { t } = useLanguage();
 
-  const published = articles.filter(a => a.status === 'PUBLISHED').slice(0, 3);
+  const published = articles.filter(a => a.status === 'PUBLISHED');
+  const [featured, ...rest] = published;
+  const sideArticles = rest.slice(0, 2);
 
   const tools = [
     {
       id: 'ai-hub',
       title: t('lit.toolAuditTitle'),
       desc: t('lit.toolAuditDesc'),
-      icon: <ShieldCheck size={24} />,
+      icon: <ShieldCheck size={26} strokeWidth={2.3} />,
     },
     {
       id: 'simulation',
       title: t('lit.toolSimTitle'),
       desc: t('lit.toolSimDesc'),
-      icon: <Sparkles size={24} />,
+      icon: <Sparkles size={26} strokeWidth={2.3} />,
     },
   ];
 
   return (
-    <div className="animate-fade-in">
+    <div className="animate-fade-in bg-ivory-50">
       <LiteracyHero onNavigate={onNavigate} />
 
-      {/* Topics */}
-      <section className="py-24 max-w-7xl mx-auto px-6">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
-          <div>
-            <div className="flex items-center gap-3 text-gold-500 mb-3">
-              <Library size={18} />
-              <span className="font-black uppercase tracking-[0.3em] text-[10px]">{t('nav.literasi')}</span>
-            </div>
-            <h2 className="text-3xl md:text-4xl font-black text-navy-950 tracking-tighter">{t('lit.catTitle')}</h2>
-            <p className="text-slate-500 font-medium mt-2 max-w-xl">{t('lit.catSubtitle')}</p>
-          </div>
-        </div>
+      {/* ===== Topics ===== */}
+      <section className="relative py-20 sm:py-24 lg:py-28 max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
+        <SectionHead kicker={t('nav.literasi')} title={t('lit.catTitle')} subtitle={t('lit.catSubtitle')} />
 
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-5">
-          {TOPICS.map(topic => (
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-5">
+          {TOPICS.map((topic, idx) => (
             <button
               key={topic.spec}
               onClick={() => (onCategoryClick ? onCategoryClick(topic.spec) : onNavigate('articles'))}
-              className="group bg-white rounded-[2rem] border border-slate-100 shadow-sm p-7 text-left hover:-translate-y-1 hover:shadow-premium transition-all"
+              className="group relative bg-white rounded-2xl border border-navy-900/[0.08] p-5 sm:p-7 text-left transition-all duration-500 hover:border-gold-500 hover:shadow-premium hover:-translate-y-1.5 overflow-hidden"
             >
-              <div className="w-12 h-12 rounded-2xl bg-slate-50 flex items-center justify-center text-navy-950 group-hover:bg-navy-950 group-hover:text-gold-400 transition-all mb-5">
-                {topic.icon}
-              </div>
-              <h3 className="font-black text-sm text-navy-950 tracking-tight mb-1">{t('spec.' + topic.spec)}</h3>
-              <span className="text-[10px] font-black uppercase tracking-widest text-slate-400 group-hover:text-gold-600 transition-colors">
-                {t('lit.exploreLearning')} →
+              {/* index watermark */}
+              <span className="absolute top-3 right-4 font-display font-bold text-3xl sm:text-4xl text-navy-900/[0.06] group-hover:text-gold-500/25 transition-colors select-none">
+                {String(idx + 1).padStart(2, '0')}
               </span>
+
+              <span className={`relative flex items-center justify-center w-14 h-14 rounded-2xl mb-5 shadow-sm transition-all duration-500 ${topic.tint}`}>
+                {topic.icon}
+              </span>
+              <h3 className="font-display font-semibold text-[15px] sm:text-lg text-navy-900 leading-snug mb-2 pr-6">
+                {t('spec.' + topic.spec)}
+              </h3>
+              <span className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.18em] text-slate-500 group-hover:text-gold-700 transition-colors">
+                {t('lit.exploreLearning')}
+                <ArrowRight size={13} strokeWidth={2.6} className="transition-transform duration-300 group-hover:translate-x-1" />
+              </span>
+              {/* bottom accent */}
+              <span className="absolute left-0 bottom-0 h-1 w-0 bg-gold-500 transition-all duration-500 group-hover:w-full" />
             </button>
           ))}
         </div>
       </section>
 
-      {/* Featured articles */}
-      <section className="pb-24 max-w-7xl mx-auto px-6">
-        <div className="flex justify-between items-end mb-12">
-          <div>
-            <h2 className="text-3xl md:text-4xl font-black text-navy-950 tracking-tighter">{t('lit.artikelTitle')}</h2>
-            <p className="text-slate-500 font-medium mt-2 max-w-xl">{t('lit.artikelSubtitle')}</p>
-          </div>
-          <button
-            onClick={() => onNavigate('articles')}
-            className="hidden md:flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-slate-400 hover:text-navy-950 transition-all"
-          >
-            {t('lit.lihatSemua')} <ArrowRight size={14} />
-          </button>
-        </div>
+      {/* ===== Featured reading (magazine layout) ===== */}
+      <section className="py-20 sm:py-24 lg:py-28 bg-navy-900 text-ivory-100 relative overflow-hidden">
+        <div className="absolute inset-0 bg-law-lines opacity-40 pointer-events-none" />
+        <div className="absolute -top-32 right-0 w-[460px] h-[460px] rounded-full bg-gold-500/[0.08] blur-[120px] pointer-events-none" />
 
-        {published.length > 0 ? (
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {published.map(article => (
+        <div className="relative max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
+          <SectionHead
+            light
+            kicker={t('nav.literasi')}
+            title={t('lit.artikelTitle')}
+            subtitle={t('lit.artikelSubtitle')}
+            action={
+              <button onClick={() => onNavigate('articles')} className="link-elegant !text-gold-300 hover:!text-gold-200 shrink-0">
+                {t('lit.lihatSemua')} <ArrowRight size={13} strokeWidth={2.4} />
+              </button>
+            }
+          />
+
+          {featured ? (
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-7">
+              {/* Featured big card */}
               <article
-                key={article.id}
-                onClick={() => onArticleClick(article)}
-                className="bg-white rounded-[2.5rem] border border-slate-100 shadow-sm hover:shadow-premium hover:-translate-y-1 transition-all cursor-pointer overflow-hidden flex flex-col group"
+                onClick={() => onArticleClick(featured)}
+                className="lg:col-span-7 group cursor-pointer relative rounded-3xl overflow-hidden border border-ivory-50/10 min-h-[340px] sm:min-h-[420px] flex flex-col justify-end"
               >
-                <div className="relative h-44 overflow-hidden bg-slate-100">
-                  <img src={article.imageUrl} alt={article.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
-                  <div className="absolute top-4 left-4 bg-navy-950/90 backdrop-blur px-3 py-1 rounded-lg text-[8px] font-black text-white uppercase tracking-widest">
-                    {t('spec.' + article.category)}
+                <img
+                  src={featured.imageUrl}
+                  alt={featured.title}
+                  className="absolute inset-0 w-full h-full object-cover opacity-70 grayscale-[25%] transition-all duration-700 group-hover:scale-105 group-hover:opacity-90 group-hover:grayscale-0"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-navy-950 via-navy-950/60 to-navy-950/10" />
+                <div className="relative p-6 sm:p-9">
+                  <div className="flex items-center gap-2.5 mb-4">
+                    <span className="px-2.5 py-1 rounded-full bg-gold-500 text-navy-950 text-[9px] font-bold uppercase tracking-[0.16em]">
+                      {t('spec.' + featured.category)}
+                    </span>
+                    <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-ivory-200/70">
+                      {featured.readTime}
+                    </span>
                   </div>
-                </div>
-                <div className="p-6 flex flex-col flex-1">
-                  <h3 className="text-lg font-black text-navy-950 leading-snug mb-3 line-clamp-2 tracking-tight group-hover:text-gold-600 transition-colors">
-                    {article.title}
+                  <h3 className="font-display font-semibold text-2xl sm:text-3xl lg:text-[2.1rem] leading-[1.15] text-ivory-50 mb-3 group-hover:text-gold-300 transition-colors">
+                    {featured.title}
                   </h3>
-                  <p className="text-xs font-medium text-slate-500 leading-relaxed line-clamp-3 flex-1">{article.excerpt}</p>
-                  <div className="mt-5 pt-4 border-t border-slate-50 flex items-center justify-between">
-                    <span className="text-[9px] font-black uppercase tracking-widest text-slate-400">{article.publishedAt} • {article.readTime}</span>
-                    <BookOpen size={14} className="text-gold-500" />
+                  <p className="text-[13.5px] text-ivory-200/70 leading-relaxed line-clamp-2 font-light max-w-xl mb-5">
+                    {featured.excerpt}
+                  </p>
+                  <div className="flex items-center justify-between">
+                    <span className="flex items-center gap-2.5">
+                      <img src={featured.authorImageUrl} alt={featured.authorName} className="w-8 h-8 rounded-full object-cover ring-2 ring-gold-500/40" />
+                      <span className="text-[11px] font-medium text-ivory-100">{featured.authorName}</span>
+                    </span>
+                    <span className="w-10 h-10 rounded-full bg-gold-500 text-navy-950 flex items-center justify-center group-hover:bg-ivory-50 transition-colors">
+                      <ArrowRight size={16} strokeWidth={2.6} />
+                    </span>
                   </div>
                 </div>
               </article>
-            ))}
-          </div>
-        ) : (
-          <div className="bg-white rounded-[3rem] border-2 border-dashed border-slate-200 p-16 text-center">
-            <BookOpen size={48} className="mx-auto text-slate-200 mb-4" />
-            <p className="text-slate-400 font-bold">{t('lit.emptyArticles')}</p>
-          </div>
-        )}
-      </section>
 
-      {/* Glossary CTA */}
-      <section className="pb-24 max-w-7xl mx-auto px-6">
-        <div className="bg-white rounded-[3rem] border border-slate-100 shadow-sm p-10 md:p-14 flex flex-col md:flex-row items-start md:items-center gap-8">
-          <div className="w-16 h-16 rounded-[1.75rem] bg-navy-950 flex items-center justify-center text-gold-400 shrink-0">
-            <FileText size={28} />
-          </div>
-          <div className="flex-1">
-            <h2 className="text-2xl md:text-3xl font-black text-navy-950 tracking-tighter mb-2">{t('lit.glossTitle')}</h2>
-            <p className="text-slate-500 font-medium">{t('lit.glossSubtitle')}</p>
-          </div>
-          <button
-            onClick={() => onNavigate('glossary')}
-            className="px-7 py-4 rounded-2xl bg-navy-950 text-white hover:bg-gold-500 hover:text-navy-950 font-black uppercase tracking-[0.2em] text-[10px] transition-all flex items-center gap-2 whitespace-nowrap"
-          >
-            {t('lit.glossLihat')} <ArrowRight size={14} />
-          </button>
+              {/* Side cards */}
+              <div className="lg:col-span-5 flex flex-col gap-5 lg:gap-7">
+                {sideArticles.map(article => (
+                  <article
+                    key={article.id}
+                    onClick={() => onArticleClick(article)}
+                    className="group cursor-pointer flex-1 bg-navy-950/70 border border-ivory-50/10 rounded-2xl overflow-hidden flex flex-col sm:flex-row transition-all duration-500 hover:border-gold-500/50"
+                  >
+                    <div className="relative sm:w-44 shrink-0 h-36 sm:h-auto overflow-hidden">
+                      <img src={article.imageUrl} alt={article.title} className="w-full h-full object-cover opacity-80 transition-transform duration-700 group-hover:scale-105" />
+                      <div className="absolute inset-0 bg-gradient-to-r from-transparent to-navy-950/40 hidden sm:block" />
+                    </div>
+                    <div className="p-5 flex flex-col justify-center flex-1 min-w-0">
+                      <span className="text-[9px] font-bold uppercase tracking-[0.18em] text-gold-300 mb-2">
+                        {t('spec.' + article.category)} · {article.readTime}
+                      </span>
+                      <h3 className="font-display font-semibold text-[17px] sm:text-lg leading-snug text-ivory-50 mb-2 line-clamp-2 group-hover:text-gold-300 transition-colors">
+                        {article.title}
+                      </h3>
+                      <p className="text-[12.5px] text-ivory-200/55 leading-relaxed line-clamp-2 font-light">
+                        {article.excerpt}
+                      </p>
+                    </div>
+                  </article>
+                ))}
+
+                {sideArticles.length < 2 && (
+                  <div className="flex-1 rounded-2xl border border-dashed border-ivory-50/15 p-6 flex items-center justify-center text-center">
+                    <p className="text-ivory-200/45 text-sm font-light">{t('lit.emptyArticles')}</p>
+                  </div>
+                )}
+              </div>
+            </div>
+          ) : (
+            <div className="border border-ivory-50/[0.1] rounded-2xl p-14 text-center">
+              <BookOpen size={40} className="mx-auto text-gold-500/60 mb-4" strokeWidth={1.6} />
+              <p className="text-ivory-200/60">{t('lit.emptyArticles')}</p>
+            </div>
+          )}
         </div>
       </section>
 
-      {/* AI Tools */}
-      <section className="pb-24 max-w-7xl mx-auto px-6">
-        <div className="mb-12">
-          <h2 className="text-3xl md:text-4xl font-black text-navy-950 tracking-tighter">{t('lit.toolsTitle')}</h2>
-          <p className="text-slate-500 font-medium mt-2 max-w-2xl">{t('lit.toolsSubtitle')}</p>
-        </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+      {/* ===== Tools ===== */}
+      <section className="py-20 sm:py-24 lg:py-28 max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
+        <SectionHead kicker={t('nav.layanan')} title={t('lit.toolsTitle')} subtitle={t('lit.toolsSubtitle')} />
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5 lg:gap-7">
           {tools.map(tool => (
             <div
               key={tool.id}
               onClick={() => onNavigate(tool.id)}
-              className="bg-white rounded-[2.5rem] border border-slate-100 shadow-sm p-8 flex items-start gap-6 cursor-pointer hover:-translate-y-1 hover:shadow-premium transition-all group"
+              className="group cursor-pointer relative bg-white rounded-3xl border border-navy-900/[0.08] p-7 sm:p-9 overflow-hidden transition-all duration-500 hover:border-gold-500 hover:shadow-premium hover:-translate-y-1.5"
             >
-              <div className="bg-slate-50 p-5 rounded-2xl text-navy-950 group-hover:bg-navy-950 group-hover:text-gold-400 transition-all shrink-0">
-                {tool.icon}
-              </div>
-              <div className="flex-1">
-                <h3 className="font-black text-navy-950 uppercase text-xs tracking-widest mb-2">{tool.title}</h3>
-                <p className="text-slate-500 text-sm font-medium leading-relaxed mb-4">{tool.desc}</p>
-                <span className="flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-gold-600 group-hover:text-navy-950 transition-colors">
-                  {t('lit.bukaAlat')} <ArrowRight size={12} />
-                </span>
+              <div className="absolute -right-10 -top-10 w-40 h-40 rounded-full bg-gold-500/[0.07] blur-2xl transition-transform duration-700 group-hover:scale-125" />
+              <div className="relative flex flex-col sm:flex-row items-start gap-6">
+                <div className="w-16 h-16 rounded-2xl bg-navy-900 text-gold-400 flex items-center justify-center shrink-0 transition-all duration-500 group-hover:bg-gold-500 group-hover:text-navy-950 group-hover:scale-105 shadow-sm">
+                  {tool.icon}
+                </div>
+                <div className="flex-1">
+                  <h3 className="font-display font-semibold text-xl sm:text-[1.35rem] text-navy-900 mb-2.5 leading-snug">{tool.title}</h3>
+                  <p className="text-slate-600 text-sm leading-relaxed font-light mb-6">{tool.desc}</p>
+                  <span className="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.2em] text-gold-700 group-hover:text-navy-900 transition-colors">
+                    {t('lit.bukaAlat')}
+                    <ArrowRight size={14} strokeWidth={2.6} className="transition-transform duration-300 group-hover:translate-x-1" />
+                  </span>
+                </div>
               </div>
             </div>
           ))}
         </div>
+
+        {/* ===== Glossary band ===== */}
+        <div className="mt-7 lg:mt-9 relative rounded-3xl bg-navy-900 text-ivory-100 p-7 sm:p-10 lg:p-12 flex flex-col md:flex-row items-start md:items-center gap-7 md:gap-10 overflow-hidden">
+          <div className="absolute inset-0 bg-law-lines opacity-40 pointer-events-none" />
+          <div className="absolute -right-16 -top-16 w-56 h-56 rounded-full bg-gold-500/10 blur-2xl pointer-events-none" />
+          <div className="relative w-16 h-16 rounded-2xl bg-gold-500 text-navy-950 flex items-center justify-center shrink-0">
+            <FileText size={28} strokeWidth={2.3} />
+          </div>
+          <div className="flex-1 relative">
+            <span className="kicker text-gold-300 block mb-2">{t('nav.pustaka')}</span>
+            <h2 className="font-display font-semibold text-2xl sm:text-3xl text-ivory-50 mb-2">{t('lit.glossTitle')}</h2>
+            <p className="text-ivory-200/65 leading-relaxed font-light max-w-2xl">{t('lit.glossSubtitle')}</p>
+          </div>
+          <button
+            onClick={() => onNavigate('glossary')}
+            className="btn btn-gold rounded-full shrink-0 w-full md:w-auto"
+          >
+            {t('lit.glossLihat')} <ArrowRight size={14} strokeWidth={2.4} />
+          </button>
+        </div>
       </section>
 
-      {/* Coming soon — lawyer services */}
-      <section className="pb-28 max-w-7xl mx-auto px-6">
-        <div className="bg-navy-950 rounded-[3rem] p-10 md:p-16 text-white relative overflow-hidden">
-          <div className="absolute top-0 right-0 w-96 h-96 bg-gold-500/10 rounded-full blur-[120px] -mr-20 -mt-20"></div>
-          <div className="relative z-10 max-w-2xl">
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 border border-white/15 text-gold-300 text-[9px] font-black uppercase tracking-[0.35em] mb-6">
-              <Sparkles size={12} /> {t('lit.soonBadge')}
+      {/* ===== Quote band ===== */}
+      <section className="pb-20 sm:pb-24 max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
+        <div className="relative rounded-3xl border border-navy-900/[0.08] bg-white px-7 py-10 sm:px-14 sm:py-14 text-center overflow-hidden">
+          <Quote size={44} strokeWidth={1.8} className="mx-auto text-gold-500 mb-5" />
+          <p className="font-display font-medium italic text-xl sm:text-2xl md:text-3xl text-navy-900 leading-[1.35] max-w-3xl mx-auto mb-5">
+            “Hukum bukan milik ahli hukum saja — setiap warga berhak memahami hak dan kewajibannya.”
+          </p>
+          <div className="flex items-center justify-center gap-3">
+            <span className="h-px w-8 bg-gold-500" />
+            <span className="kicker text-slate-500">Halopengacara.id</span>
+            <span className="h-px w-8 bg-gold-500" />
+          </div>
+        </div>
+      </section>
+
+      {/* ===== Coming soon — lawyer services ===== */}
+      <section className="pb-20 sm:pb-28 max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
+        <div className="relative bg-navy-950 text-ivory-100 rounded-3xl p-8 sm:p-12 lg:p-16 overflow-hidden">
+          <div className="absolute inset-0 bg-law-lines opacity-50 pointer-events-none" />
+          <div className="absolute -top-24 -right-16 w-80 h-80 rounded-full bg-gold-500/[0.1] blur-[100px] pointer-events-none" />
+          <div className="relative z-10 grid lg:grid-cols-2 gap-10 items-center">
+            <div>
+              <div className="inline-flex items-center gap-2 kicker text-gold-300 mb-5">
+                <Gavel size={14} strokeWidth={2.3} /> {t('lit.soonBadge')}
+              </div>
+              <h2 className="font-display font-semibold text-3xl sm:text-4xl text-ivory-50 mb-5 leading-[1.15]">{t('lit.soonTitle')}</h2>
+              <p className="text-ivory-200/70 leading-relaxed font-light mb-9 max-w-xl">{t('lit.soonDesc')}</p>
+              <button onClick={() => onNavigate('articles')} className="btn btn-gold rounded-full w-full sm:w-auto">
+                {t('lit.soonCta')}
+              </button>
             </div>
-            <h2 className="text-3xl md:text-4xl font-black tracking-tighter mb-4">{t('lit.soonTitle')}</h2>
-            <p className="text-slate-300 leading-relaxed font-medium mb-8">{t('lit.soonDesc')}</p>
-            <button
-              onClick={() => onNavigate('articles')}
-              className="px-8 py-4 rounded-2xl bg-gold-500 text-navy-950 hover:bg-white font-black uppercase tracking-[0.2em] text-[10px] transition-all"
-            >
-              {t('lit.soonCta')}
-            </button>
+            <div className="hidden lg:grid grid-cols-3 gap-3">
+              {[
+                { icon: <Users size={22} strokeWidth={2.3} />, label: 'Direktori Advokat' },
+                { icon: <Clock size={22} strokeWidth={2.3} />, label: 'Booking Konsultasi' },
+                { icon: <CheckCircle2 size={22} strokeWidth={2.3} />, label: 'Advokat Terverifikasi' },
+              ].map((x, i) => (
+                <div key={i} className="rounded-2xl border border-ivory-50/10 bg-navy-900/60 p-5 flex flex-col items-center text-center gap-3">
+                  <span className="w-12 h-12 rounded-xl bg-gold-500/15 text-gold-300 flex items-center justify-center">{x.icon}</span>
+                  <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-ivory-200/70 leading-snug">{x.label}</span>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>

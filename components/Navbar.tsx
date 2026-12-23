@@ -1,8 +1,8 @@
-
 import React, { useState, useEffect, useRef } from 'react';
-import { Menu, X, Gavel, User, MessageSquare, ChevronDown, Sparkles, ChevronRight, Globe } from 'lucide-react';
+import { Menu, X, User, MessageSquare, ChevronDown, Sparkles, ChevronRight, Globe, Scale, BookOpen, Library, Sparkle } from 'lucide-react';
 import { useLanguage, Language } from '../contexts/LanguageContext';
 import { LAWYER_MARKETPLACE_ENABLED, AUTH_ENABLED } from '../config/features';
+import BrandLogo from './BrandLogo';
 
 interface NavbarProps {
   onNavigate: (page: string) => void;
@@ -31,18 +31,25 @@ const Navbar: React.FC<NavbarProps> = ({ onNavigate, pendingBookings = 0, user, 
   const langTimeoutRef = useRef<number | null>(null);
 
   useEffect(() => {
-    const handleScroll = () => setIsScrolled(window.scrollY > 20);
-    window.addEventListener('scroll', handleScroll);
+    const handleScroll = () => setIsScrolled(window.scrollY > 24);
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
   useEffect(() => {
     const handleResize = () => {
-      if (window.innerWidth >= 768) setIsOpen(false);
+      if (window.innerWidth >= 1024) setIsOpen(false);
     };
     window.addEventListener('resize', handleResize);
     return () => window.removeEventListener('resize', handleResize);
   }, []);
+
+  // Lock body scroll when mobile menu is open
+  useEffect(() => {
+    document.body.style.overflow = isOpen ? 'hidden' : '';
+    return () => { document.body.style.overflow = ''; };
+  }, [isOpen]);
 
   const handleNavClick = (page: string) => {
     onNavigate(page);
@@ -58,7 +65,7 @@ const Navbar: React.FC<NavbarProps> = ({ onNavigate, pendingBookings = 0, user, 
     setShowDropdown(true);
   };
   const handleMouseLeave = () => {
-    timeoutRef.current = window.setTimeout(() => setShowDropdown(false), 200);
+    timeoutRef.current = window.setTimeout(() => setShowDropdown(false), 180);
   };
 
   const handleUserMouseEnter = () => {
@@ -66,7 +73,7 @@ const Navbar: React.FC<NavbarProps> = ({ onNavigate, pendingBookings = 0, user, 
     setShowUserDropdown(true);
   };
   const handleUserMouseLeave = () => {
-    userTimeoutRef.current = window.setTimeout(() => setShowUserDropdown(false), 200);
+    userTimeoutRef.current = window.setTimeout(() => setShowUserDropdown(false), 180);
   };
 
   const handleLangMouseEnter = () => {
@@ -74,13 +81,13 @@ const Navbar: React.FC<NavbarProps> = ({ onNavigate, pendingBookings = 0, user, 
     setShowLangDropdown(true);
   };
   const handleLangMouseLeave = () => {
-    langTimeoutRef.current = window.setTimeout(() => setShowLangDropdown(false), 200);
+    langTimeoutRef.current = window.setTimeout(() => setShowLangDropdown(false), 180);
   };
 
   const services = [
-    ...(LAWYER_MARKETPLACE_ENABLED ? [{ id: 'services', label: t('nav.paketLegalitas'), desc: t('nav.paketLegalitasDesc') }] : []),
-    { id: 'ai-hub', label: t('nav.aiLegalHub'), desc: t('nav.aiLegalHubDesc') },
-    { id: 'simulation', label: t('nav.simulasiKasus'), desc: t('nav.simulasiKasusDesc') },
+    ...(LAWYER_MARKETPLACE_ENABLED ? [{ id: 'services', label: t('nav.paketLegalitas'), desc: t('nav.paketLegalitasDesc'), icon: <Scale size={16} /> }] : []),
+    { id: 'ai-hub', label: t('nav.aiLegalHub'), desc: t('nav.aiLegalHubDesc'), icon: <Sparkles size={16} /> },
+    { id: 'simulation', label: t('nav.simulasiKasus'), desc: t('nav.simulasiKasusDesc'), icon: <Sparkle size={16} /> },
   ];
 
   const getDashboardPage = () => {
@@ -98,306 +105,362 @@ const Navbar: React.FC<NavbarProps> = ({ onNavigate, pendingBookings = 0, user, 
   };
 
   const currentLang = LANG_OPTIONS.find(l => l.code === language) || LANG_OPTIONS[0];
+  // Halaman gelap di bagian atas: navbar transparan -> teks terang; setelah scroll -> teks gelap
+  const navText = isScrolled ? 'text-navy-950' : 'text-ivory-50';
+  const navLink = isScrolled ? 'text-navy-900 hover:text-gold-700' : 'text-ivory-100/85 hover:text-gold-300';
 
   return (
-    <nav
-      className={`fixed w-full z-50 transition-all duration-300 bg-white ${isScrolled
-        ? 'py-3 shadow-premium border-b border-slate-200'
-        : 'py-5 border-b border-slate-100'
-        }`}
-    >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center">
-          {/* Logo */}
-          <div className="flex items-center gap-3 cursor-pointer group" onClick={() => handleNavClick('home')}>
-            <div className="bg-navy-950 p-2.5 rounded-[1.25rem] shadow-lg shadow-navy-950/10 transition-all group-hover:scale-105 group-hover:rotate-3">
-              <Gavel className="h-6 w-6 text-gold-500" />
-            </div>
-            <span className="font-black text-2xl tracking-tighter text-navy-950">
-              <span className="text-gold-500">Halo</span>pengacara<span className="text-gold-500">.id</span>
-            </span>
-          </div>
-
-          {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center gap-8">
-            <div
-              className="relative py-2"
-              onMouseEnter={handleMouseEnter}
-              onMouseLeave={handleMouseLeave}
-            >
-              <button
-                className={`flex items-center gap-1.5 text-[11px] font-black uppercase tracking-widest transition-all ${showDropdown ? 'text-gold-600' : 'text-navy-950 hover:text-gold-600'}`}
-              >
-                {t('nav.layanan')} <ChevronDown size={14} className={`transition-transform duration-300 ${showDropdown ? 'rotate-180' : ''}`} />
-              </button>
-
-              {showDropdown && (
-                <div className="absolute top-full left-1/2 -translate-x-1/2 mt-2 w-72 bg-white rounded-[2rem] shadow-3xl border border-slate-100 p-2 animate-fade-in-up origin-top">
-                  {services.map(item => (
-                    <button
-                      key={item.id}
-                      onClick={() => handleNavClick(item.id)}
-                      className="w-full text-left p-3.5 rounded-2xl hover:bg-slate-50 transition-all flex items-start gap-4 group/item"
-                    >
-                      <div className="bg-slate-100 p-2.5 rounded-xl text-slate-400 group-hover/item:bg-navy-950 group-hover/item:text-gold-500 transition-all">
-                        <Sparkles size={16} />
-                      </div>
-                      <div className="flex-1">
-                        <span className="block font-black text-[10px] uppercase tracking-widest text-navy-950 mb-0.5">{item.label}</span>
-                        <span className="block text-[9px] font-bold text-slate-400 leading-tight uppercase">{item.desc}</span>
-                      </div>
-                      <ChevronRight size={14} className="text-slate-200 mt-1 opacity-0 group-hover/item:opacity-100 transition-all -translate-x-1 group-hover/item:translate-x-0" />
-                    </button>
-                  ))}
-                </div>
-              )}
-            </div>
-            <button onClick={() => handleNavClick('articles')} className="text-[11px] font-black uppercase tracking-widest text-navy-950 hover:text-gold-600 transition-all py-2">{t('nav.literasi')}</button>
-            <button onClick={() => handleNavClick('glossary')} className="text-[11px] font-black uppercase tracking-widest text-navy-950 hover:text-gold-600 transition-all py-2">{t('nav.pustaka')}</button>
-            {LAWYER_MARKETPLACE_ENABLED && (
-              <button onClick={() => handleNavClick('directory')} className="text-[11px] font-black uppercase tracking-widest text-navy-950 hover:text-gold-600 transition-all py-2">{t('nav.cariAdvokat')}</button>
-            )}
-            <button onClick={() => handleNavClick('about')} className="text-[11px] font-black uppercase tracking-widest text-navy-950 hover:text-gold-600 transition-all py-2">{t('nav.visiKami')}</button>
-          </div>
-
-          {/* Desktop Actions */}
-          <div className="hidden md:flex items-center gap-3">
-            {/* Language Switcher */}
-            <div
-              className="relative py-2"
-              onMouseEnter={handleLangMouseEnter}
-              onMouseLeave={handleLangMouseLeave}
-            >
-              <button
-                className="flex items-center gap-2 px-3 py-2.5 rounded-2xl border border-slate-200 bg-slate-50 hover:bg-white hover:border-gold-400 transition-all group shadow-sm"
-                title={t('lang.switchTo')}
-              >
-                <Globe size={14} className="text-slate-400 group-hover:text-gold-500 transition-colors" />
-                <span className="text-[11px] font-black text-navy-950 uppercase tracking-widest">{currentLang.flag} {currentLang.short}</span>
-                <ChevronDown size={12} className={`text-slate-400 transition-transform duration-300 ${showLangDropdown ? 'rotate-180' : ''}`} />
-              </button>
-
-              {showLangDropdown && (
-                <div className="absolute top-full right-0 mt-2 w-52 bg-white rounded-[1.5rem] shadow-3xl border border-slate-100 p-2 animate-fade-in-up origin-top-right z-50">
-                  {LANG_OPTIONS.map(opt => (
-                    <button
-                      key={opt.code}
-                      onClick={() => { setLanguage(opt.code); setShowLangDropdown(false); }}
-                      className={`w-full text-left p-3 rounded-2xl flex items-center gap-3 transition-all ${language === opt.code
-                        ? 'bg-navy-950 text-white'
-                        : 'hover:bg-slate-50 text-navy-950'
-                        }`}
-                    >
-                      <span className="text-lg leading-none">{opt.flag}</span>
-                      <div className="flex flex-col">
-                        <span className="text-[10px] font-black uppercase tracking-widest">{opt.short}</span>
-                        <span className={`text-[9px] font-bold ${language === opt.code ? 'text-gold-400' : 'text-slate-400'}`}>{opt.label}</span>
-                      </div>
-                      {language === opt.code && (
-                        <div className="ml-auto w-2 h-2 rounded-full bg-gold-500"></div>
-                      )}
-                    </button>
-                  ))}
-                </div>
-              )}
-            </div>
-
-            {LAWYER_MARKETPLACE_ENABLED && (
-              <button
-                onClick={() => handleNavClick('consultation-list')}
-                className="p-3 text-navy-950 hover:bg-slate-50 rounded-2xl transition-all relative group"
-                title={t('nav.konsultasiSaya')}
-              >
-                <MessageSquare size={20} />
-                {pendingBookings > 0 && (
-                  <span className="absolute top-2 right-2 w-4 h-4 bg-gold-500 text-white text-[8px] flex items-center justify-center rounded-full border-2 border-white font-black animate-pulse">
-                    {pendingBookings}
-                  </span>
-                )}
-              </button>
-            )}
-
-            <div className="h-6 w-px bg-slate-200 mx-2"></div>
-
-            {user ? (
-              <div
-                className="relative"
-                onMouseEnter={handleUserMouseEnter}
-                onMouseLeave={handleUserMouseLeave}
-              >
-                <button
-                  onClick={() => handleNavClick(getDashboardPage())}
-                  className="flex items-center gap-3 pl-2 pr-5 py-2.5 bg-slate-50 rounded-2xl border border-slate-200 hover:bg-white transition-all group shadow-sm"
-                >
-                  {user.avatar ? (
-                    <img src={user.avatar} className="w-8 h-8 rounded-xl object-cover border border-slate-200 shadow-sm" alt={user.name} />
-                  ) : (
-                    <div className="w-8 h-8 rounded-xl bg-navy-950 flex items-center justify-center text-gold-500">
-                      <User size={16} />
-                    </div>
-                  )}
-                  <div className="flex flex-col items-start">
-                    <span className="text-[10px] font-black uppercase tracking-widest text-navy-950">{getDashboardLabel()}</span>
-                    <span className="text-[8px] text-slate-400 font-bold uppercase truncate max-w-[80px]">{user.name}</span>
-                  </div>
-                  <ChevronDown size={12} className={`text-slate-400 transition-transform ${showUserDropdown ? 'rotate-180' : ''}`} />
-                </button>
-
-                {showUserDropdown && (
-                  <div className="absolute top-full right-0 mt-2 w-48 bg-white rounded-2xl shadow-3xl border border-slate-100 p-2 animate-fade-in-up origin-top-right">
-                    <button
-                      onClick={() => handleNavClick(getDashboardPage())}
-                      className="w-full text-left p-3 rounded-xl hover:bg-slate-50 transition-all flex items-center gap-3 text-[10px] font-black uppercase tracking-widest text-navy-950"
-                    >
-                      <User size={14} className="text-slate-400" />
-                      {t('nav.dashboard')}
-                    </button>
-                    <div className="h-px bg-slate-50 my-1"></div>
-                    <button
-                      onClick={() => onLogout?.()}
-                      className="w-full text-left p-3 rounded-xl hover:bg-red-50 transition-all flex items-center gap-3 text-[10px] font-black uppercase tracking-widest text-red-600"
-                    >
-                      <X size={14} />
-                      {t('nav.keluarAkun')}
-                    </button>
-                  </div>
-                )}
-              </div>
-            ) : AUTH_ENABLED ? (
-              <div className="flex items-center gap-3">
-                <button
-                  onClick={() => handleNavClick('login')}
-                  className="px-6 py-3 text-navy-950 font-black text-[10px] uppercase tracking-[0.2em] hover:bg-slate-50 rounded-2xl transition-all"
-                >
-                  {t('nav.masuk')}
-                </button>
-                {LAWYER_MARKETPLACE_ENABLED && (
-                  <button
-                    onClick={() => handleNavClick('register')}
-                    className="bg-navy-950 text-white px-7 py-3.5 rounded-2xl hover:bg-gold-500 transition-all shadow-xl shadow-navy-950/10 font-black text-[10px] uppercase tracking-[0.25em] active:scale-95"
-                  >
-                    {t('nav.daftarAdvokat')}
-                  </button>
-                )}
-              </div>
-            ) : null}
-          </div>
-
-          {/* Mobile Toggle */}
-          <div className="md:hidden flex items-center gap-2">
-            {/* Mobile Language Switcher */}
-            <div className="relative">
-              <button
-                onClick={() => setShowLangDropdown(!showLangDropdown)}
-                className="p-2.5 text-navy-950 hover:bg-slate-50 rounded-2xl transition-all flex items-center gap-1"
-              >
-                <span className="text-base leading-none">{currentLang.flag}</span>
-                <ChevronDown size={12} className="text-slate-400" />
-              </button>
-              {showLangDropdown && (
-                <div className="absolute top-full right-0 mt-2 w-48 bg-white rounded-2xl shadow-3xl border border-slate-100 p-2 animate-fade-in-up origin-top-right z-50">
-                  {LANG_OPTIONS.map(opt => (
-                    <button
-                      key={opt.code}
-                      onClick={() => { setLanguage(opt.code); setShowLangDropdown(false); }}
-                      className={`w-full text-left p-3 rounded-xl flex items-center gap-3 transition-all ${language === opt.code ? 'bg-navy-950 text-white' : 'hover:bg-slate-50 text-navy-950'}`}
-                    >
-                      <span className="text-lg">{opt.flag}</span>
-                      <span className="text-[10px] font-black uppercase tracking-widest">{opt.label}</span>
-                      {language === opt.code && <div className="ml-auto w-2 h-2 rounded-full bg-gold-500" />}
-                    </button>
-                  ))}
-                </div>
-              )}
-            </div>
-
-            {LAWYER_MARKETPLACE_ENABLED && (
-              <button
-                onClick={() => handleNavClick('consultation-list')}
-                className="p-2.5 text-navy-950 relative"
-              >
-                <MessageSquare size={24} />
-                {pendingBookings > 0 && <span className="absolute top-1 right-1 w-3 h-3 bg-gold-500 rounded-full border-2 border-white"></span>}
-              </button>
-            )}
-            <button onClick={() => setIsOpen(!isOpen)} className="text-navy-950 p-2.5 hover:bg-slate-50 rounded-2xl transition-all active:scale-90">
-              {isOpen ? <X size={28} /> : <Menu size={28} />}
-            </button>
-          </div>
-        </div>
-      </div>
-
-      {/* Mobile Menu Overlay */}
-      <div
-        className={`md:hidden fixed inset-x-0 top-[73px] bg-white shadow-3xl transition-all duration-500 ease-in-out border-t border-slate-100 overflow-y-auto custom-scrollbar z-40 ${isOpen ? 'h-[calc(100vh-73px)] opacity-100' : 'h-0 opacity-0 pointer-events-none'
+    <>
+      <header
+        className={`fixed top-0 inset-x-0 z-50 transition-all duration-500 ${isScrolled
+          ? 'bg-ivory-50/90 backdrop-blur-xl border-b border-navy-950/[0.07] py-3'
+          : 'bg-transparent border-b border-transparent py-5'
           }`}
       >
-        <div className="px-8 py-12 space-y-2 pb-32">
-          <button onClick={() => handleNavClick('home')} className="block w-full text-left py-5 text-sm font-black text-navy-950 border-b border-slate-50 uppercase tracking-[0.3em]">{t('nav.beranda')}</button>
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
+          <div className="flex items-center justify-between gap-6">
 
-          <div className="border-b border-slate-50">
+            {/* Brand */}
             <button
-              onClick={() => setMobileLayananOpen(!mobileLayananOpen)}
-              className="flex items-center justify-between w-full text-left py-5 text-sm font-black text-navy-950 uppercase tracking-[0.3em]"
+              onClick={() => handleNavClick('home')}
+              className="group shrink-0 transition-transform duration-500 hover:scale-[1.02]"
+              aria-label="Halopengacara.id — Beranda"
             >
-              {t('nav.layanan')}
-              <ChevronDown size={20} className={`transition-transform duration-500 ${mobileLayananOpen ? 'rotate-180 text-gold-500' : 'text-slate-400'}`} />
+              <BrandLogo tone={isScrolled ? 'dark' : 'light'} size={40} tagline={t('lit.tagline')} />
             </button>
-            <div className={`overflow-hidden transition-all duration-500 ${mobileLayananOpen ? 'max-h-[600px] pb-6' : 'max-h-0'}`}>
-              <div className="grid grid-cols-1 gap-3 pl-4">
-                {services.map(item => (
-                  <button
-                    key={item.id}
-                    onClick={() => handleNavClick(item.id)}
-                    className="w-full text-left py-5 px-5 rounded-[2rem] bg-slate-50 flex flex-col gap-1.5 transition-all active:bg-slate-100"
-                  >
-                    <div className="flex items-center gap-3">
-                      <Sparkles size={14} className="text-gold-500" />
-                      <span className="text-[11px] font-black uppercase tracking-widest text-navy-950">{item.label}</span>
+
+            {/* Desktop nav */}
+            <nav className="hidden lg:flex items-center gap-9" aria-label="Navigasi utama">
+              <div
+                className="relative py-2"
+                onMouseEnter={handleMouseEnter}
+                onMouseLeave={handleMouseLeave}
+              >
+                <button
+                  className={`flex items-center gap-1.5 text-[10.5px] font-semibold uppercase tracking-[0.22em] transition-colors ${showDropdown ? 'text-gold-500' : navLink}`}
+                  aria-expanded={showDropdown}
+                >
+                  {t('nav.layanan')}
+                  <ChevronDown size={13} className={`transition-transform duration-300 ${showDropdown ? 'rotate-180' : ''}`} />
+                </button>
+
+                {showDropdown && (
+                  <div className="absolute top-full left-1/2 -translate-x-1/2 pt-3 w-80 animate-fade-in-up">
+                    <div className="bg-ivory-50 border border-navy-950/[0.07] shadow-premium rounded-2xl p-2">
+                      {services.map(item => (
+                        <button
+                          key={item.id}
+                          onClick={() => handleNavClick(item.id)}
+                          className="w-full text-left p-3.5 rounded-xl hover:bg-ivory-100 transition-colors flex items-start gap-3.5 group/item"
+                        >
+                          <span className="mt-0.5 w-9 h-9 rounded-full bg-navy-950 text-gold-400 flex items-center justify-center shrink-0 group-hover/item:bg-gold-500 group-hover/item:text-navy-950 transition-colors">
+                            {item.icon}
+                          </span>
+                          <span className="flex-1">
+                            <span className="block font-serif text-[15px] text-navy-950 leading-snug">{item.label}</span>
+                            <span className="block text-[11px] text-navy-500 mt-0.5 leading-snug">{item.desc}</span>
+                          </span>
+                          <ChevronRight size={14} className="text-navy-300 mt-2 opacity-0 group-hover/item:opacity-100 group-hover/item:translate-x-0.5 transition-all" />
+                        </button>
+                      ))}
                     </div>
-                    <span className="text-[10px] text-slate-400 font-bold uppercase tracking-tight pl-6">{item.desc}</span>
-                  </button>
-                ))}
+                  </div>
+                )}
               </div>
+
+              <button onClick={() => handleNavClick('articles')} className={`text-[10.5px] font-semibold uppercase tracking-[0.22em] transition-colors py-2 ${navLink}`}>
+                {t('nav.literasi')}
+              </button>
+              <button onClick={() => handleNavClick('glossary')} className={`text-[10.5px] font-semibold uppercase tracking-[0.22em] transition-colors py-2 ${navLink}`}>
+                {t('nav.pustaka')}
+              </button>
+              {LAWYER_MARKETPLACE_ENABLED && (
+                <button onClick={() => handleNavClick('directory')} className={`text-[10.5px] font-semibold uppercase tracking-[0.22em] transition-colors py-2 ${navLink}`}>
+                  {t('nav.cariAdvokat')}
+                </button>
+              )}
+              <button onClick={() => handleNavClick('about')} className={`text-[10.5px] font-semibold uppercase tracking-[0.22em] transition-colors py-2 ${navLink}`}>
+                {t('nav.visiKami')}
+              </button>
+            </nav>
+
+            {/* Desktop actions */}
+            <div className="hidden lg:flex items-center gap-2.5">
+              {/* Language */}
+              <div
+                className="relative py-2"
+                onMouseEnter={handleLangMouseEnter}
+                onMouseLeave={handleLangMouseLeave}
+              >
+                <button
+                  className={`flex items-center gap-2 px-3 py-2 rounded-full border transition-colors ${isScrolled ? 'border-navy-950/10 text-navy-900 hover:border-gold-500' : 'border-ivory-50/20 text-ivory-100/85 hover:border-gold-400'}`}
+                  aria-label="Ganti bahasa"
+                >
+                  <Globe size={14} className="text-navy-500" />
+                  <span className="text-[10px] font-semibold uppercase tracking-[0.18em]">{currentLang.short}</span>
+                  <ChevronDown size={11} className={`text-navy-400 transition-transform duration-300 ${showLangDropdown ? 'rotate-180' : ''}`} />
+                </button>
+
+                {showLangDropdown && (
+                  <div className="absolute top-full right-0 pt-3 w-52 animate-fade-in-up">
+                    <div className="bg-ivory-50 border border-navy-950/[0.07] shadow-premium rounded-2xl p-2">
+                      {LANG_OPTIONS.map(opt => (
+                        <button
+                          key={opt.code}
+                          onClick={() => { setLanguage(opt.code); setShowLangDropdown(false); }}
+                          className={`w-full text-left px-3.5 py-3 rounded-xl flex items-center gap-3 transition-colors ${language === opt.code ? 'bg-navy-950 text-ivory-50' : 'hover:bg-ivory-100 text-navy-950'}`}
+                        >
+                          <span className="text-base leading-none">{opt.flag}</span>
+                          <span className="flex flex-col">
+                            <span className="text-[10px] font-semibold uppercase tracking-[0.18em]">{opt.short}</span>
+                            <span className={`text-[10px] ${language === opt.code ? 'text-gold-300' : 'text-navy-500'}`}>{opt.label}</span>
+                          </span>
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
+
+              {LAWYER_MARKETPLACE_ENABLED && (
+                <button
+                  onClick={() => handleNavClick('consultation-list')}
+                  className="p-2.5 text-navy-900 hover:text-gold-700 transition-colors relative rounded-full"
+                  title={t('nav.konsultasiSaya')}
+                >
+                  <MessageSquare size={18} />
+                  {pendingBookings > 0 && (
+                    <span className="absolute top-1 right-1 w-4 h-4 bg-gold-500 text-navy-950 text-[9px] flex items-center justify-center rounded-full font-bold">
+                      {pendingBookings}
+                    </span>
+                  )}
+                </button>
+              )}
+
+              <div className={`w-px h-5 mx-1 ${isScrolled ? 'bg-navy-950/10' : 'bg-ivory-50/20'}`} />
+
+              {user ? (
+                <div
+                  className="relative"
+                  onMouseEnter={handleUserMouseEnter}
+                  onMouseLeave={handleUserMouseLeave}
+                >
+                  <button
+                    onClick={() => handleNavClick(getDashboardPage())}
+                    className="flex items-center gap-2.5 pl-1.5 pr-4 py-1.5 rounded-full border border-navy-950/10 hover:border-gold-500 transition-colors"
+                  >
+                    {user.avatar ? (
+                      <img src={user.avatar} className="w-7 h-7 rounded-full object-cover" alt={user.name} />
+                    ) : (
+                      <span className="w-7 h-7 rounded-full bg-navy-950 flex items-center justify-center text-gold-400">
+                        <User size={14} />
+                      </span>
+                    )}
+                    <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-navy-950">{getDashboardLabel()}</span>
+                    <ChevronDown size={11} className={`text-navy-400 transition-transform ${showUserDropdown ? 'rotate-180' : ''}`} />
+                  </button>
+
+                  {showUserDropdown && (
+                    <div className="absolute top-full right-0 pt-3 w-52 animate-fade-in-up">
+                      <div className="bg-ivory-50 border border-navy-950/[0.07] shadow-premium rounded-2xl p-2">
+                        <button
+                          onClick={() => handleNavClick(getDashboardPage())}
+                          className="w-full text-left px-3.5 py-3 rounded-xl hover:bg-ivory-100 transition-colors flex items-center gap-2.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-navy-950"
+                        >
+                          <User size={14} className="text-navy-500" /> {t('nav.dashboard')}
+                        </button>
+                        <div className="h-px bg-navy-950/[0.06] my-1" />
+                        <button
+                          onClick={() => onLogout?.()}
+                          className="w-full text-left px-3.5 py-3 rounded-xl hover:bg-red-50 transition-colors flex items-center gap-2.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-red-700"
+                        >
+                          <X size={14} /> {t('nav.keluarAkun')}
+                        </button>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              ) : AUTH_ENABLED ? (
+                <>
+                  <button
+                    onClick={() => handleNavClick('login')}
+                    className="px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-navy-950 hover:text-gold-700 transition-colors"
+                  >
+                    {t('nav.masuk')}
+                  </button>
+                  {LAWYER_MARKETPLACE_ENABLED && (
+                    <button
+                      onClick={() => handleNavClick('register')}
+                      className="btn btn-ink !py-3 !px-6 !text-[10px] rounded-full"
+                    >
+                      {t('nav.daftarAdvokat')}
+                    </button>
+                  )}
+                </>
+              ) : (
+                <button
+                  onClick={() => handleNavClick('ai-hub')}
+                  className="btn btn-ink !py-3 !px-6 !text-[10px] rounded-full"
+                >
+                  <Sparkles size={13} className="text-gold-400" />
+                  {t('lit.ctaAI')}
+                </button>
+              )}
             </div>
+
+            {/* Mobile controls */}
+            <div className="lg:hidden flex items-center gap-1.5">
+              <button
+                onClick={() => setShowLangDropdown(!showLangDropdown)}
+                className={`p-2.5 rounded-full transition-colors ${isScrolled ? 'text-navy-900 hover:bg-navy-950/5' : 'text-ivory-100 hover:bg-ivory-50/10'}`}
+                aria-label="Ganti bahasa"
+              >
+                <Globe size={18} />
+              </button>
+              {LAWYER_MARKETPLACE_ENABLED && (
+                <button
+                  onClick={() => handleNavClick('consultation-list')}
+                  className="p-2.5 text-navy-900 relative rounded-full hover:bg-navy-950/5 transition-colors"
+                  aria-label={t('nav.konsultasiSaya')}
+                >
+                  <MessageSquare size={18} />
+                  {pendingBookings > 0 && <span className="absolute top-2 right-2 w-2 h-2 bg-gold-500 rounded-full" />}
+                </button>
+              )}
+              <button
+                onClick={() => setIsOpen(!isOpen)}
+                className={`p-2.5 rounded-full transition-colors active:scale-95 ${isOpen || isScrolled ? 'text-navy-950 hover:bg-navy-950/5' : 'text-ivory-50 hover:bg-ivory-50/10'}`}
+                aria-label={isOpen ? 'Tutup menu' : 'Buka menu'}
+                aria-expanded={isOpen}
+              >
+                {isOpen ? <X size={22} /> : <Menu size={22} />}
+              </button>
+
+              {/* Mobile language sheet */}
+              {showLangDropdown && (
+                <div className="absolute top-full right-4 mt-2 w-48 animate-fade-in-up">
+                  <div className="bg-ivory-50 border border-navy-950/[0.07] shadow-premium rounded-2xl p-2">
+                    {LANG_OPTIONS.map(opt => (
+                      <button
+                        key={opt.code}
+                        onClick={() => { setLanguage(opt.code); setShowLangDropdown(false); }}
+                        className={`w-full text-left px-3.5 py-3 rounded-xl flex items-center gap-3 transition-colors ${language === opt.code ? 'bg-navy-950 text-ivory-50' : 'hover:bg-ivory-100 text-navy-950'}`}
+                      >
+                        <span className="text-base">{opt.flag}</span>
+                        <span className="text-[10px] font-semibold uppercase tracking-[0.16em]">{opt.label}</span>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+
+          </div>
+        </div>
+      </header>
+
+      {/* Mobile drawer */}
+      <div
+        className={`lg:hidden fixed inset-0 z-40 transition-opacity duration-300 ${isOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'}`}
+        aria-hidden={!isOpen}
+      >
+        <div className="absolute inset-0 bg-navy-950/50 backdrop-blur-sm" onClick={() => setIsOpen(false)} />
+        <div
+          className={`absolute top-0 right-0 h-full w-[86%] max-w-sm bg-ivory-50 shadow-3xl flex flex-col transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${isOpen ? 'translate-x-0' : 'translate-x-full'}`}
+        >
+          <div className="flex items-center justify-between px-6 h-[68px] border-b border-navy-950/[0.07] shrink-0">
+            <span className="font-serif text-lg text-navy-950">Menu</span>
+            <button onClick={() => setIsOpen(false)} className="p-2 text-navy-900 hover:text-gold-700 rounded-full" aria-label="Tutup menu">
+              <X size={20} />
+            </button>
           </div>
 
-          <button onClick={() => handleNavClick('articles')} className="block w-full text-left py-5 text-sm font-black text-navy-950 border-b border-slate-50 uppercase tracking-[0.3em]">{t('nav.literasi')}</button>
-          <button onClick={() => handleNavClick('glossary')} className="block w-full text-left py-5 text-sm font-black text-navy-950 border-b border-slate-50 uppercase tracking-[0.3em]">{t('nav.pustaka')}</button>
-          {LAWYER_MARKETPLACE_ENABLED && (
-            <button onClick={() => handleNavClick('directory')} className="block w-full text-left py-5 text-sm font-black text-navy-950 border-b border-slate-50 uppercase tracking-[0.3em]">{t('nav.direktori')}</button>
-          )}
-          <button onClick={() => handleNavClick('about')} className="block w-full text-left py-5 text-sm font-black text-navy-950 border-b border-slate-50 uppercase tracking-[0.3em]">{t('nav.visiPlatform')}</button>
+          <div className="flex-1 overflow-y-auto custom-scrollbar px-6 py-6">
+            <nav className="flex flex-col" aria-label="Navigasi mobile">
+              <button onClick={() => handleNavClick('home')} className="text-left py-4 border-b border-navy-950/[0.06] font-serif text-xl text-navy-950 hover:text-gold-700 transition-colors">
+                {t('nav.beranda')}
+              </button>
 
-          <div className="pt-12 grid grid-cols-1 gap-4">
-            {user ? (
-              <>
+              <div className="border-b border-navy-950/[0.06]">
                 <button
-                  onClick={() => handleNavClick(getDashboardPage())}
-                  className="w-full bg-navy-950 text-white py-6 rounded-[2rem] font-black uppercase text-xs tracking-[0.4em] shadow-2xl flex items-center justify-center gap-3"
+                  onClick={() => setMobileLayananOpen(!mobileLayananOpen)}
+                  className="flex items-center justify-between w-full text-left py-4 font-serif text-xl text-navy-950 hover:text-gold-700 transition-colors"
+                  aria-expanded={mobileLayananOpen}
                 >
-                  <User size={18} className="text-gold-500" />
-                  {getDashboardLabel()}
+                  {t('nav.layanan')}
+                  <ChevronDown size={18} className={`transition-transform duration-300 text-gold-600 ${mobileLayananOpen ? 'rotate-180' : ''}`} />
                 </button>
-                <button
-                  onClick={() => { onLogout?.(); setIsOpen(false); }}
-                  className="w-full bg-slate-50 text-red-600 py-6 rounded-[2rem] font-black uppercase text-xs tracking-[0.4em] border border-red-50"
-                >
-                  {t('nav.keluarAkun')}
+                <div className={`overflow-hidden transition-all duration-400 ${mobileLayananOpen ? 'max-h-[420px] pb-3' : 'max-h-0'}`}>
+                  <div className="flex flex-col gap-1.5">
+                    {services.map(item => (
+                      <button
+                        key={item.id}
+                        onClick={() => handleNavClick(item.id)}
+                        className="w-full text-left p-3.5 rounded-xl bg-white border border-navy-950/[0.05] flex items-center gap-3.5 hover:border-gold-400 transition-colors"
+                      >
+                        <span className="w-9 h-9 rounded-full bg-navy-950 text-gold-400 flex items-center justify-center shrink-0">{item.icon}</span>
+                        <span className="flex-1">
+                          <span className="block font-serif text-[15px] text-navy-950 leading-snug">{item.label}</span>
+                          <span className="block text-[11px] text-navy-500 mt-0.5">{item.desc}</span>
+                        </span>
+                        <ChevronRight size={14} className="text-navy-300" />
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              <button onClick={() => handleNavClick('articles')} className="text-left py-4 border-b border-navy-950/[0.06] font-serif text-xl text-navy-950 hover:text-gold-700 transition-colors">
+                {t('nav.literasi')}
+              </button>
+              <button onClick={() => handleNavClick('glossary')} className="text-left py-4 border-b border-navy-950/[0.06] font-serif text-xl text-navy-950 hover:text-gold-700 transition-colors">
+                {t('nav.pustaka')}
+              </button>
+              {LAWYER_MARKETPLACE_ENABLED && (
+                <button onClick={() => handleNavClick('directory')} className="text-left py-4 border-b border-navy-950/[0.06] font-serif text-xl text-navy-950 hover:text-gold-700 transition-colors">
+                  {t('nav.direktori')}
                 </button>
-              </>
-            ) : AUTH_ENABLED ? (
-              <>
-                <button onClick={() => handleNavClick('login')} className="w-full text-center text-navy-950 font-black py-6 border-2 border-slate-100 rounded-[2rem] uppercase text-xs tracking-[0.4em] active:bg-slate-50">{t('nav.masukAkun')}</button>
-                {LAWYER_MARKETPLACE_ENABLED && (
-                  <button onClick={() => handleNavClick('register')} className="w-full bg-navy-950 text-white py-6 rounded-[2rem] font-black uppercase text-xs tracking-[0.4em] shadow-2xl active:bg-navy-900/90">{t('nav.daftarAdvokat')}</button>
-                )}
-              </>
-            ) : null}
+              )}
+              <button onClick={() => handleNavClick('about')} className="text-left py-4 border-b border-navy-950/[0.06] font-serif text-xl text-navy-950 hover:text-gold-700 transition-colors">
+                {t('nav.visiPlatform')}
+              </button>
+            </nav>
+
+            <div className="mt-8 flex flex-col gap-3">
+              {user ? (
+                <>
+                  <button
+                    onClick={() => handleNavClick(getDashboardPage())}
+                    className="btn btn-ink w-full rounded-full"
+                  >
+                    <User size={15} className="text-gold-400" />
+                    {getDashboardLabel()}
+                  </button>
+                  <button
+                    onClick={() => { onLogout?.(); setIsOpen(false); }}
+                    className="btn btn-outline-ink w-full rounded-full"
+                  >
+                    {t('nav.keluarAkun')}
+                  </button>
+                </>
+              ) : AUTH_ENABLED ? (
+                <>
+                  <button onClick={() => handleNavClick('login')} className="btn btn-outline-ink w-full rounded-full">{t('nav.masukAkun')}</button>
+                  {LAWYER_MARKETPLACE_ENABLED && (
+                    <button onClick={() => handleNavClick('register')} className="btn btn-ink w-full rounded-full">{t('nav.daftarAdvokat')}</button>
+                  )}
+                </>
+              ) : (
+                <button onClick={() => handleNavClick('ai-hub')} className="btn btn-ink w-full rounded-full">
+                  <Sparkles size={14} className="text-gold-400" />
+                  {t('lit.ctaAI')}
+                </button>
+              )}
+            </div>
           </div>
         </div>
       </div>
-    </nav>
+    </>
   );
 };
 

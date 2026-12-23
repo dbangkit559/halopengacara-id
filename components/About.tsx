@@ -1,5 +1,5 @@
 import React from 'react';
-import { Shield, Scale, Users, Award, Globe, Zap, Heart, CheckCircle2 } from 'lucide-react';
+import { Shield, Scale, Heart, Globe } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
 
 interface AboutProps {
@@ -10,101 +10,105 @@ const About: React.FC<AboutProps> = ({ onNavigate }) => {
     const { t } = useLanguage();
 
     return (
-        <div className="bg-slate-50 min-h-screen font-sans">
-            {/* Hero Section - Immersive */}
-            <div className="bg-navy-900 text-white pt-48 pb-32 relative overflow-hidden">
-                <div className="absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')]"></div>
-                <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-gold-500/5 rounded-full blur-[150px] -mr-40 -mt-40"></div>
-                <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10 text-center">
-                    <div className="inline-flex items-center gap-3 px-6 py-2 rounded-full bg-white/5 border border-white/10 backdrop-blur-md mb-8 animate-fade-in">
-                        <Globe size={16} className="text-gold-400" />
-                        <span className="text-[10px] font-black uppercase tracking-[0.4em] text-slate-300">{t('about.heroBadge')}</span>
+        <div className="bg-ivory-50 min-h-screen">
+
+            {/* Hero */}
+            <div className="bg-navy-950 text-ivory-100 relative overflow-hidden">
+                <div className="absolute inset-0 bg-law-lines opacity-50 pointer-events-none" />
+                <div className="absolute -top-32 right-0 w-[460px] h-[460px] rounded-full bg-gold-500/[0.08] blur-[120px] pointer-events-none" />
+                <div className="relative max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 pt-36 pb-20 sm:pt-44 sm:pb-24 lg:pt-52 lg:pb-28 text-center">
+                    <div className="inline-flex items-center gap-2 kicker text-gold-300 mb-6">
+                        <Globe size={13} /> {t('about.heroBadge')}
                     </div>
-                    <h1 className="text-5xl md:text-7xl font-black tracking-tighter mb-8 leading-[1.1]">
-                        {t('about.heroHeading1')} <br /> <span className="text-gold-500">{t('about.heroHeading2')}</span>
+                    <h1 className="serif-display text-4xl sm:text-5xl md:text-7xl leading-[1.08] text-ivory-50 mb-7">
+                        {t('about.heroHeading1')} <br />
+                        <span className="italic text-gold-400">{t('about.heroHeading2')}</span>
                     </h1>
-                    <p className="text-lg md:text-xl text-slate-300 max-w-2xl mx-auto leading-relaxed font-medium opacity-90">
+                    <p className="text-base sm:text-lg md:text-xl text-ivory-200/70 max-w-2xl mx-auto leading-relaxed font-light">
                         {t('about.heroSub')}
                     </p>
                 </div>
             </div>
 
-            <div className="max-w-7xl mx-auto px-6 lg:px-8 py-24">
-                {/* Story Section */}
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-24 items-center mb-32">
-                    <div className="space-y-10 animate-fade-in-up">
-                        <div>
-                            <h2 className="text-[10px] font-black text-gold-500 uppercase tracking-[0.4em] mb-4">{t('about.storyBadge')}</h2>
-                            <h3 className="text-4xl md:text-5xl font-black text-navy-900 tracking-tighter leading-tight mb-8">{t('about.storyHeading1')} <br /> {t('about.storyHeading2')}</h3>
+            <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 py-16 sm:py-24">
+
+                {/* Story */}
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center mb-20 lg:mb-28">
+                    <div>
+                        <div className="flex items-center gap-3 mb-4">
+                            <span className="gold-rule" />
+                            <span className="kicker text-gold-700">{t('about.storyBadge')}</span>
                         </div>
-                        <div className="space-y-6 text-slate-600 text-base md:text-lg leading-relaxed font-medium">
-                            <p>
-                                {t('about.storyP1')}
-                            </p>
-                            <p>
-                                {t('about.storyP2')}
-                            </p>
+                        <h3 className="serif-display text-3xl sm:text-4xl md:text-5xl text-navy-950 leading-[1.14] mb-7">
+                            {t('about.storyHeading1')} <br /> {t('about.storyHeading2')}
+                        </h3>
+                        <div className="space-y-5 text-navy-700 text-[15px] sm:text-base leading-relaxed font-light">
+                            <p>{t('about.storyP1')}</p>
+                            <p>{t('about.storyP2')}</p>
                         </div>
-                        <div className="flex gap-10 pt-4">
+                        <div className="flex gap-10 pt-8 mt-8 border-t border-navy-950/[0.08]">
                             <div>
-                                <p className="text-4xl font-black text-navy-900 mb-1 tracking-tighter">15+</p>
-                                <p className="text-[10px] font-black text-slate-400 uppercase tracking-[0.2em]">{t('about.cityCount')}</p>
+                                <p className="serif-display text-4xl text-navy-950 mb-1">15+</p>
+                                <p className="kicker text-navy-500">{t('about.cityCount')}</p>
                             </div>
-                            <div className="w-px h-12 bg-slate-200"></div>
+                            <div className="w-px bg-navy-950/[0.08]" />
                             <div>
-                                <p className="text-4xl font-black text-navy-900 mb-1 tracking-tighter">500+</p>
-                                <p className="text-[10px] font-black text-slate-400 uppercase tracking-[0.2em]">{t('about.lawyerCount')}</p>
+                                <p className="serif-display text-4xl text-navy-950 mb-1">500+</p>
+                                <p className="kicker text-navy-500">{t('about.lawyerCount')}</p>
                             </div>
                         </div>
                     </div>
-                    <div className="relative animate-fade-in">
-                        <div className="absolute -inset-4 bg-gold-500/10 rounded-[3rem] blur-2xl -rotate-2"></div>
-                        <div className="relative grid grid-cols-2 gap-6">
-                            <div className="space-y-6">
-                                <img src="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&q=80&w=400" className="rounded-[2rem] shadow-2xl h-64 w-full object-cover transition-transform hover:scale-[1.02] duration-500" alt="Legal Environment" />
-                                <img src="https://images.unsplash.com/photo-1556157382-97eda2d62296?auto=format&fit=crop&q=80&w=400" className="rounded-[2rem] shadow-2xl h-80 w-full object-cover transition-transform hover:scale-[1.02] duration-500" alt="Professional Meeting" />
+                    <div className="relative">
+                        <div className="grid grid-cols-2 gap-3 sm:gap-4">
+                            <div className="space-y-3 sm:space-y-4">
+                                <img src="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&q=80&w=500" className="rounded-2xl h-48 sm:h-64 w-full object-cover" alt="Lingkungan hukum" />
+                                <img src="https://images.unsplash.com/photo-1556157382-97eda2d62296?auto=format&fit=crop&q=80&w=500" className="rounded-2xl h-60 sm:h-80 w-full object-cover" alt="Pertemuan profesional" />
                             </div>
-                            <div className="space-y-6 pt-12">
-                                <img src="https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&q=80&w=400" className="rounded-[2rem] shadow-2xl h-80 w-full object-cover transition-transform hover:scale-[1.02] duration-500" alt="Team Discussion" />
-                                <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=400" className="rounded-[2rem] shadow-2xl h-64 w-full object-cover transition-transform hover:scale-[1.02] duration-500" alt="Consultation Session" />
+                            <div className="space-y-3 sm:space-y-4 pt-8">
+                                <img src="https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&q=80&w=500" className="rounded-2xl h-60 sm:h-80 w-full object-cover" alt="Diskusi tim" />
+                                <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=500" className="rounded-2xl h-48 sm:h-64 w-full object-cover" alt="Sesi konsultasi" />
                             </div>
                         </div>
                     </div>
                 </div>
 
-                {/* Pillars Section */}
-                <div className="bg-white rounded-[4rem] p-12 md:p-20 shadow-premium border border-slate-100 mb-32 relative overflow-hidden">
-                    <div className="absolute top-0 right-0 w-64 h-64 bg-slate-50 rounded-full -mr-32 -mt-32"></div>
-                    <div className="text-center mb-20 relative z-10">
-                        <h2 className="text-[10px] font-black text-gold-500 uppercase tracking-[0.4em] mb-4">{t('about.pillarBadge')}</h2>
-                        <h3 className="text-4xl font-black text-navy-900 tracking-tighter uppercase">{t('about.pillarHeading')}</h3>
+                {/* Pillars */}
+                <div className="bg-ivory-50 rounded-3xl p-7 sm:p-12 lg:p-16 border border-navy-950/[0.07] mb-20 lg:mb-28">
+                    <div className="text-center mb-12 sm:mb-16">
+                        <div className="flex items-center justify-center gap-3 mb-4">
+                            <span className="gold-rule" />
+                            <span className="kicker text-gold-700">{t('about.pillarBadge')}</span>
+                            <span className="gold-rule" />
+                        </div>
+                        <h3 className="serif-display text-3xl sm:text-4xl text-navy-950">{t('about.pillarHeading')}</h3>
                     </div>
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-16 relative z-10">
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-8 sm:gap-10">
                         {[
-                            { icon: <Shield size={32} className="text-navy-900" />, title: t('about.pillar1Title'), desc: t('about.pillar1Desc') },
-                            { icon: <Zap size={32} className="text-navy-900" />, title: t('about.pillar2Title'), desc: t('about.pillar2Desc') },
-                            { icon: <Heart size={32} className="text-navy-900" />, title: t('about.pillar3Title'), desc: t('about.pillar3Desc') }
+                            { icon: <Shield size={26} strokeWidth={1.5} />, title: t('about.pillar1Title'), desc: t('about.pillar1Desc') },
+                            { icon: <Scale size={26} strokeWidth={1.5} />, title: t('about.pillar2Title'), desc: t('about.pillar2Desc') },
+                            { icon: <Heart size={26} strokeWidth={1.5} />, title: t('about.pillar3Title'), desc: t('about.pillar3Desc') }
                         ].map((item, i) => (
-                            <div key={i} className="flex flex-col items-center text-center group">
-                                <div className="w-24 h-24 bg-slate-50 rounded-[2.5rem] flex items-center justify-center mb-8 group-hover:bg-gold-500 group-hover:text-white transition-all duration-500 group-hover:shadow-2xl group-hover:shadow-gold-500/20 group-hover:-translate-y-2">
+                            <div key={i} className="flex flex-col items-center text-center">
+                                <div className="w-16 h-16 rounded-full bg-navy-950 text-gold-400 flex items-center justify-center mb-6">
                                     {item.icon}
                                 </div>
-                                <h4 className="text-xl font-black text-navy-900 mb-4 tracking-tight uppercase">{item.title}</h4>
-                                <p className="text-slate-600 leading-relaxed text-sm font-bold uppercase tracking-tight opacity-80">{item.desc}</p>
+                                <h4 className="font-serif text-xl text-navy-950 mb-3">{item.title}</h4>
+                                <p className="text-navy-600 leading-relaxed text-sm font-light">{item.desc}</p>
                             </div>
                         ))}
                     </div>
                 </div>
 
-                {/* Call to Action */}
-                <div className="text-center max-w-3xl mx-auto space-y-12 animate-fade-in-up">
-                    <div className="space-y-4">
-                        <h2 className="text-4xl md:text-5xl font-black text-navy-900 tracking-tighter leading-[1.1] uppercase">{t('about.ctaHeading1')} <br /> <span className="text-gold-600 italic">{t('about.ctaHeading2')}</span></h2>
-                        <p className="text-slate-500 font-medium text-lg">{t('about.ctaSub')}</p>
-                    </div>
-                    <div className="flex flex-wrap justify-center gap-6">
-                        <button onClick={() => onNavigate?.('articles')} className="bg-navy-900 text-white px-12 py-5 rounded-2xl font-black uppercase tracking-[0.2em] text-[11px] hover:bg-gold-500 transition-all shadow-2xl shadow-navy-900/10 active:scale-95">{t('about.ctaBtn1')}</button>
-                        <button onClick={() => onNavigate?.('contact')} className="bg-white text-navy-900 border-2 border-slate-100 px-12 py-5 rounded-2xl font-black uppercase tracking-[0.2em] text-[11px] hover:bg-slate-50 transition-all active:scale-95">{t('about.ctaBtn2')}</button>
+                {/* CTA */}
+                <div className="text-center max-w-2xl mx-auto">
+                    <h2 className="serif-display text-3xl sm:text-4xl md:text-5xl text-navy-950 leading-[1.12] mb-5">
+                        {t('about.ctaHeading1')} <br />
+                        <span className="italic text-gold-600">{t('about.ctaHeading2')}</span>
+                    </h2>
+                    <p className="text-navy-600 font-light text-base sm:text-lg mb-9 leading-relaxed">{t('about.ctaSub')}</p>
+                    <div className="flex flex-col sm:flex-row justify-center gap-3.5">
+                        <button onClick={() => onNavigate?.('articles')} className="btn btn-ink rounded-full">{t('about.ctaBtn1')}</button>
+                        <button onClick={() => onNavigate?.('contact')} className="btn btn-outline-ink rounded-full">{t('about.ctaBtn2')}</button>
                     </div>
                 </div>
             </div>

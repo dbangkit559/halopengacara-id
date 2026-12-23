@@ -1,7 +1,6 @@
-
 import React, { useState } from 'react';
 import { Article, Specialization } from '../types';
-import { Search, PenTool, BookOpen, Clock, ChevronRight, Sparkles } from 'lucide-react';
+import { Search, PenTool, BookOpen, Clock, ArrowRight, X } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
 
 interface ArticlesListProps {
@@ -24,29 +23,44 @@ const ArticlesList: React.FC<ArticlesListProps> = ({ articles, onArticleClick, o
     });
 
     return (
-        <div className="min-h-screen bg-slate-50 pt-32 pb-20">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <header className="flex flex-col md:flex-row justify-between items-end mb-12 gap-6">
-                    <div>
-                        <h1 className="text-4xl font-black text-navy-950 mb-4 tracking-tighter leading-none">{t('blog.title')}</h1>
-                        <p className="text-lg text-slate-500 max-w-2xl font-medium">{t('blog.subtitle')}</p>
+        <div className="min-h-screen bg-ivory-50">
+            {/* Header */}
+            <header className="bg-navy-950 text-ivory-100 relative overflow-hidden">
+                <div className="absolute inset-0 bg-law-lines opacity-50 pointer-events-none" />
+                <div className="absolute -top-32 right-0 w-[420px] h-[420px] rounded-full bg-gold-500/[0.08] blur-[110px] pointer-events-none" />
+                <div className="relative max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 pt-32 pb-14 sm:pt-36 sm:pb-16">
+                    <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+                        <div>
+                            <div className="flex items-center gap-3 mb-4">
+                                <span className="gold-rule" />
+                                <span className="kicker text-gold-300">{t('nav.literasi')}</span>
+                            </div>
+                            <h1 className="serif-display text-3xl sm:text-4xl md:text-5xl text-ivory-50 mb-4 leading-[1.1]">{t('blog.title')}</h1>
+                            <p className="text-ivory-200/70 text-base sm:text-lg max-w-2xl font-light leading-relaxed">{t('blog.subtitle')}</p>
+                        </div>
+                        <button
+                            onClick={onPublishClick}
+                            className="btn btn-gold rounded-full shrink-0 w-full md:w-auto"
+                        >
+                            <PenTool size={14} /> {t('blog.writeBtn')}
+                        </button>
                     </div>
-                    <button onClick={onPublishClick} className="bg-navy-950 text-white px-8 py-4 rounded-2xl font-black uppercase text-[10px] tracking-widest flex items-center gap-3 shadow-xl hover:bg-gold-500 transition-all active:scale-95">
-                        <PenTool size={16} /> {t('blog.writeBtn')}
-                    </button>
-                </header>
+                </div>
+            </header>
 
-                <div className="flex flex-col lg:flex-row gap-10">
-                    {/* Sidebar Categories */}
-                    <aside className="w-full lg:w-64 shrink-0">
-                        <div className="bg-white p-6 rounded-[2rem] shadow-sm border border-slate-100 sticky top-32">
-                            <h3 className="font-black text-navy-950 mb-6 uppercase tracking-widest text-[11px] border-b border-slate-50 pb-4">{t('blog.catTitle')}</h3>
-                            <div className="flex flex-col gap-2">
+            <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 py-10 sm:py-14">
+                <div className="flex flex-col lg:flex-row gap-8 lg:gap-10">
+                    {/* Categories */}
+                    <aside className="w-full lg:w-60 shrink-0">
+                        <div className="bg-ivory-50 p-5 rounded-2xl border border-navy-950/[0.07] lg:sticky lg:top-28">
+                            <h3 className="kicker text-navy-950 pb-4 mb-3 border-b border-navy-950/[0.07]">{t('blog.catTitle')}</h3>
+                            {/* Mobile: horizontal scroll; desktop: vertical */}
+                            <div className="flex lg:flex-col gap-2 overflow-x-auto lg:overflow-visible custom-scrollbar -mx-1 px-1">
                                 {['All', ...Object.values(Specialization)].map(cat => (
                                     <button
                                         key={cat}
                                         onClick={() => setFilter(cat)}
-                                        className={`w-full text-left px-5 py-3 rounded-xl font-black text-[10px] uppercase tracking-widest transition-all ${filter === cat ? 'bg-navy-950 text-white shadow-lg' : 'bg-slate-50 text-slate-400 hover:bg-slate-100 hover:text-navy-950'}`}
+                                        className={`shrink-0 text-left px-4 py-2.5 rounded-full lg:rounded-xl font-semibold text-[10px] uppercase tracking-[0.16em] whitespace-nowrap transition-all border ${filter === cat ? 'bg-navy-950 text-ivory-50 border-navy-950' : 'bg-transparent text-navy-600 border-navy-950/10 hover:border-gold-500'}`}
                                     >
                                         {cat === 'All' ? t('blog.allTopics') : t('spec.' + cat)}
                                     </button>
@@ -55,61 +69,71 @@ const ArticlesList: React.FC<ArticlesListProps> = ({ articles, onArticleClick, o
                         </div>
                     </aside>
 
-                    {/* Main Content */}
-                    <div className="flex-1">
-                        {/* Search Bar */}
-                        <div className="bg-white p-2 rounded-[2rem] shadow-sm border border-slate-100 mb-8 pl-6 flex items-center group focus-within:ring-4 focus-within:ring-gold-500/10 transition-all">
-                            <Search className="text-slate-400 group-focus-within:text-gold-500 transition-colors mr-4" size={20} />
+                    {/* Main */}
+                    <div className="flex-1 min-w-0">
+                        <div className="bg-ivory-50 rounded-2xl border border-navy-950/[0.07] mb-8 px-5 flex items-center gap-3 focus-within:border-gold-500 transition-colors">
+                            <Search className="text-navy-400 shrink-0" size={18} />
                             <input
                                 type="text" placeholder={t('blog.searchPlaceholder')} value={searchTerm}
                                 onChange={(e) => setSearchTerm(e.target.value)}
-                                className="w-full py-4 bg-transparent outline-none font-bold text-navy-950 placeholder:text-slate-300"
+                                className="w-full py-4 bg-transparent outline-none text-navy-950 text-sm placeholder:text-navy-400/70"
                             />
+                            {searchTerm && (
+                                <button onClick={() => setSearchTerm('')} className="text-navy-400 hover:text-navy-900 p-1" aria-label="Hapus pencarian">
+                                    <X size={15} />
+                                </button>
+                            )}
                         </div>
 
                         {filteredArticles.length > 0 ? (
-                            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                            <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-7">
                                 {filteredArticles.map(article => (
-                                    <div key={article.id} onClick={() => onArticleClick(article)} className="bg-white rounded-[2.5rem] border border-slate-100 shadow-sm hover:shadow-premium hover:-translate-y-2 transition-all duration-500 cursor-pointer overflow-hidden flex flex-col h-full group">
-                                        <div className="relative h-48 overflow-hidden">
-                                            <img src={article.imageUrl} alt={article.title} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
-                                            <div className="absolute top-4 left-4 bg-navy-950/90 backdrop-blur-md px-3 py-1 rounded-lg text-[8px] font-black text-white uppercase tracking-widest shadow-lg">{t('spec.' + article.category)}</div>
+                                    <article
+                                        key={article.id}
+                                        onClick={() => onArticleClick(article)}
+                                        className="group bg-ivory-50 rounded-2xl border border-navy-950/[0.07] overflow-hidden flex flex-col cursor-pointer transition-all duration-500 hover:border-gold-500/50 hover:shadow-premium hover:-translate-y-1"
+                                    >
+                                        <div className="relative h-44 sm:h-48 overflow-hidden bg-navy-100">
+                                            <img src={article.imageUrl} alt={article.title} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                                            <div className="absolute inset-0 bg-gradient-to-t from-navy-950/40 to-transparent" />
+                                            <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-navy-950/85 backdrop-blur text-gold-300 text-[9px] font-semibold uppercase tracking-[0.16em]">
+                                                {t('spec.' + article.category)}
+                                            </span>
                                         </div>
-                                        <div className="p-6 flex flex-col flex-1">
-                                            <div className="flex items-center gap-2 text-[9px] font-black text-slate-400 mb-3 uppercase tracking-widest">
-                                                <Clock size={12} className="text-gold-600" /> <span>{article.publishedAt} • {article.readTime}</span>
+                                        <div className="p-5 sm:p-6 flex flex-col flex-1">
+                                            <div className="flex items-center gap-2 text-[10px] font-semibold text-navy-500 mb-2.5 uppercase tracking-[0.14em]">
+                                                <Clock size={12} className="text-gold-600" />
+                                                <span>{article.publishedAt} • {article.readTime}</span>
                                             </div>
-                                            <h3 className="text-xl font-black text-navy-950 mb-3 line-clamp-2 leading-tight tracking-tight group-hover:text-gold-600 transition-colors">{article.title}</h3>
-
+                                            <h3 className="font-serif text-xl text-navy-950 mb-3 line-clamp-2 leading-snug transition-colors group-hover:text-gold-700">
+                                                {article.title}
+                                            </h3>
                                             {article.summary && (
-                                                <div className="mb-4 relative">
-                                                    <div className="bg-slate-50/80 p-4 rounded-xl border border-slate-100 text-[10px] font-bold text-slate-600 leading-relaxed italic border-l-2 border-l-gold-500">
-                                                        {article.summary}
-                                                    </div>
-                                                </div>
+                                                <p className="text-[12px] text-navy-600 leading-relaxed italic bg-gold-500/[0.06] border-l-2 border-gold-500 rounded-r-lg px-3.5 py-2.5 mb-3">
+                                                    {article.summary}
+                                                </p>
                                             )}
-
-                                            <p className="text-xs font-medium text-slate-500 line-clamp-3 mb-6 flex-1 leading-relaxed">
+                                            <p className="text-[13px] text-navy-600 leading-relaxed line-clamp-3 mb-5 flex-1 font-light">
                                                 {article.excerpt}
                                             </p>
-                                            <div className="flex items-center justify-between pt-4 border-t border-slate-50 mt-auto">
-                                                <div className="flex items-center gap-3">
-                                                    <img src={article.authorImageUrl} alt={article.authorName} className="w-8 h-8 rounded-full border-2 border-slate-100 shadow-sm" />
-                                                    <span className="text-[10px] font-black text-navy-900 uppercase tracking-widest truncate max-w-[120px]">{article.authorName}</span>
+                                            <div className="flex items-center justify-between pt-4 border-t border-navy-950/[0.06] mt-auto">
+                                                <div className="flex items-center gap-2.5">
+                                                    <img src={article.authorImageUrl} alt={article.authorName} className="w-7 h-7 rounded-full object-cover ring-1 ring-navy-950/10" />
+                                                    <span className="text-[10px] font-semibold text-navy-800 uppercase tracking-[0.12em] truncate max-w-[130px]">{article.authorName}</span>
                                                 </div>
-                                                <div className="w-8 h-8 rounded-xl bg-slate-50 flex items-center justify-center text-slate-400 group-hover:bg-navy-950 group-hover:text-white transition-all duration-300">
-                                                    <ChevronRight size={16} className="transform group-hover:translate-x-0.5 transition-transform" />
-                                                </div>
+                                                <span className="w-8 h-8 rounded-full border border-navy-950/10 flex items-center justify-center text-navy-500 group-hover:bg-navy-950 group-hover:text-gold-400 group-hover:border-navy-950 transition-all">
+                                                    <ArrowRight size={14} />
+                                                </span>
                                             </div>
                                         </div>
-                                    </div>
+                                    </article>
                                 ))}
                             </div>
                         ) : (
-                            <div className="text-center py-32 bg-white rounded-[3rem] border-2 border-dashed border-slate-200 animate-fade-in">
-                                <BookOpen size={64} className="mx-auto text-slate-200 mb-6" />
-                                <h3 className="text-2xl font-black text-navy-900 uppercase tracking-tight">{t('blog.noArticles')}</h3>
-                                <p className="text-slate-400 mt-2 font-medium">{t('blog.tryKeywords')}</p>
+                            <div className="text-center py-24 bg-ivory-50 rounded-2xl border border-dashed border-navy-950/15 animate-fade-in">
+                                <BookOpen size={44} className="mx-auto text-navy-950/15 mb-5" strokeWidth={1.2} />
+                                <h3 className="font-serif text-2xl text-navy-900 mb-2">{t('blog.noArticles')}</h3>
+                                <p className="text-navy-500 text-sm font-light">{t('blog.tryKeywords')}</p>
                             </div>
                         )}
                     </div>

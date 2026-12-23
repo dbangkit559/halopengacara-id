@@ -1,5 +1,6 @@
 import React from 'react';
-import { Gavel, Facebook, Twitter, Instagram, Linkedin, Globe, Sparkles } from 'lucide-react';
+import { Facebook, Twitter, Instagram, Linkedin, Globe } from 'lucide-react';
+import BrandLogo from './BrandLogo';
 import { useLanguage } from '../contexts/LanguageContext';
 import { LAWYER_MARKETPLACE_ENABLED } from '../config/features';
 
@@ -10,91 +11,90 @@ interface FooterProps {
 const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
   const { t, language } = useLanguage();
 
-  return (
-    <footer className="bg-white border-t border-slate-200 pt-24 pb-12">
-      <div className="max-w-7xl mx-auto px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-16 mb-20">
+  const socials = [
+    { i: <Facebook size={15} strokeWidth={1.6} />, l: 'Facebook' },
+    { i: <Twitter size={15} strokeWidth={1.6} />, l: 'Twitter' },
+    { i: <Linkedin size={15} strokeWidth={1.6} />, l: 'LinkedIn' },
+    { i: <Instagram size={15} strokeWidth={1.6} />, l: 'Instagram' },
+  ];
 
-          <div className="lg:col-span-4 space-y-8">
-            <div
-              className="flex items-center gap-3 cursor-pointer group w-fit"
-              onClick={() => onNavigate('home')}
-            >
-              <div className="bg-navy-950 p-2.5 rounded-[1.25rem] group-hover:rotate-6 transition-all duration-500 shadow-xl shadow-navy-950/5">
-                <Gavel className="h-6 w-6 text-gold-500" />
-              </div>
-              <span className="font-black text-2xl tracking-tighter text-navy-950">
-                <span className="text-gold-500">Halo</span>pengacara<span className="text-gold-500">.id</span>
-              </span>
-            </div>
-            <p className="text-slate-500 text-lg leading-relaxed font-medium">
+  return (
+    <footer className="bg-navy-950 text-ivory-100 relative overflow-hidden">
+      <div className="absolute inset-0 bg-law-lines opacity-30 pointer-events-none" />
+      <div className="relative max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 pt-16 sm:pt-20 pb-10">
+
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-12 mb-14">
+
+          {/* Brand */}
+          <div className="md:col-span-12 lg:col-span-5">
+            <button onClick={() => onNavigate('home')} className="w-fit mb-6 transition-transform duration-500 hover:scale-[1.02]">
+              <BrandLogo tone="light" size={42} />
+            </button>
+            <p className="text-ivory-200/60 text-[15px] leading-relaxed font-light max-w-md mb-7">
               {t('footer.desc')}
             </p>
-            <div className="flex gap-4">
-              {[
-                { i: <Facebook size={18} />, l: 'FB' },
-                { i: <Twitter size={18} />, l: 'TW' },
-                { i: <Linkedin size={18} />, l: 'IN' },
-                { i: <Instagram size={18} />, l: 'IG' }
-              ].map(social => (
-                <a key={social.l} href="#" className="w-12 h-12 rounded-[1.5rem] bg-slate-50 flex items-center justify-center text-slate-400 hover:bg-navy-950 hover:text-white transition-all duration-500 border border-slate-100 shadow-sm">
-                  {social.i}
+            <div className="flex gap-2.5">
+              {socials.map(s => (
+                <a
+                  key={s.l}
+                  href="#"
+                  aria-label={s.l}
+                  className="w-10 h-10 rounded-full border border-ivory-50/[0.12] flex items-center justify-center text-ivory-200/60 hover:border-gold-500 hover:text-gold-300 transition-colors"
+                >
+                  {s.i}
                 </a>
               ))}
             </div>
           </div>
 
-          <div className="lg:col-span-2 space-y-8">
-            <h4 className="font-black text-navy-950 text-xs uppercase tracking-[0.4em] mb-8 border-l-2 border-gold-500 pl-4">{t('nav.layanan')}</h4>
-            <ul className="space-y-5 text-[11px] font-black uppercase tracking-widest text-slate-400">
-              <li><button onClick={() => onNavigate('articles')} className="hover:text-gold-600 transition-colors text-left tracking-tight">{t('nav.literasi')}</button></li>
-              <li><button onClick={() => onNavigate('glossary')} className="hover:text-gold-600 transition-colors text-left tracking-tight">{t('nav.pustaka')}</button></li>
-              <li><button onClick={() => onNavigate('ai-hub')} className="hover:text-gold-600 transition-colors text-left tracking-tight">{t('nav.aiLegalHub')}</button></li>
-              <li><button onClick={() => onNavigate('simulation')} className="hover:text-gold-600 transition-colors text-left tracking-tight flex items-center gap-2 group">{t('nav.simulasiKasus')} <Sparkles size={12} className="text-gold-500 group-hover:animate-pulse" /></button></li>
-              {LAWYER_MARKETPLACE_ENABLED && (
-                <li><button onClick={() => onNavigate('directory')} className="hover:text-gold-600 transition-colors text-left tracking-tight">{t('nav.direktori')}</button></li>
-              )}
-            </ul>
-          </div>
+          {/* Links */}
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:col-span-12 lg:col-span-7 gap-8 lg:gap-6">
+            <div>
+              <h4 className="kicker text-gold-400 mb-5">{t('nav.layanan')}</h4>
+              <ul className="space-y-3 text-[13px] text-ivory-200/65 font-light">
+                <li><button onClick={() => onNavigate('articles')} className="hover:text-gold-300 transition-colors text-left">{t('nav.literasi')}</button></li>
+                <li><button onClick={() => onNavigate('glossary')} className="hover:text-gold-300 transition-colors text-left">{t('nav.pustaka')}</button></li>
+                <li><button onClick={() => onNavigate('ai-hub')} className="hover:text-gold-300 transition-colors text-left">{t('nav.aiLegalHub')}</button></li>
+                <li><button onClick={() => onNavigate('simulation')} className="hover:text-gold-300 transition-colors text-left">{t('nav.simulasiKasus')}</button></li>
+                {LAWYER_MARKETPLACE_ENABLED && (
+                  <li><button onClick={() => onNavigate('directory')} className="hover:text-gold-300 transition-colors text-left">{t('nav.direktori')}</button></li>
+                )}
+              </ul>
+            </div>
 
-          <div className="lg:col-span-2 space-y-8">
-            <h4 className="font-black text-navy-950 text-xs uppercase tracking-[0.4em] mb-8 border-l-2 border-gold-500 pl-4">{t('footer.perusahaan')}</h4>
-            <ul className="space-y-5 text-[11px] font-black uppercase tracking-widest text-slate-400">
-              <li><button onClick={() => onNavigate('about')} className="hover:text-gold-600 transition-colors text-left tracking-tight">{t('footer.tentangKami')}</button></li>
-              <li><button onClick={() => onNavigate('articles')} className="hover:text-gold-600 transition-colors text-left tracking-tight">{t('footer.blog')}</button></li>
-            </ul>
-          </div>
+            <div>
+              <h4 className="kicker text-gold-400 mb-5">{t('footer.perusahaan')}</h4>
+              <ul className="space-y-3 text-[13px] text-ivory-200/65 font-light">
+                <li><button onClick={() => onNavigate('about')} className="hover:text-gold-300 transition-colors text-left">{t('footer.tentangKami')}</button></li>
+                <li><button onClick={() => onNavigate('articles')} className="hover:text-gold-300 transition-colors text-left">{t('footer.blog')}</button></li>
+              </ul>
+            </div>
 
-          <div className="lg:col-span-2 space-y-8">
-            <h4 className="font-black text-navy-950 text-xs uppercase tracking-[0.4em] mb-8 border-l-2 border-gold-500 pl-4">{t('footer.dukungan')}</h4>
-            <ul className="space-y-5 text-[11px] font-black uppercase tracking-widest text-slate-400">
-              <li><button onClick={() => onNavigate('contact')} className="hover:text-gold-600 transition-colors text-left font-black text-navy-950">{t('footer.hubungi')}</button></li>
-              <li><button onClick={() => onNavigate('terms')} className="hover:text-gold-600 transition-colors text-left">{t('footer.syarat')}</button></li>
-              <li><button onClick={() => onNavigate('privacy')} className="hover:text-gold-600 transition-colors text-left">{t('footer.kebijakan')}</button></li>
-            </ul>
-          </div>
-
-          <div className="lg:col-span-2 flex flex-col items-center lg:items-end gap-6">
-            <div className="bg-slate-50 p-8 rounded-[3rem] border border-slate-100 text-center w-full shadow-inner">
-              <Globe size={24} className="text-gold-500 mx-auto mb-4" />
-              <p className="text-[10px] font-black text-navy-950 uppercase tracking-widest">
-                {language === 'zh' ? 'ZH / 语言' : language === 'en' ? 'EN / LANGUAGE' : 'ID / BAHASA'}
-              </p>
-              <p className="text-xs font-bold text-slate-400 mt-1 uppercase">
-                {language === 'zh' ? '中文' : language === 'en' ? 'ENGLISH' : 'INDONESIA'}
-              </p>
+            <div className="col-span-2 sm:col-span-1">
+              <h4 className="kicker text-gold-400 mb-5">{t('footer.dukungan')}</h4>
+              <ul className="space-y-3 text-[13px] text-ivory-200/65 font-light">
+                <li><button onClick={() => onNavigate('contact')} className="hover:text-gold-300 transition-colors text-left">{t('footer.hubungi')}</button></li>
+                <li><button onClick={() => onNavigate('terms')} className="hover:text-gold-300 transition-colors text-left">{t('footer.syarat')}</button></li>
+                <li><button onClick={() => onNavigate('privacy')} className="hover:text-gold-300 transition-colors text-left">{t('footer.kebijakan')}</button></li>
+              </ul>
             </div>
           </div>
         </div>
 
-        <div className="border-t border-slate-100 pt-12 flex flex-col md:flex-row justify-between items-center text-[10px] font-black uppercase tracking-[0.3em] text-slate-400 gap-6">
+        <div className="hairline mb-7" style={{ background: 'linear-gradient(90deg, rgba(201,161,90,0.5), rgba(246,243,236,0.08) 50%, transparent)' }} />
+
+        <div className="flex flex-col md:flex-row justify-between items-center gap-5 text-[11px] text-ivory-200/45">
           <p className="text-center md:text-left leading-relaxed">
-            &copy; {new Date().getFullYear()} <span className="text-navy-950">Halopengacara.id</span>. <br className="md:hidden" /> {t('footer.copyright')}
+            &copy; {new Date().getFullYear()} <span className="text-ivory-100">Halopengacara.id</span> · {t('footer.copyright')}
           </p>
-          <div className="flex flex-wrap justify-center gap-8">
-            <button onClick={() => onNavigate('privacy')} className="hover:text-navy-950 transition-colors">{t('common.privacy')}</button>
-            <button onClick={() => onNavigate('terms')} className="hover:text-navy-950 transition-colors">{t('common.terms')}</button>
-            <button className="hover:text-navy-950 transition-colors">{t('common.security')}</button>
+          <div className="flex items-center gap-6">
+            <span className="inline-flex items-center gap-2">
+              <Globe size={12} className="text-gold-400" />
+              {language === 'zh' ? '中文' : language === 'en' ? 'ENGLISH' : 'INDONESIA'}
+            </span>
+            <span className="hidden sm:inline text-ivory-50/15">|</span>
+            <button onClick={() => onNavigate('privacy')} className="hover:text-gold-300 transition-colors">{t('common.privacy')}</button>
+            <button onClick={() => onNavigate('terms')} className="hover:text-gold-300 transition-colors">{t('common.terms')}</button>
           </div>
         </div>
       </div>

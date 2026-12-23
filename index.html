@@ -12,48 +12,121 @@
   <meta property="og:title" content="Halopengacara.id | Pusat Literasi & Edukasi Hukum Indonesia" />
   <meta property="og:description" content="Pahami hak dan kewajiban Anda lewat bacaan, pustaka istilah hukum, dan alat analisis AI — sebelum melangkah lebih jauh." />
   <meta property="og:locale" content="id_ID" />
-  <meta name="theme-color" content="#020617" />
+  <meta name="theme-color" content="#0B2D6B" />
+  <link rel="icon" type="image/png" href="/logo-mark.png" />
+  <link rel="apple-touch-icon" href="/logo-mark.png" />
+  <meta property="og:image" content="/logo-mark.png" />
+  <script>tailwind = window.tailwind || {};</script>
   <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@700;900&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,400;1,500;1,600&display=swap"
     rel="stylesheet">
   <script>
     tailwind.config = {
       theme: {
         extend: {
           fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-            serif: ['Playfair Display', 'serif'],
+            sans: ['Poppins', 'system-ui', 'sans-serif'],
+            serif: ['Poppins', 'system-ui', 'sans-serif'],
+            display: ['Poppins', 'system-ui', 'sans-serif'],
           },
           colors: {
+            // Brand identity — Navy Blue #0B2D6B
             navy: {
-              950: '#020617',
-              900: '#0f172a',
-              800: '#1e293b',
+              950: '#061A40',
+              900: '#0B2D6B',
+              800: '#103A85',
+              700: '#16489E',
+              600: '#1E5AB8',
+              500: '#2F6BD1',
+              400: '#5E8CE0',
+              300: '#9AB6EC',
+              200: '#C9D8F5',
+              100: '#E6EEFB',
+              50: '#F2F6FD',
             },
+            // Brand identity — Gold #D4AF37
             gold: {
-              600: '#b45309',
-              500: '#d97706',
-              400: '#f59e0b',
-            }
+              700: '#A8871F',
+              600: '#BF9C2A',
+              500: '#D4AF37',
+              400: '#DFBE56',
+              300: '#E9D183',
+              200: '#F3E5B4',
+              100: '#F9F2DA',
+              50: '#FCF9EE',
+            },
+            // Brand identity — Light Gray #F5F7FA
+            ivory: {
+              50: '#F5F7FA',
+              100: '#EEF1F5',
+              200: '#E4E9F0',
+              300: '#D3DAE4',
+              400: '#B6C1D0',
+            },
+            // Brand identity — Dark Gray #1F2937
+            slate: {
+              950: '#1F2937',
+              900: '#1F2937',
+              800: '#2B3544',
+              700: '#3B4657',
+              600: '#556074',
+              500: '#6E7A8D',
+              400: '#8E99AA',
+              300: '#C2CAD5',
+              200: '#DCE2EA',
+              100: '#EBEFF5',
+              50: '#F5F7FA',
+            },
           },
           boxShadow: {
-            'premium': '0 25px 50px -12px rgba(15, 23, 42, 0.08)',
-            '3xl': '0 35px 60px -15px rgba(0, 0, 0, 0.3)',
+            'premium': '0 24px 60px -24px rgba(17, 24, 39, 0.14)',
+            '3xl': '0 35px 70px -20px rgba(10, 15, 26, 0.35)',
+            'gold': '0 18px 40px -18px rgba(184, 147, 74, 0.45)',
+          },
+          letterSpacing: {
+            'widest2': '0.28em',
+            'widest3': '0.42em',
           }
         }
       }
     }
   </script>
   <style>
-    body {
-      background: #f8fafc;
+    :root {
+      --ink: #0B2D6B;
+      --ink-soft: #1F2937;
+      --paper: #F5F7FA;
+      --ivory: #EEF1F5;
+      --gold: #D4AF37;
+      --gold-soft: #DFBE56;
+      --line: rgba(31, 41, 55, 0.08);
+    }
+
+    html {
       scroll-behavior: smooth;
-      color: #0f172a;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      background: var(--paper);
+      color: var(--ink-soft);
+      font-feature-settings: "ss01", "cv11";
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+
+    ::selection {
+      background: rgba(212, 175, 55, 0.3);
+      color: var(--ink);
     }
 
     .custom-scrollbar::-webkit-scrollbar {
       width: 6px;
+      height: 6px;
     }
 
     .custom-scrollbar::-webkit-scrollbar-track {
@@ -61,99 +134,252 @@
     }
 
     .custom-scrollbar::-webkit-scrollbar-thumb {
-      background: #cbd5e1;
+      background: #B6C1D0;
       border-radius: 10px;
     }
 
     .glass-premium {
-      background: rgba(255, 255, 255, 0.85);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border: 1px solid rgba(255, 255, 255, 0.3);
+      background: rgba(245, 247, 250, 0.86);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(31, 41, 55, 0.06);
     }
 
+    /* ---------- Editorial typography helpers ---------- */
+    .serif-display {
+      font-family: "Poppins", system-ui, sans-serif;
+      letter-spacing: -0.03em;
+      font-weight: 600;
+    }
+
+    .kicker {
+      font-family: "Poppins", system-ui, sans-serif;
+      font-size: 0.625rem;
+      font-weight: 600;
+      letter-spacing: 0.32em;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+
+    .hairline {
+      height: 1px;
+      background: linear-gradient(90deg, rgba(11, 45, 107, 0.55), rgba(31, 41, 55, 0.06) 55%, transparent);
+    }
+
+    .gold-rule {
+      width: 44px;
+      height: 2px;
+      background: var(--gold);
+    }
+
+    /* Subtle paper grain */
+    .paper-grain::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.35;
+      background-image: radial-gradient(rgba(11, 45, 107, 0.05) 1px, transparent 1px);
+      background-size: 22px 22px;
+    }
+
+    /* Fine grid used behind dark sections */
+    .bg-law-lines {
+      background-image:
+        linear-gradient(rgba(212, 175, 55, 0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(212, 175, 55, 0.08) 1px, transparent 1px);
+      background-size: 72px 72px;
+    }
+
+    /* ---------- Buttons ---------- */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.65rem;
+      font-family: "Poppins", system-ui, sans-serif;
+      font-size: 0.6875rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      padding: 1.05rem 1.9rem;
+      transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+
+    .btn-ink {
+      background: var(--ink);
+      color: #F5F7FA;
+      border-color: var(--ink);
+    }
+
+    .btn-ink:hover {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: var(--ink);
+      transform: translateY(-1px);
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: var(--ink);
+      border-color: var(--gold);
+    }
+
+    .btn-gold:hover {
+      background: #F5F7FA;
+      border-color: #F5F7FA;
+      transform: translateY(-1px);
+    }
+
+    .btn-outline-light {
+      background: transparent;
+      color: #f6f3ec;
+      border-color: rgba(246, 243, 236, 0.25);
+    }
+
+    .btn-outline-light:hover {
+      border-color: var(--gold-soft);
+      color: var(--gold-soft);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline-ink {
+      background: transparent;
+      color: var(--ink);
+      border-color: rgba(17, 24, 39, 0.18);
+    }
+
+    .btn-outline-ink:hover {
+      border-color: var(--ink);
+      background: var(--ink);
+      color: #F5F7FA;
+    }
+
+    /* Underline link with gold rule */
+    .link-elegant {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.6875rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold-700);
+      transition: color 0.3s ease;
+    }
+
+    .link-elegant::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      height: 1px;
+      width: 100%;
+      background: currentColor;
+      transform: scaleX(0.35);
+      transform-origin: left;
+      transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .link-elegant:hover {
+      color: var(--ink);
+    }
+
+    .link-elegant:hover::after {
+      transform: scaleX(1);
+    }
+
+    /* ---------- Animations ---------- */
     .animate-fade-in {
       animation: fadeIn 0.8s ease-out forwards;
     }
 
     .animate-fade-in-up {
-      animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation: fadeInUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 
     @keyframes fadeIn {
-      from {
-        opacity: 0;
-      }
-
-      to {
-        opacity: 1;
-      }
+      from { opacity: 0; }
+      to { opacity: 1; }
     }
 
     @keyframes fadeInUp {
-      from {
-        opacity: 0;
-        transform: translateY(30px);
-      }
-
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
+      from { opacity: 0; transform: translateY(26px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Markdown Content Styling - Enhanced Readability */
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .rise { animation: rise 0.8s cubic-bezier(0.16, 1, 0.3, 1) both; }
+    .rise-1 { animation-delay: 0.08s; }
+    .rise-2 { animation-delay: 0.16s; }
+    .rise-3 { animation-delay: 0.24s; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .animate-fade-in, .animate-fade-in-up, .rise { animation: none !important; opacity: 1 !important; transform: none !important; }
+    }
+
+    /* ---------- Markdown / Article typography ---------- */
     .prose-legal {
-      font-size: 0.9375rem;
-      line-height: 1.75;
-      color: #334155;
+      font-size: 1rem;
+      line-height: 1.85;
+      color: #374151;
+      font-family: "Poppins", system-ui, sans-serif;
     }
 
     .prose-legal p {
-      margin-bottom: 1.25rem;
+      margin-bottom: 1.4rem;
     }
 
     .prose-legal strong {
-      color: #020617;
-      font-weight: 800;
+      color: #0B2D6B;
+      font-weight: 600;
     }
 
-    .prose-legal ul {
-      list-style-type: disc;
-      padding-left: 1.5rem;
-      margin-bottom: 1.25rem;
-    }
-
+    .prose-legal ul,
     .prose-legal ol {
-      list-style-type: decimal;
-      padding-left: 1.5rem;
-      margin-bottom: 1.25rem;
+      padding-left: 1.4rem;
+      margin-bottom: 1.4rem;
     }
 
-    .prose-legal li {
-      margin-bottom: 0.5rem;
-    }
+    .prose-legal ul { list-style-type: disc; }
+    .prose-legal ol { list-style-type: decimal; }
+    .prose-legal li { margin-bottom: 0.6rem; }
 
     .prose-legal h1,
     .prose-legal h2,
     .prose-legal h3 {
-      color: #020617;
-      font-weight: 900;
-      margin-top: 2rem;
+      font-family: "Poppins", system-ui, sans-serif;
+      color: #0B2D6B;
+      font-weight: 600;
+      margin-top: 2.2rem;
       margin-bottom: 1rem;
-      letter-spacing: -0.025em;
+      letter-spacing: -0.015em;
+      line-height: 1.25;
     }
 
-    .prose-legal h1 {
-      font-size: 1.875rem;
+    .prose-legal h1 { font-size: 2rem; }
+    .prose-legal h2 { font-size: 1.6rem; }
+    .prose-legal h3 { font-size: 1.3rem; }
+
+    .prose-legal blockquote {
+      border-left: 2px solid var(--gold);
+      padding-left: 1.25rem;
+      font-family: "Poppins", system-ui, sans-serif;
+      font-style: italic;
+      color: #374151;
+      margin: 1.8rem 0;
     }
 
-    .prose-legal h2 {
-      font-size: 1.5rem;
-    }
-
-    .prose-legal h3 {
-      font-size: 1.25rem;
+    /* Keep mobile tap targets comfortable */
+    @media (max-width: 640px) {
+      .btn { padding: 0.95rem 1.5rem; width: 100%; }
     }
   </style>
 </head>

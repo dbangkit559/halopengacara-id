@@ -1,7 +1,6 @@
-
-import React, { useState } from 'react';
+import React from 'react';
 import { Article } from '../types';
-import { ArrowLeft, Clock, Calendar, Share2, Bookmark, Facebook, Twitter, Linkedin } from 'lucide-react';
+import { ArrowLeft, Clock, Calendar, Bookmark, Facebook, Twitter, Linkedin, BookOpen } from 'lucide-react';
 
 interface ArticleDetailProps {
   article: Article;
@@ -10,111 +9,98 @@ interface ArticleDetailProps {
 
 const ArticleDetail: React.FC<ArticleDetailProps> = ({ article, onBack }) => {
   return (
-    <div className="min-h-screen bg-slate-50 pt-32 pb-20">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        <button 
-            onClick={onBack} 
-            className="flex items-center text-slate-500 hover:text-navy-900 mb-8 font-medium transition-colors"
-        >
-            <ArrowLeft size={20} className="mr-2" />
-            Kembali ke Artikel
-        </button>
+    <div className="min-h-screen bg-ivory-50">
+      {/* Header */}
+      <header className="bg-navy-950 text-ivory-100 relative overflow-hidden">
+        <div className="absolute inset-0">
+          <img src={article.imageUrl} alt="" aria-hidden="true" className="w-full h-full object-cover opacity-20 grayscale" />
+          <div className="absolute inset-0 bg-gradient-to-b from-navy-950/85 via-navy-950/90 to-navy-950" />
+          <div className="absolute inset-0 bg-law-lines opacity-40" />
+        </div>
+        <div className="relative max-w-3xl mx-auto px-5 sm:px-8 pt-32 pb-14 sm:pt-36 sm:pb-16">
+          <button
+            onClick={onBack}
+            className="inline-flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.22em] text-ivory-200/60 hover:text-gold-300 mb-8 transition-colors"
+          >
+            <ArrowLeft size={14} /> Kembali ke Artikel
+          </button>
 
-        <article className="bg-white rounded-3xl shadow-sm border border-slate-100 overflow-hidden">
-            <div className="relative h-[300px] md:h-[400px]">
-                <img src={article.imageUrl} alt={article.title} className="w-full h-full object-cover" />
-                <div className="absolute inset-0 bg-gradient-to-t from-navy-900/80 to-transparent"></div>
-                <div className="absolute bottom-0 left-0 p-8 md:p-10 text-white">
-                    <span className="px-3 py-1 bg-gold-500 text-white text-xs font-bold rounded-lg mb-4 inline-block">
-                        {article.category}
-                    </span>
-                    <h1 className="text-2xl md:text-4xl font-bold leading-tight mb-4">
-                        {article.title}
-                    </h1>
-                    <div className="flex flex-wrap items-center gap-4 text-sm text-slate-200">
-                        <div className="flex items-center gap-2">
-                             <img src={article.authorImageUrl} alt={article.authorName} className="w-8 h-8 rounded-full border-2 border-white" />
-                             <span className="font-medium">{article.authorName}</span>
-                        </div>
-                        <span className="hidden md:inline">•</span>
-                        <div className="flex items-center gap-1.5">
-                            <Calendar size={16} />
-                            <span>{article.publishedAt}</span>
-                        </div>
-                        <span className="hidden md:inline">•</span>
-                        <div className="flex items-center gap-1.5">
-                            <Clock size={16} />
-                            <span>{article.readTime} baca</span>
-                        </div>
-                    </div>
-                </div>
+          <span className="inline-block px-2.5 py-1 rounded-full bg-gold-500 text-navy-950 text-[9px] font-semibold uppercase tracking-[0.18em] mb-5">
+            {article.category}
+          </span>
+
+          <h1 className="serif-display text-3xl sm:text-4xl md:text-[2.9rem] leading-[1.12] text-ivory-50 mb-7">
+            {article.title}
+          </h1>
+
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[12px] text-ivory-200/70">
+            <span className="flex items-center gap-2">
+              <img src={article.authorImageUrl} alt={article.authorName} className="w-7 h-7 rounded-full object-cover ring-1 ring-gold-500/50" />
+              <span className="font-medium text-ivory-100">{article.authorName}</span>
+            </span>
+            <span className="hidden sm:inline text-ivory-50/20">•</span>
+            <span className="flex items-center gap-1.5"><Calendar size={13} /> {article.publishedAt}</span>
+            <span className="hidden sm:inline text-ivory-50/20">•</span>
+            <span className="flex items-center gap-1.5"><Clock size={13} /> {article.readTime} baca</span>
+          </div>
+        </div>
+      </header>
+
+      <div className="max-w-3xl mx-auto px-5 sm:px-8 py-12 sm:py-16">
+        <article>
+          <p className="font-serif text-xl sm:text-2xl text-navy-900 leading-relaxed italic mb-10 pb-10 border-b border-navy-950/[0.08]">
+            {article.excerpt}
+          </p>
+
+          <div className="prose-legal max-w-none">
+            <p>{article.content}</p>
+            <p>
+              Secara umum, hal ini diatur dalam undang-undang yang berlaku. Penting bagi masyarakat untuk memahami hak-hak dasarnya agar tidak dirugikan dalam proses hukum. Konsultasi dengan ahli hukum sangat disarankan sebelum mengambil langkah legal apapun.
+            </p>
+            <h3>Dasar Hukum yang Perlu Diketahui</h3>
+            <p>
+              Beberapa pasal krusial seringkali menjadi penentu dalam kasus semacam ini. Memahami yurisprudensi dan preseden sebelumnya dapat membantu memperkuat posisi Anda.
+            </p>
+            <ul>
+              <li>Pastikan dokumen lengkap dan sah secara hukum.</li>
+              <li>Simpan bukti-bukti pendukung yang relevan.</li>
+              <li>Jangan ragu meminta pendampingan profesional.</li>
+            </ul>
+            <p>
+              Kesimpulannya, persiapan yang matang adalah kunci keberhasilan. Jangan menunggu hingga masalah menjadi rumit.
+            </p>
+          </div>
+
+          {/* Share */}
+          <div className="mt-14 pt-8 border-t border-navy-950/[0.08]">
+            <p className="text-[10px] font-semibold text-navy-500 uppercase tracking-[0.2em] mb-4">Bagikan Artikel</p>
+            <div className="flex flex-wrap gap-2.5">
+              {[
+                { i: <Facebook size={15} />, l: 'Facebook', c: 'hover:text-blue-700 hover:border-blue-300' },
+                { i: <Twitter size={15} />, l: 'Twitter', c: 'hover:text-sky-600 hover:border-sky-300' },
+                { i: <Linkedin size={15} />, l: 'LinkedIn', c: 'hover:text-blue-800 hover:border-blue-300' },
+                { i: <Bookmark size={15} />, l: 'Simpan', c: 'hover:text-gold-700 hover:border-gold-400' },
+              ].map(s => (
+                <button key={s.l} className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-full border border-navy-950/10 text-navy-600 text-[11px] font-medium transition-colors ${s.c}`}>
+                  {s.i} <span>{s.l}</span>
+                </button>
+              ))}
             </div>
+          </div>
 
-            <div className="p-8 md:p-12 grid grid-cols-1 md:grid-cols-12 gap-10">
-                
-                {/* Main Content */}
-                <div className="md:col-span-12 lg:col-span-9">
-                    <div className="prose prose-lg prose-slate max-w-none">
-                        <p className="lead text-xl text-slate-600 font-medium mb-8 leading-relaxed">
-                            {article.excerpt}
-                        </p>
-                        <div className="text-slate-700 leading-loose space-y-6">
-                            {/* Simulating rich text content */}
-                            <p>{article.content}</p>
-                            <p>
-                                Secara umum, hal ini diatur dalam undang-undang yang berlaku. Penting bagi masyarakat untuk memahami hak-hak dasarnya agar tidak dirugikan dalam proses hukum. Konsultasi dengan ahli hukum sangat disarankan sebelum mengambil langkah legal apapun.
-                            </p>
-                            <h3>Dasar Hukum yang Perlu Diketahui</h3>
-                            <p>
-                                Beberapa pasal krusial seringkali menjadi penentu dalam kasus semacam ini. Memahami yurisprudensi dan preseden sebelumnya dapat membantu memperkuat posisi Anda.
-                            </p>
-                            <ul>
-                                <li>Pastikan dokumen lengkap dan sah secara hukum.</li>
-                                <li>Simpan bukti-bukti pendukung yang relevan.</li>
-                                <li>Jangan ragu meminta pendampingan profesional.</li>
-                            </ul>
-                            <p>
-                                Kesimpulannya, persiapan yang matang adalah kunci keberhasilan. Jangan menunggu hingga masalah menjadi rumit.
-                            </p>
-                        </div>
-                    </div>
-                </div>
-
-                {/* Sidebar / Share Actions */}
-                <div className="md:col-span-12 lg:col-span-3 space-y-8">
-                     <div className="sticky top-32">
-                        <p className="text-xs font-bold text-slate-400 uppercase tracking-wide mb-4">Bagikan Artikel</p>
-                        <div className="flex lg:flex-col gap-3">
-                            <button className="flex items-center justify-center gap-2 w-full p-3 rounded-xl border border-slate-200 text-slate-600 hover:bg-blue-50 hover:text-blue-600 hover:border-blue-200 transition-all font-medium">
-                                <Facebook size={18} />
-                                <span className="lg:hidden">Facebook</span>
-                            </button>
-                             <button className="flex items-center justify-center gap-2 w-full p-3 rounded-xl border border-slate-200 text-slate-600 hover:bg-sky-50 hover:text-sky-500 hover:border-sky-200 transition-all font-medium">
-                                <Twitter size={18} />
-                                <span className="lg:hidden">Twitter</span>
-                            </button>
-                             <button className="flex items-center justify-center gap-2 w-full p-3 rounded-xl border border-slate-200 text-slate-600 hover:bg-blue-50 hover:text-blue-700 hover:border-blue-200 transition-all font-medium">
-                                <Linkedin size={18} />
-                                <span className="lg:hidden">LinkedIn</span>
-                            </button>
-                            <button className="flex items-center justify-center gap-2 w-full p-3 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-50 transition-all font-medium mt-4 lg:mt-0">
-                                <Bookmark size={18} />
-                                <span className="lg:hidden xl:inline">Simpan</span>
-                            </button>
-                        </div>
-
-                        <div className="mt-10 bg-navy-50 p-6 rounded-2xl border border-navy-100">
-                            <p className="text-sm font-bold text-navy-900 mb-2">Butuh Bantuan Hukum?</p>
-                            <p className="text-xs text-slate-600 mb-4">Konsultasikan masalah Anda dengan penulis artikel ini.</p>
-                            <button className="w-full bg-navy-900 text-white text-sm font-bold py-3 rounded-xl hover:bg-navy-800 transition-colors">
-                                Hubungi Pengacara
-                            </button>
-                        </div>
-                     </div>
-                </div>
-
+          {/* AI CTA */}
+          <div className="mt-10 rounded-2xl bg-navy-950 text-ivory-100 p-7 sm:p-9 relative overflow-hidden">
+            <div className="absolute inset-0 bg-law-lines opacity-40 pointer-events-none" />
+            <div className="relative">
+              <div className="inline-flex items-center gap-2 kicker text-gold-300 mb-3">
+                <BookOpen size={13} /> Literasi Hukum
+              </div>
+              <h2 className="serif-display text-2xl sm:text-3xl text-ivory-50 mb-3">Punya pertanyaan hukum lain?</h2>
+              <p className="text-ivory-200/70 text-sm leading-relaxed font-light max-w-lg">
+                Gunakan AI Legal Hub untuk memahami dokumen atau situasi hukum Anda sebagai langkah awal. Selalu verifikasi dengan ahli hukum untuk keputusan final.
+              </p>
             </div>
+          </div>
         </article>
       </div>
     </div>
