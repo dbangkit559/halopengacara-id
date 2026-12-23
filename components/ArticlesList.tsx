@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Article, Specialization } from '../types';
-import { Search, PenTool, BookOpen, Clock, ArrowRight, X } from 'lucide-react';
+import { Search, BookOpen, Clock, ArrowRight, X } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
 import LegalDisclaimer from './LegalDisclaimer';
 
@@ -39,12 +39,6 @@ const ArticlesList: React.FC<ArticlesListProps> = ({ articles, onArticleClick, o
                             <h1 className="serif-display text-3xl sm:text-4xl md:text-5xl text-ivory-50 mb-4 leading-[1.1]">{t('blog.title')}</h1>
                             <p className="text-ivory-200/70 text-base sm:text-lg max-w-2xl leading-relaxed">{t('blog.subtitle')}</p>
                         </div>
-                        <button
-                            onClick={onPublishClick}
-                            className="btn btn-gold rounded-full shrink-0 w-full md:w-auto"
-                        >
-                            <PenTool size={14} /> {t('blog.writeBtn')}
-                        </button>
                     </div>
                 </div>
             </header>
