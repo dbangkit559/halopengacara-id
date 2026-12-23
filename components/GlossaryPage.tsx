@@ -43,9 +43,9 @@ const GlossaryPage: React.FC<GlossaryPageProps> = ({ onBack, onExploreArticles }
           <p className="text-lg text-slate-500 font-medium max-w-2xl">{t('glossary.subtitle')}</p>
         </header>
 
-        <div className="bg-white rounded-[2rem] border border-slate-100 shadow-sm p-4 mb-6 flex flex-col md:flex-row gap-3">
-          <div className="flex-1 flex items-center gap-3 px-4">
-            <Search size={18} className="text-slate-400" />
+        <div className="bg-white rounded-[2rem] border border-slate-100 shadow-sm p-4 mb-6 flex flex-col gap-3">
+          <div className="flex items-center gap-3 px-4 border-b border-slate-100 pb-2">
+            <Search size={18} className="text-slate-400 shrink-0" />
             <input
               type="text"
               value={query}
@@ -54,7 +54,7 @@ const GlossaryPage: React.FC<GlossaryPageProps> = ({ onBack, onExploreArticles }
               className="w-full py-3 bg-transparent outline-none font-bold text-navy-950 text-sm placeholder:text-slate-300"
             />
           </div>
-          <div className="flex items-center gap-2 overflow-x-auto">
+          <div className="flex items-center gap-2 overflow-x-auto pb-1">
             <button
               onClick={() => setCategory('ALL')}
               className={`px-4 py-2.5 rounded-xl text-[10px] font-black uppercase tracking-widest whitespace-nowrap transition-all ${category === 'ALL' ? 'bg-navy-950 text-white' : 'bg-slate-50 text-slate-500 hover:bg-slate-100'}`}
