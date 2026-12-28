@@ -587,11 +587,23 @@ async function main() {
 
   const draft = await generateArticle(category, topicInfo);
 
-  if (!draft.title || !draft.excerpt || draft.wordCount < 400) {
-    throw new Error(`Kualitas draf tidak memenuhi syarat (kata: ${draft.wordCount}). Dibatalkan.`);
+  // Quality gate SEO & akurasi (E-E-A-T)
+  const h2Count = (draft.content.match(/^##\s+/gm) || []).length;
+  const hasFaq = /faq|pertanyaan umum/i.test(draft.content);
+  const hasDisclaimer = /bukan nasihat hukum/i.test(draft.content);
+
+  console.log(
+    `[SEO-CHECK] Judul: ${draft.title.length} karakter | Excerpt: ${draft.excerpt.length} karakter | Kata: ${draft.wordCount} | H2: ${h2Count} | FAQ: ${hasFaq} | Keywords: ${draft.keywords.length} | Sumber: ${draft.sources.length} | Disclaimer: ${hasDisclaimer}`
+  );
+
+  if (!draft.title || !draft.excerpt || draft.wordCount < 600) {
+    throw new Error(`Kualitas draf tidak memenuhi syarat SEO minimum (kata: ${draft.wordCount}). Dibatalkan.`);
   }
-  if (draft.sources.length < 1) {
-    throw new Error('Draf tidak memiliki sumber rujukan. Dibatalkan demi akurasi.');
+  if (draft.sources.length < 3) {
+    throw new Error(`Draf hanya memiliki ${draft.sources.length} sumber rujukan (minimal 3 untuk standar E-E-A-T). Dibatalkan.`);
+  }
+  if (!hasDisclaimer) {
+    throw new Error('Draf tidak memuat disclaimer wajib "bukan nasihat hukum". Dibatalkan.');
   }
 
   const finalSlug = makeUniqueSlug(draft.slug, existingSlugs);
