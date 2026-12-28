@@ -33,6 +33,7 @@ export default async function handler(req, res) {
   const urls = [
     { loc: `${baseUrl}/`, lastmod: today, changefreq: 'daily', priority: '1.0' },
     { loc: `${baseUrl}/?halaman=articles`, lastmod: today, changefreq: 'daily', priority: '0.9' },
+    { loc: `${baseUrl}/?halaman=category-hub`, lastmod: today, changefreq: 'weekly', priority: '0.9' },
     { loc: `${baseUrl}/?halaman=glossary`, lastmod: today, changefreq: 'weekly', priority: '0.9' },
     { loc: `${baseUrl}/?halaman=pasal`, lastmod: today, changefreq: 'weekly', priority: '0.9' },
     { loc: `${baseUrl}/?halaman=quiz`, lastmod: today, changefreq: 'weekly', priority: '0.8' },

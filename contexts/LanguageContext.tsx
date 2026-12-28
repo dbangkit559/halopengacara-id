@@ -656,6 +656,8 @@ const translations: Record<Language, Record<string, string>> = {
         'nav.cariPasalDesc': 'Telusuri isi pasal, undang-undang, tahun, dan contoh kasusnya',
         'nav.kuisHukum': 'Kuis Mitos vs Fakta',
         'nav.kuisHukumDesc': 'Uji pemahaman hukum Indonesia dengan pembahasan & dasar hukum',
+        'nav.hubKategori': 'Hub Kategori Hukum',
+        'nav.hubKategoriDesc': 'Kumpulan terpadu artikel, istilah, pasal & panduan per bidang',
     },
 
     en: {
@@ -1281,6 +1283,8 @@ const translations: Record<Language, Record<string, string>> = {
         'nav.cariPasalDesc': 'Search Indonesian statutory articles, years, and case examples',
         'nav.kuisHukum': 'Myth vs Fact Quiz',
         'nav.kuisHukumDesc': 'Test your Indonesian legal literacy with statutory explanations',
+        'nav.hubKategori': 'Legal Category Hubs',
+        'nav.hubKategoriDesc': 'Articles, terms, statutes & guides organized by legal field',
     },
 
     zh: {
@@ -1918,6 +1922,8 @@ const translations: Record<Language, Record<string, string>> = {
         'nav.cariPasalDesc': '查询印尼法律条文、颁布年份与适用案例',
         'nav.kuisHukum': '误区与事实测验',
         'nav.kuisHukumDesc': '通过法条解析测试您的印尼法律素养',
+        'nav.hubKategori': '法律分类中心',
+        'nav.hubKategoriDesc': '按法律领域汇集文章、术语、法条与指南',
     },
 };
 

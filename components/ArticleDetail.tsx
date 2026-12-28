@@ -3,6 +3,7 @@ import { Article } from '../types';
 import { ArrowLeft, Clock, Calendar, Bookmark, Check, Facebook, Twitter, Linkedin, BookOpen, ExternalLink, Scale, AlertTriangle, ShieldCheck, Sparkles } from 'lucide-react';
 import LegalDisclaimer from './LegalDisclaimer';
 import Markdown from './Markdown';
+import FeedbackModal from './FeedbackModal';
 
 interface ArticleDetailProps {
   article: Article;
@@ -224,6 +225,11 @@ const ArticleDetail: React.FC<ArticleDetailProps> = ({ article, onBack }) => {
 
           {/* Disclaimer & Sumber */}
           <LegalDisclaimer variant="full" className="mt-12" />
+
+          {/* Laporkan Koreksi / Saran Topik */}
+          <div className="mt-6 flex justify-end">
+            <FeedbackModal contextTitle={article.title} contextType="artikel" />
+          </div>
 
           {/* Share */}
           <div className="mt-14 pt-8 border-t border-navy-950/[0.08]">

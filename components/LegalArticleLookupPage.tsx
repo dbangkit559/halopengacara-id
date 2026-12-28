@@ -24,6 +24,7 @@ import { Specialization } from '../types';
 import { useLanguage } from '../contexts/LanguageContext';
 import LegalDisclaimer from './LegalDisclaimer';
 import CopyButton from './CopyButton';
+import FeedbackModal from './FeedbackModal';
 
 interface LegalArticleLookupPageProps {
   onBack: () => void;
@@ -547,6 +548,19 @@ const LegalArticleLookupPage: React.FC<LegalArticleLookupPageProps> = ({ onBack 
             )}
 
             <LegalDisclaimer variant="full" />
+
+            <div className="flex justify-end">
+              <FeedbackModal
+                contextTitle={
+                  aiResult
+                    ? `${aiResult.pasal} ${aiResult.lawName}`
+                    : selectedCurated
+                    ? `${selectedCurated.pasal} ${selectedCurated.lawShort}`
+                    : 'Cari Pasal UU'
+                }
+                contextType="pasal"
+              />
+            </div>
           </main>
         </div>
       </div>

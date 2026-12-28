@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Menu, X, User, MessageSquare, ChevronDown, Sparkles, ChevronRight, Globe, Scale, BookOpen, Library, Sparkle, ListChecks, FileText, FileSearch, HelpCircle } from 'lucide-react';
+import { Menu, X, User, MessageSquare, ChevronDown, Sparkles, ChevronRight, Globe, Scale, BookOpen, Library, Sparkle, ListChecks, FileText, FileSearch, HelpCircle, Search, Layers } from 'lucide-react';
 import { useLanguage, Language } from '../contexts/LanguageContext';
 import { LAWYER_MARKETPLACE_ENABLED, AUTH_ENABLED } from '../config/features';
 import BrandLogo from './BrandLogo';
@@ -9,6 +9,7 @@ interface NavbarProps {
   pendingBookings?: number;
   user?: any;
   onLogout?: () => void;
+  onOpenSearch?: () => void;
   /** true = halaman saat ini punya header gelap (navy) di bagian atas */
   darkHeader?: boolean;
 }
@@ -19,7 +20,7 @@ const LANG_OPTIONS: { code: Language; flag: string; label: string; short: string
   { code: 'zh', flag: '🇨🇳', label: '中文', short: '中文' },
 ];
 
-const Navbar: React.FC<NavbarProps> = ({ onNavigate, pendingBookings = 0, user, onLogout, darkHeader = false }) => {
+const Navbar: React.FC<NavbarProps> = ({ onNavigate, pendingBookings = 0, user, onLogout, onOpenSearch, darkHeader = false }) => {
   const { language, setLanguage, t } = useLanguage();
 
   const [isOpen, setIsOpen] = useState(false);
@@ -88,6 +89,7 @@ const Navbar: React.FC<NavbarProps> = ({ onNavigate, pendingBookings = 0, user, 
 
   const services = [
     ...(LAWYER_MARKETPLACE_ENABLED ? [{ id: 'services', label: t('nav.paketLegalitas'), desc: t('nav.paketLegalitasDesc'), icon: <Scale size={16} /> }] : []),
+    { id: 'category-hub', label: t('nav.hubKategori'), desc: t('nav.hubKategoriDesc'), icon: <Layers size={16} /> },
     { id: 'pasal', label: t('nav.cariPasal'), desc: t('nav.cariPasalDesc'), icon: <FileSearch size={16} /> },
     { id: 'quiz', label: t('nav.kuisHukum'), desc: t('nav.kuisHukumDesc'), icon: <HelpCircle size={16} /> },
     { id: 'guides', label: t('nav.panduanAlur'), desc: t('nav.panduanAlurDesc'), icon: <ListChecks size={16} /> },
@@ -195,6 +197,17 @@ const Navbar: React.FC<NavbarProps> = ({ onNavigate, pendingBookings = 0, user, 
 
             {/* Desktop actions */}
             <div className="hidden lg:flex items-center gap-2.5">
+              {onOpenSearch && (
+                <button
+                  type="button"
+                  onClick={onOpenSearch}
+                  aria-label="Cari di seluruh website (Cmd+K)"
+                  title="Cari (Cmd/Ctrl + K)"
+                  className={`p-2.5 rounded-full border transition-colors ${light ? 'border-white/25 text-ivory-50 hover:border-gold-400' : 'border-navy-900/10 text-navy-900 hover:border-gold-500'}`}
+                >
+                  <Search size={14} />
+                </button>
+              )}
               {/* Language */}
               <div
                 className="relative py-2"
@@ -319,6 +332,16 @@ const Navbar: React.FC<NavbarProps> = ({ onNavigate, pendingBookings = 0, user, 
 
             {/* Mobile controls */}
             <div className="lg:hidden flex items-center gap-1.5">
+              {onOpenSearch && (
+                <button
+                  type="button"
+                  onClick={onOpenSearch}
+                  className={`p-2.5 rounded-full transition-colors ${iconBtn}`}
+                  aria-label="Cari di seluruh website"
+                >
+                  <Search size={18} />
+                </button>
+              )}
               <button
                 onClick={() => setShowLangDropdown(!showLangDropdown)}
                 className={`p-2.5 rounded-full transition-colors ${iconBtn}`}

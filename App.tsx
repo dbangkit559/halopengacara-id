@@ -31,6 +31,8 @@ import LegalGuidesPage from './components/LegalGuidesPage';
 import LegalTemplatesPage from './components/LegalTemplatesPage';
 import LegalArticleLookupPage from './components/LegalArticleLookupPage';
 import LegalQuizPage from './components/LegalQuizPage';
+import CategoryHubPage from './components/CategoryHubPage';
+import GlobalSearchModal from './components/GlobalSearchModal';
 import ComingSoonPage from './components/ComingSoonPage';
 import { LAWYER_MARKETPLACE_ENABLED, AUTH_ENABLED } from './config/features';
 import { MOCK_LAWYERS, MOCK_SERVICES, MOCK_ARTICLES, MOCK_BOOKINGS, MOCK_REGISTRATIONS } from './constants';
@@ -43,7 +45,7 @@ type Page =
   | 'services' | 'service-detail' | 'lawyer-detail' | 'articles' | 'article-detail'
   | 'publish-article' | 'consultation-list' | 'consultation-room' | 'simulation'
   | 'about' | 'contact' | 'terms' | 'privacy' | 'lawyer-portal' | 'register-client'
-  | 'glossary' | 'guides' | 'templates' | 'pasal' | 'quiz';
+  | 'glossary' | 'guides' | 'templates' | 'pasal' | 'quiz' | 'category-hub';
 
 type SortOption = 'default' | 'rating-desc';
 
@@ -60,7 +62,7 @@ const App: React.FC = () => {
     const pageParam = params.get('halaman');
     const validPages: Page[] = [
       'home', 'articles', 'glossary', 'pasal', 'quiz', 'guides',
-      'templates', 'ai-hub', 'simulation', 'about', 'contact', 'terms', 'privacy'
+      'templates', 'category-hub', 'ai-hub', 'simulation', 'about', 'contact', 'terms', 'privacy'
     ];
     if (pageParam && validPages.includes(pageParam as Page)) {
       return pageParam as Page;
@@ -496,6 +498,18 @@ const AppContent: React.FC<AppContentProps> = ({
   console.log('AppContent rendering, current page:', currentPage);
   const { t } = useLanguage();
   const [articleCategory, setArticleCategory] = React.useState<string | undefined>(undefined);
+  const [isGlobalSearchOpen, setIsGlobalSearchOpen] = React.useState(false);
+
+  React.useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setIsGlobalSearchOpen((prev) => !prev);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
 
   const renderPage = () => {
     // Fitur marketplace advokat (direktori, booking, konsultasi, pendaftaran advokat)
@@ -556,6 +570,22 @@ const AppContent: React.FC<AppContentProps> = ({
               if (spec) setArticleCategory(spec);
               setCurrentPage('articles');
             }}
+          />
+        );
+
+      case 'category-hub':
+        return (
+          <CategoryHubPage
+            articles={articles}
+            onBack={() => setCurrentPage('home')}
+            onArticleClick={(a) => {
+              setSelectedArticle(a);
+              setCurrentPage('article-detail');
+              const url = new URL(window.location.href);
+              url.searchParams.set('artikel', a.slug || a.id);
+              window.history.replaceState({}, '', url.toString());
+            }}
+            onNavigate={(page) => handleNavigate(page)}
           />
         );
 
@@ -742,10 +772,25 @@ const AppContent: React.FC<AppContentProps> = ({
         pendingBookings={bookings.filter(b => b.status === 'PENDING').length}
         user={user}
         onLogout={handleLogout}
-        darkHeader={['glossary', 'articles', 'article-detail', 'about', 'terms', 'privacy', 'pasal', 'guides', 'templates', 'quiz'].includes(currentPage)}
+        onOpenSearch={() => setIsGlobalSearchOpen(true)}
+        darkHeader={['glossary', 'articles', 'article-detail', 'about', 'terms', 'privacy', 'pasal', 'guides', 'templates', 'quiz', 'category-hub'].includes(currentPage)}
       />
       <main className="flex-grow">{renderPage()}</main>
       <Footer onNavigate={handleNavigate} />
+
+      <GlobalSearchModal
+        isOpen={isGlobalSearchOpen}
+        onClose={() => setIsGlobalSearchOpen(false)}
+        articles={articles}
+        onSelectArticle={(a) => {
+          setSelectedArticle(a);
+          setCurrentPage('article-detail');
+          const url = new URL(window.location.href);
+          url.searchParams.set('artikel', a.slug || a.id);
+          window.history.replaceState({}, '', url.toString());
+        }}
+        onNavigate={(page) => handleNavigate(page)}
+      />
 
       <ChatWidget
         isOpen={isChatOpen}
