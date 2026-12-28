@@ -384,7 +384,7 @@ export const MOCK_ARTICLES: Article[] = [
     readTime: '5 min',
     sources: [
       { title: 'Undang-Undang Nomor 11 Tahun 2020 tentang Cipta Kerja', regulation: 'UU 11/2020', url: 'https://peraturan.go.id', note: 'Perubahan atas UU No. 40 Tahun 2007 tentang Perseroan Terbatas — pendirian & modal PT' },
-      { title: 'Peraturan Pemerintah Nomor 5 Tahun 2021 tentang Penyelenggaraan Perizinan Berusaha Berbasis Risiko', regulation: 'PP 8/2021', url: 'https://peraturan.go.id', note: 'NIB, OSS, dan perizinan berusaha berbasis risiko' },
+      { title: 'Peraturan Pemerintah Nomor 5 Tahun 2021 tentang Penyelenggaraan Perizinan Berusaha Berbasis Risiko', regulation: 'PP 5/2021', url: 'https://peraturan.go.id', note: 'NIB, OSS, dan perizinan berusaha berbasis risiko' },
       { title: 'Undang-Undang Nomor 13 Tahun 2016 tentang Paten dan UU Nomor 30 Tahun 2000 tentang Hak Cipta', regulation: 'UU 13/2016; UU 30/2000', url: 'https://peraturan.go.id', note: 'Perlindungan HKI untuk merek, paten, dan hak cipta' },
     ],
     status: 'PUBLISHED'
