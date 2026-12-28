@@ -382,6 +382,11 @@ export const MOCK_ARTICLES: Article[] = [
     imageUrl: 'https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&q=80&w=800',
     publishedAt: '2024-01-10',
     readTime: '5 min',
+    sources: [
+      { title: 'Undang-Undang Nomor 11 Tahun 2020 tentang Cipta Kerja', regulation: 'UU 11/2020', url: 'https://peraturan.go.id', note: 'Perubahan atas UU No. 40 Tahun 2007 tentang Perseroan Terbatas — pendirian & modal PT' },
+      { title: 'Peraturan Pemerintah Nomor 5 Tahun 2021 tentang Penyelenggaraan Perizinan Berusaha Berbasis Risiko', regulation: 'PP 8/2021', url: 'https://peraturan.go.id', note: 'NIB, OSS, dan perizinan berusaha berbasis risiko' },
+      { title: 'Undang-Undang Nomor 13 Tahun 2016 tentang Paten dan UU Nomor 30 Tahun 2000 tentang Hak Cipta', regulation: 'UU 13/2016; UU 30/2000', url: 'https://peraturan.go.id', note: 'Perlindungan HKI untuk merek, paten, dan hak cipta' },
+    ],
     status: 'PUBLISHED'
   },
   {
@@ -397,6 +402,11 @@ export const MOCK_ARTICLES: Article[] = [
     imageUrl: 'https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&q=80&w=800',
     publishedAt: '2024-02-15',
     readTime: '7 min',
+    sources: [
+      { title: 'Undang-Undang Nomor 13 Tahun 2003 tentang Ketenagakerjaan', regulation: 'UU 13/2003', url: 'https://peraturan.go.id', note: 'Pasal-pasal PHK, pesangon, dan uang penggantian hak' },
+      { title: 'Peraturan Pemerintah Nomor 35 Tahun 2021 tentang PKWT, Alih Daya, Waktu Kerja dan PHK', regulation: 'PP 35/2021', url: 'https://peraturan.go.id', note: 'Ketentuan pelaksanaan PHK dan perhitungan pesangon (turunan UU Cipta Kerja)' },
+      { title: 'Peraturan Mahkamah Agung tentang Prosedur Pengajuan Perselisihan Hubungan Industrial', regulation: 'Perma 1/2016', url: 'https://jdih.mahkamahagung.go.id', note: 'Jalur Bipartit, Mediasi, hingga Pengadilan Hubungan Industrial' },
+    ],
     status: 'PUBLISHED'
   },
   {
@@ -412,6 +422,11 @@ export const MOCK_ARTICLES: Article[] = [
     imageUrl: 'https://images.unsplash.com/photo-1582408921715-18e7806365c1?auto=format&fit=crop&q=80&w=800',
     publishedAt: '2024-03-01',
     readTime: '6 min',
+    sources: [
+      { title: 'Undang-Undang Pokok Agraria (UU No. 5 Tahun 1960) dan PP No. 18 Tahun 2021 tentang pendaftaran tanah', regulation: 'UUPA 1960; PP 18/2021', url: 'https://peraturan.go.id', note: 'Dasar hak atas tanah dan pendaftaran tanah sistematis' },
+      { title: 'Peraturan Pemerintah Nomor 18 Tahun 2021 tentang Tata Cara Pendaftaran Tanah', regulation: 'PP 18/2021', url: 'https://peraturan.go.id', note: 'Turunan UU Cipta Kerja — pendaftaran tanah dan sertifikat' },
+      { title: 'Peraturan Menteri ATR/BPN tentang Verifikasi dan Validasi Data Yuridis', regulation: 'Permen ATR/BPN', url: 'https://www.atrbpn.go.id', note: 'Verifikasi keaslian dan pemblokiran sertifikat' },
+    ],
     status: 'PUBLISHED'
   }
 ];
