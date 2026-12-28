@@ -8,6 +8,7 @@ import {
 import { Specialization } from '../types';
 import { getLegalSimulation } from '../services/geminiService';
 import Markdown from './Markdown';
+import CopyButton from './CopyButton';
 import { useLanguage } from '../contexts/LanguageContext';
 import LegalDisclaimer from './LegalDisclaimer';
 
@@ -263,9 +264,24 @@ const ConsultationSimulator: React.FC<SimulatorProps> = ({ onBack, onFindLawyer 
                                         <div className="bg-navy-900 p-10 rounded-[3rem] text-white relative overflow-hidden shadow-2xl group">
                                             <div className="absolute top-0 right-0 p-8 opacity-5 group-hover:opacity-10 transition-opacity"><Zap size={100} /></div>
                                             <div className="relative z-10">
-                                                <div className="flex items-center gap-3 mb-6">
-                                                    <Sparkles size={20} className="text-gold-500 animate-pulse" />
-                                                    <span className="text-[10px] font-black uppercase tracking-[0.4em] text-slate-400">Gemini 3 Insights</span>
+                                                <div className="flex items-center justify-between gap-3 mb-6">
+                                                    <div className="flex items-center gap-3">
+                                                        <Sparkles size={20} className="text-gold-500 animate-pulse" />
+                                                        <span className="text-[10px] font-black uppercase tracking-[0.4em] text-slate-400">Analisis AI</span>
+                                                    </div>
+                                                    <CopyButton
+                                                        variant="dark"
+                                                        label="Salin Jawaban"
+                                                        text={[
+                                                            `Kategori: ${category}`,
+                                                            `Estimasi Biaya: Rp ${(simulationResult.costMin / 1000000).toFixed(1)}jt - ${(simulationResult.costMax / 1000000).toFixed(1)}jt`,
+                                                            `Estimasi Durasi: ${simulationResult.timeframe}`,
+                                                            '',
+                                                            `Langkah Strategis:\n${(simulationResult.roadmap || []).map((s: string, i: number) => `${i + 1}. ${s}`).join('\n')}`,
+                                                            '',
+                                                            `Analisis:\n${simulationResult.aiAdvice || ''}`,
+                                                        ].join('\n')}
+                                                    />
                                                 </div>
                                                 <div className="text-base text-slate-200 leading-relaxed font-medium italic opacity-90 border-l-2 border-gold-500/50 pl-6">
                                                     <Markdown content={simulationResult.aiAdvice} className="prose-invert" />

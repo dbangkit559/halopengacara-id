@@ -8,6 +8,7 @@ import {
     Upload, Trash2, RefreshCw, FileUp, Scale, Database, Download
 } from 'lucide-react';
 import Markdown from './Markdown';
+import CopyButton from './CopyButton';
 import { useLanguage } from '../contexts/LanguageContext';
 import LegalDisclaimer from './LegalDisclaimer';
 
@@ -212,7 +213,22 @@ const AILegalHub: React.FC = () => {
                                 </div>
 
                                 <div className="space-y-6">
-                                    <h4 className="font-black text-navy-900 uppercase text-xs tracking-widest border-l-4 border-gold-500 pl-4">{t('hub.analisisEksekutif')}</h4>
+                                    <div className="flex items-center justify-between gap-3">
+                                        <h4 className="font-black text-navy-900 uppercase text-xs tracking-widest border-l-4 border-gold-500 pl-4">{t('hub.analisisEksekutif')}</h4>
+                                        <CopyButton
+                                            variant="light"
+                                            label="Salin Hasil Audit"
+                                            text={[
+                                                `Skor Risiko: ${auditResult.riskScore}/100`,
+                                                '',
+                                                `Analisis Eksekutif:\n${auditResult.summary || ''}`,
+                                                '',
+                                                `Klausul Berbahaya:\n${(auditResult.traps || []).map((x: string, i: number) => `${i + 1}. ${x}`).join('\n') || '-'}`,
+                                                '',
+                                                `Rekomendasi:\n${(auditResult.recommendations || []).map((x: string, i: number) => `${i + 1}. ${x}`).join('\n') || '-'}`,
+                                            ].join('\n')}
+                                        />
+                                    </div>
                                     <div className="bg-slate-50 p-6 rounded-2xl">
                                         <Markdown content={auditResult.summary} />
                                     </div>
@@ -286,9 +302,12 @@ const AILegalHub: React.FC = () => {
                         {newsResult && (
                             <div className="animate-fade-in space-y-10">
                                 <div className="bg-slate-50 p-8 rounded-[2.5rem] border border-slate-100">
-                                    <h4 className="font-black text-navy-900 uppercase text-[10px] tracking-[0.3em] mb-4 flex items-center gap-2">
-                                        <Sparkles size={14} className="text-blue-500" /> {t('hub.analisisRiset')}
-                                    </h4>
+                                    <div className="flex items-center justify-between gap-3 mb-4">
+                                        <h4 className="font-black text-navy-900 uppercase text-[10px] tracking-[0.3em] flex items-center gap-2">
+                                            <Sparkles size={14} className="text-blue-500" /> {t('hub.analisisRiset')}
+                                        </h4>
+                                        <CopyButton variant="light" label="Salin Jawaban" text={newsResult.text || ''} />
+                                    </div>
                                     <Markdown content={newsResult.text} />
                                     {newsResult.grounded === false && (
                                         <p className="mt-4 text-[11px] text-slate-500 leading-relaxed border-t border-slate-200 pt-3">

@@ -129,7 +129,7 @@ const Navbar: React.FC<NavbarProps> = ({ onNavigate, pendingBookings = 0, user, 
             <button
               onClick={() => handleNavClick('home')}
               className="group shrink-0 transition-transform duration-500 hover:scale-[1.02]"
-              aria-label="Halopengacara.id — Beranda"
+              aria-label="Halopengacara.id, Beranda"
             >
               <BrandLogo tone={light ? 'light' : 'dark'} size={40} tagline={t('lit.tagline')} />
             </button>

@@ -255,7 +255,7 @@ const LiteracyHome: React.FC<LiteracyHomeProps> = ({ articles, onNavigate, onArt
         <div className="relative rounded-3xl border border-navy-900/[0.08] bg-white px-7 py-10 sm:px-14 sm:py-14 text-center overflow-hidden">
           <Quote size={44} strokeWidth={1.8} className="mx-auto text-gold-500 mb-5" />
           <p className="font-display font-medium italic text-xl sm:text-2xl md:text-3xl text-navy-900 leading-[1.35] max-w-3xl mx-auto mb-5">
-            “Hukum bukan milik ahli hukum saja — setiap warga berhak memahami hak dan kewajibannya.”
+            “Hukum bukan milik ahli hukum saja; setiap warga berhak memahami hak dan kewajibannya.”
           </p>
           <div className="flex items-center justify-center gap-3">
             <span className="h-px w-8 bg-gold-500" />

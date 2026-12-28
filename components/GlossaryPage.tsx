@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react';
-import { Search, BookOpen, Scale, ArrowLeft, Library, X, RotateCcw } from 'lucide-react';
-import { GLOSSARY_TERMS, GlossaryTerm } from '../constants/glossary';
+import { Search, BookOpen, Scale, ArrowLeft, Library, X, RotateCcw, ExternalLink } from 'lucide-react';
+import { GLOSSARY_TERMS, GLOSSARY_SOURCES, GlossaryTerm } from '../constants/glossary';
 import { Specialization } from '../types';
 import { useLanguage } from '../contexts/LanguageContext';
 import LegalDisclaimer from './LegalDisclaimer';
@@ -284,6 +284,39 @@ const GlossaryPage: React.FC<GlossaryPageProps> = ({ onBack, onExploreArticles }
             )}
           </div>
         )}
+
+        {/* Daftar Sumber Pustaka Istilah (bagian paling bawah) */}
+        <section className="mt-14 rounded-2xl border border-navy-950/[0.08] bg-white p-6 sm:p-8">
+          <div className="flex items-center gap-2 kicker text-gold-700 mb-2">
+            <Scale size={13} /> Daftar Sumber
+          </div>
+          <p className="text-[13px] text-slate-600 leading-relaxed mb-5">
+            Istilah-istilah dalam Pustaka Istilah disusun untuk tujuan edukasi hukum dengan merujuk pada peraturan perundang-undangan Indonesia, portal resmi lembaga negara, serta literatur dan kamus hukum berikut:
+          </p>
+          <ol className="space-y-3">
+            {GLOSSARY_SOURCES.map((src, idx) => (
+              <li key={src.title} className="flex items-start gap-3">
+                <span className="mt-0.5 w-6 h-6 rounded-full bg-navy-950 text-gold-400 flex items-center justify-center text-[11px] font-semibold shrink-0">
+                  {idx + 1}
+                </span>
+                <div className="flex-1 min-w-0">
+                  <p className="text-[13.5px] font-medium text-navy-950 leading-snug">{src.title}</p>
+                  <p className="text-[12px] text-slate-500 mt-0.5 leading-relaxed">{src.note}</p>
+                  {src.url && (
+                    <a
+                      href={src.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 text-[11px] font-semibold text-gold-700 hover:text-navy-950 mt-1 transition-colors"
+                    >
+                      {src.url.replace(/^https?:\/\//, '')} <ExternalLink size={11} />
+                    </a>
+                  )}
+                </div>
+              </li>
+            ))}
+          </ol>
+        </section>
       </div>
     </div>
   );

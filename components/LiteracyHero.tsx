@@ -1,5 +1,5 @@
 import React from 'react';
-import { BookOpen, Scale, Search, Sparkles, ArrowRight, ShieldCheck, GraduationCap, ScrollText } from 'lucide-react';
+import { BookOpen, Scale, Search, Sparkles, ArrowRight, ShieldCheck } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
 
 interface LiteracyHeroProps {
@@ -91,59 +91,21 @@ const LiteracyHero: React.FC<LiteracyHeroProps> = ({ onNavigate }) => {
             </div>
           </div>
 
-          {/* RIGHT — visual composition */}
+          {/* RIGHT — Ilustrasi hukum HD */}
           <div className="relative lg:col-span-6">
             <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[420px] h-[420px] max-w-full rounded-full bg-gradient-to-br from-gold-500/25 via-navy-500/10 to-transparent blur-[90px] pointer-events-none" />
 
             <div className="relative flex justify-center lg:justify-end">
-              {/* Main card: "kitab literasi hukum" */}
-              <div className="relative w-full max-w-[420px] rounded-[2rem] bg-navy-900 text-ivory-50 p-7 sm:p-9 shadow-3xl overflow-hidden rotate-[-2deg]">
-                <div className="absolute inset-0 bg-law-lines opacity-40 pointer-events-none" />
-                <div className="absolute -top-16 -right-16 w-48 h-48 rounded-full bg-gold-500/20 blur-2xl pointer-events-none" />
-                <div className="relative">
-                  <div className="flex items-center justify-between mb-8">
-                    <img src="/logo-mark.png" alt="" aria-hidden="true" className="w-12 h-12 object-contain" />
-                    <span className="kicker text-gold-300">Edisi Literasi</span>
-                  </div>
-                  <p className="font-display font-semibold text-2xl sm:text-[1.7rem] leading-snug mb-6">
-                    “Kenali hakmu <span className="text-gold-400">sebelum</span> bicara hukum.”
-                  </p>
-                  <div className="h-px bg-gradient-to-r from-gold-500/70 via-ivory-50/10 to-transparent mb-6" />
-                  <div className="grid grid-cols-3 gap-3">
-                    {[
-                      { icon: <Scale size={20} strokeWidth={2.3} />, label: 'Pidana' },
-                      { icon: <ScrollText size={20} strokeWidth={2.3} />, label: 'Perdata' },
-                      { icon: <GraduationCap size={20} strokeWidth={2.3} />, label: 'Keluarga' },
-                    ].map((x, i) => (
-                      <div key={i} className="rounded-xl bg-ivory-50/[0.06] border border-ivory-50/10 p-3 flex flex-col items-center gap-2 text-center">
-                        <span className="w-9 h-9 rounded-lg bg-gold-500 text-navy-950 flex items-center justify-center">{x.icon}</span>
-                        <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-ivory-200/75">{x.label}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </div>
-
-              {/* Floating badge top-left */}
-              <div className="absolute -left-1 sm:left-2 top-4 sm:top-8 rounded-2xl bg-white border border-navy-900/10 shadow-premium px-4 py-3 flex items-center gap-3 rotate-[3deg]">
-                <span className="w-9 h-9 rounded-xl bg-navy-900 text-gold-400 flex items-center justify-center">
-                  <BookOpen size={18} strokeWidth={2.3} />
-                </span>
-                <div className="leading-tight">
-                  <p className="text-[11px] font-bold text-navy-900 uppercase tracking-wider">Literasi Hukum</p>
-                  <p className="text-[10px] text-slate-500">Bahasa yang mudah dipahami</p>
-                </div>
-              </div>
-
-              {/* Floating badge bottom-right */}
-              <div className="absolute -right-1 sm:right-2 bottom-2 sm:bottom-6 rounded-2xl bg-white border border-navy-900/10 shadow-premium px-4 py-3 flex items-center gap-3 rotate-[-3deg]">
-                <span className="w-9 h-9 rounded-xl bg-gold-500 text-navy-950 flex items-center justify-center">
-                  <Sparkles size={18} strokeWidth={2.3} />
-                </span>
-                <div className="leading-tight">
-                  <p className="text-[11px] font-bold text-navy-900 uppercase tracking-wider">Explainer AI</p>
-                  <p className="text-[10px] text-slate-500">Jawaban cepat & terarah</p>
-                </div>
+              <div className="w-full max-w-[540px] aspect-square flex items-center justify-center">
+                <img
+                  src="/hero-law.webp"
+                  alt="Timbangan keadilan, palu hakim, dan buku hukum Halopengacara.id"
+                  width={1024}
+                  height={1024}
+                  decoding="async"
+                  fetchPriority="high"
+                  className="w-full h-full object-contain drop-shadow-[0_24px_48px_rgba(11,45,107,0.18)] select-none"
+                />
               </div>
             </div>
           </div>

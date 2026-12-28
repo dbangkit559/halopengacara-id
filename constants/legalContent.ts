@@ -39,9 +39,9 @@ interface DisclaimerCopy {
 
 export const DISCLAIMER: Record<Language, DisclaimerCopy> = {
   id: {
-    title: 'Disclaimer — Edukasi, Bukan Nasihat Hukum',
+    title: 'Disclaimer: Edukasi, Bukan Nasihat Hukum',
     body1:
-      'Seluruh materi di Halopengacara.id — artikel, pustaka istilah, simulasi kasus, hasil analisis AI, dan jawaban asisten AI — disusun untuk tujuan edukasi dan literasi hukum semata. Materi tersebut bukan nasihat hukum, bukan pendapat hukum, dan tidak menggantikan konsultasi dengan advokat, notaris, konsultan pajak, atau profesional berlisensi lainnya.',
+      'Seluruh materi di Halopengacara.id (artikel, pustaka istilah, simulasi kasus, hasil analisis AI, dan jawaban asisten AI) disusun untuk tujuan edukasi dan literasi hukum semata. Materi tersebut bukan nasihat hukum, bukan pendapat hukum, dan tidak menggantikan konsultasi dengan advokat, notaris, konsultan pajak, atau profesional berlisensi lainnya.',
     body2:
       'Halopengacara.id bukan firma hukum dan tidak membentuk hubungan advokat–klien dalam bentuk apa pun. Peraturan perundang-undangan dan putusan pengadilan dapat berubah; selalu periksa teks resmi terbaru dan konsultasikan kasus konkret Anda kepada profesional hukum yang berwenang sebelum mengambil keputusan.',
     sourceTitle: 'Sumber & Rujukan',
@@ -52,9 +52,9 @@ export const DISCLAIMER: Record<Language, DisclaimerCopy> = {
       'Materi di Halopengacara.id bersifat edukatif untuk membantu Anda memahami hak dan kewajiban. Ini bukan nasihat hukum dan tidak menggantikan konsultasi dengan advokat atau profesional berlisensi.',
   },
   en: {
-    title: 'Disclaimer — Education, Not Legal Advice',
+    title: 'Disclaimer: Education, Not Legal Advice',
     body1:
-      'All material on Halopengacara.id — articles, the glossary, case simulations, AI analysis results, and AI assistant answers — is provided for educational and legal-literacy purposes only. It is not legal advice, not a legal opinion, and does not replace consultation with an advocate, notary, tax consultant, or other licensed professional.',
+      'All material on Halopengacara.id (articles, the glossary, case simulations, AI analysis results, and AI assistant answers) is provided for educational and legal-literacy purposes only. It is not legal advice, not a legal opinion, and does not replace consultation with an advocate, notary, tax consultant, or other licensed professional.',
     body2:
       'Halopengacara.id is not a law firm and does not create an advocate–client relationship of any kind. Laws and court decisions change; always check the latest official text and consult a qualified legal professional about your specific situation before making any decision.',
     sourceTitle: 'Sources & References',
@@ -65,7 +65,7 @@ export const DISCLAIMER: Record<Language, DisclaimerCopy> = {
       'Material on Halopengacara.id is educational, to help you understand your rights and obligations. It is not legal advice and does not replace consulting an advocate or licensed professional.',
   },
   zh: {
-    title: '免责声明 — 教育用途，非法律意见',
+    title: '免责声明：教育用途，非法律意见',
     body1:
       'Halopengacara.id 上的全部内容——文章、术语库、案例模拟、AI 分析结果以及 AI 助手的回答——均仅供教育与法律素养目的。它不构成法律意见，也不能替代向律师、公证人、税务顾问或其他持牌专业人士进行的咨询。',
     body2:
@@ -123,15 +123,15 @@ export const ABOUT_COPY: Record<Language, AboutCopy> = {
     heroHeading1: 'Hukum yang Mudah',
     heroHeading2: 'Dipahami Semua.',
     heroSub:
-      'Halopengacara.id adalah pusat literasi dan edukasi hukum Indonesia — tempat Anda memahami hak dan kewajiban lebih dulu, dengan bahasa yang jujur dan mudah dicerna.',
+      'Halopengacara.id adalah pusat literasi dan edukasi hukum Indonesia, tempat Anda memahami hak dan kewajiban lebih dulu dengan bahasa yang jujur dan mudah dicerna.',
     missionBadge: 'Misi Kami',
     missionHeading: 'Menutup Jarak Antara Masyarakat dan Pemahaman Hukum',
     missionP1:
-      'Hukum seharusnya bukan barang mewah yang hanya bisa dipahami segelintir orang. Namun kenyataannya, banyak orang baru mencari bantuan setelah masalahnya membesar — bukan karena tidak peduli, tetapi karena bahasa hukum terasa jauh dan menakutkan.',
+      'Hukum seharusnya bukan barang mewah yang hanya bisa dipahami segelintir orang. Namun kenyataannya, banyak orang baru mencari bantuan setelah masalahnya membesar, bukan karena tidak peduli, tetapi karena bahasa hukum terasa jauh dan menakutkan.',
     missionP2:
       'Halopengacara.id hadir untuk menutup jarak itu. Kami mengubah peraturan dan istilah yang rumit menjadi bacaan yang bisa dipahami siapa saja: artikel penjelas, pustaka istilah, simulasi langkah hukum, dan alat bantu AI untuk membaca dokumen.',
     missionP3:
-      'Kami percaya warga yang paham hak dan kewajibannya akan mengambil keputusan yang lebih baik — dan lebih siap ketika akhirnya perlu berdiskusi dengan advokat.',
+      'Kami percaya warga yang paham hak dan kewajibannya akan mengambil keputusan yang lebih baik, dan lebih siap ketika akhirnya perlu berdiskusi dengan advokat.',
     whatBadge: 'Apa yang Kami Sediakan',
     whatHeading: 'Tiga Cara Belajar Bersama Kami',
     whatItems: [
@@ -141,7 +141,7 @@ export const ABOUT_COPY: Record<Language, AboutCopy> = {
       },
       {
         title: 'Pustaka Istilah Hukum',
-        desc: 'Kamus singkat istilah hukum yang sering muncul dalam kehidupan sehari-hari — lengkap dengan arti, contoh, dan dasar hukumnya.',
+        desc: 'Kamus singkat istilah hukum yang sering muncul dalam kehidupan sehari-hari, lengkap dengan arti, contoh, dan dasar hukumnya.',
       },
       {
         title: 'Alat Bantu Berbasis AI',
@@ -157,7 +157,7 @@ export const ABOUT_COPY: Record<Language, AboutCopy> = {
       },
       {
         title: 'Bahasa yang Jujur',
-        desc: 'Kami menjelaskan apa adanya — termasuk batas pengetahuan kami. Tidak ada klaim berlebihan, tidak ada janji hasil perkara.',
+        desc: 'Kami menjelaskan apa adanya, termasuk batas pengetahuan kami. Tidak ada klaim berlebihan, tidak ada janji hasil perkara.',
       },
       {
         title: 'Independen',
@@ -191,15 +191,15 @@ export const ABOUT_COPY: Record<Language, AboutCopy> = {
     heroHeading1: 'Law That is Easy',
     heroHeading2: 'for Everyone to Understand.',
     heroSub:
-      'Halopengacara.id is Indonesia’s legal literacy and education hub — a place to understand your rights and obligations first, in honest and accessible language.',
+      'Halopengacara.id is Indonesia’s legal literacy and education hub, a place to understand your rights and obligations first in honest and accessible language.',
     missionBadge: 'Our Mission',
     missionHeading: 'Closing the Gap Between People and Legal Understanding',
     missionP1:
-      'The law should not be a luxury understood by only a few. Yet many people only seek help after a problem has grown — not because they do not care, but because legal language feels distant and intimidating.',
+      'The law should not be a luxury understood by only a few. Yet many people only seek help after a problem has grown, not because they do not care, but because legal language feels distant and intimidating.',
     missionP2:
       'Halopengacara.id exists to close that gap. We turn complicated statutes and jargon into reading anyone can follow: explainer articles, a glossary of terms, legal-step simulations, and AI tools for reading documents.',
     missionP3:
-      'We believe people who understand their rights and obligations make better decisions — and are better prepared when they finally need to speak with an advocate.',
+      'We believe people who understand their rights and obligations make better decisions, and are better prepared when they finally need to speak with an advocate.',
     whatBadge: 'What We Provide',
     whatHeading: 'Three Ways to Learn With Us',
     whatItems: [
@@ -209,7 +209,7 @@ export const ABOUT_COPY: Record<Language, AboutCopy> = {
       },
       {
         title: 'Legal Glossary',
-        desc: 'A concise dictionary of everyday legal terms — with meaning, examples, and the underlying legal basis.',
+        desc: 'A concise dictionary of everyday legal terms, with meaning, examples, and the underlying legal basis.',
       },
       {
         title: 'AI-Assisted Tools',
@@ -225,7 +225,7 @@ export const ABOUT_COPY: Record<Language, AboutCopy> = {
       },
       {
         title: 'Honest Language',
-        desc: 'We explain things as they are — including the limits of our knowledge. No exaggerated claims, no promises about case outcomes.',
+        desc: 'We explain things as they are, including the limits of our knowledge. No exaggerated claims, no promises about case outcomes.',
       },
       {
         title: 'Independent',
@@ -587,7 +587,7 @@ export const PRIVACY: Record<Language, LegalDoc> = {
         title: '1. Data yang Kami Proses',
         body: [
           'Data yang Anda kirim secara sukarela melalui formulir kontak: nama, alamat email, nomor telepon, dan isi pesan.',
-          'Data yang Anda masukkan ke fitur AI (teks dokumen, deskripsi kasus, pertanyaan) — dikirim ke penyedia model AI untuk diproses dan menghasilkan jawaban.',
+          'Data yang Anda masukkan ke fitur AI (teks dokumen, deskripsi kasus, pertanyaan) dikirim ke penyedia model AI untuk diproses dan menghasilkan jawaban.',
           'Preferensi di peramban Anda: pilihan bahasa dan status halaman terakhir. Data ini disimpan di localStorage perangkat Anda, bukan di server kami.',
         ],
       },
@@ -672,7 +672,7 @@ export const PRIVACY: Record<Language, LegalDoc> = {
         title: '1. Data We Process',
         body: [
           'Data you voluntarily send through the contact form: name, email address, phone number, and message.',
-          'Data you enter into AI features (document text, case description, questions) — sent to the AI model provider to process and generate an answer.',
+          'Data you enter into AI features (document text, case description, questions) is sent to the AI model provider to process and generate an answer.',
           'Preferences in your browser: language choice and last page. This is stored in your device’s localStorage, not on our servers.',
         ],
       },

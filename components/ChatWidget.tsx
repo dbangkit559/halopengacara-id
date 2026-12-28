@@ -1,10 +1,11 @@
 
 import React, { useState, useRef, useEffect } from 'react';
-import { X, Send, Bot, Minimize2, Sparkles, User, RefreshCw, Clock, Menu, FileText, Scale, Building2, Users, Heart, Briefcase, Home, HelpCircle, BookOpen, Search, ChevronRight } from 'lucide-react';
+import { X, Send, Minimize2, Sparkles, User, RefreshCw, Clock, Menu, FileText, Scale, Building2, Users, Heart, Briefcase, Home, HelpCircle, BookOpen, Search, ChevronRight, ChevronLeft } from 'lucide-react';
 import { getLegalAdvice, resetChatSession, describeAIError } from '../services/geminiService';
 import LegalDisclaimer from './LegalDisclaimer';
 import { ChatMessage, Lawyer } from '../types';
 import Markdown from './Markdown';
+import CopyButton from './CopyButton';
 import { useLanguage } from '../contexts/LanguageContext';
 
 interface ChatWidgetProps {
@@ -34,6 +35,9 @@ const ChatWidget: React.FC<ChatWidgetProps> = ({
   const [isLoading, setIsLoading] = useState(false);
   const [showMenu, setShowMenu] = useState(false);
   const [activeMenuType, setActiveMenuType] = useState<'main' | 'categories' | 'help'>('main');
+  // Mobile: bubble tersimpan di tepi kanan layar dan muncul saat di-swipe ke kiri
+  const [mobileBubbleRevealed, setMobileBubbleRevealed] = useState(false);
+  const touchStartRef = useRef<{ x: number; y: number } | null>(null);
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const scrollContainerRef = useRef<HTMLDivElement>(null);
@@ -171,15 +175,67 @@ const ChatWidget: React.FC<ChatWidgetProps> = ({
     setActiveMenuType('main');
   };
 
+  // Swipe handlers untuk mobile bubble (swipe kiri munculkan / buka, swipe kanan sembunyikan ke tepi)
+  const handleBubbleTouchStart = (e: React.TouchEvent) => {
+    const t0 = e.touches[0];
+    touchStartRef.current = { x: t0.clientX, y: t0.clientY };
+  };
+
+  const handleBubbleTouchEnd = (e: React.TouchEvent) => {
+    if (!touchStartRef.current) return;
+    const t1 = e.changedTouches[0];
+    const dx = t1.clientX - touchStartRef.current.x;
+    const dy = Math.abs(t1.clientY - touchStartRef.current.y);
+    touchStartRef.current = null;
+    if (Math.abs(dx) < 28 || dy > Math.abs(dx) * 1.2) return;
+
+    if (dx < -28) {
+      if (!mobileBubbleRevealed) {
+        setMobileBubbleRevealed(true);
+      } else {
+        setIsOpen(true);
+      }
+    } else if (dx > 28) {
+      setMobileBubbleRevealed(false);
+    }
+  };
+
+  // Swipe bawah pada header chat mobile untuk menutup/meminimalkan panel
+  const handleSheetTouchStart = (e: React.TouchEvent) => {
+    const t0 = e.touches[0];
+    touchStartRef.current = { x: t0.clientX, y: t0.clientY };
+  };
+
+  const handleSheetTouchEnd = (e: React.TouchEvent) => {
+    if (!touchStartRef.current) return;
+    const t1 = e.changedTouches[0];
+    const dy = t1.clientY - touchStartRef.current.y;
+    const dx = Math.abs(t1.clientX - touchStartRef.current.x);
+    touchStartRef.current = null;
+    if (dy > 48 && dy > dx) {
+      setIsOpen(false);
+      setMobileBubbleRevealed(false);
+    }
+  };
+
   return (
-    <div className="fixed bottom-6 right-6 z-50 flex flex-col items-end font-sans">
+    <div className="fixed bottom-0 right-0 sm:bottom-6 sm:right-6 z-50 flex flex-col items-end font-sans pointer-events-none">
       {isOpen && (
-        <div className="bg-white w-[90vw] md:w-[400px] h-[600px] max-h-[80vh] rounded-2xl shadow-2xl flex flex-col border border-slate-200 mb-4 overflow-hidden animate-fade-in-up origin-bottom-right transition-all">
-          {/* Header */}
-          <div className="bg-navy-900 p-4 flex justify-between items-center text-white shadow-md z-10 shrink-0">
+        <div className="pointer-events-auto bg-white w-screen sm:w-[400px] h-[58dvh] max-h-[65dvh] sm:h-[600px] sm:max-h-[80vh] rounded-t-3xl sm:rounded-2xl shadow-2xl flex flex-col border border-slate-200 sm:mb-4 overflow-hidden animate-fade-in-up origin-bottom sm:origin-bottom-right transition-all">
+          {/* Header (swipe ke bawah di mobile untuk menutup) */}
+          <div
+            onTouchStart={handleSheetTouchStart}
+            onTouchEnd={handleSheetTouchEnd}
+            className="bg-navy-900 px-4 pt-2.5 pb-3.5 sm:p-4 text-white shadow-md z-10 shrink-0"
+          >
+            {/* Mobile swipe-down handle */}
+            <div className="sm:hidden flex justify-center pb-2">
+              <span className="w-10 h-1 rounded-full bg-white/30" />
+            </div>
+            <div className="flex justify-between items-center">
             <div className="flex items-center gap-3">
-              <div className="bg-white/10 p-2 rounded-xl backdrop-blur-sm border border-white/10">
-                <Bot size={20} className="text-gold-400" />
+              <div className="bg-white/10 p-1.5 rounded-xl backdrop-blur-sm border border-white/10">
+                <img src="/logo-mark.png" alt="Halopengacara.id" className="w-6 h-6 object-contain" />
               </div>
               <div>
                 <h3 className="font-bold text-sm tracking-wide">{t('chat.title')}</h3>
@@ -205,6 +261,7 @@ const ChatWidget: React.FC<ChatWidgetProps> = ({
               <button onClick={() => setIsOpen(false)} className="hover:bg-white/10 p-2 rounded-lg text-slate-300 hover:text-white transition-colors">
                 <Minimize2 size={20} />
               </button>
+            </div>
             </div>
           </div>
 
@@ -331,8 +388,8 @@ const ChatWidget: React.FC<ChatWidgetProps> = ({
                 className={`flex ${msg.role === 'user' ? 'justify-end' : 'justify-start items-end gap-2'}`}
               >
                 {msg.role === 'model' && (
-                  <div className="w-8 h-8 rounded-full bg-navy-100 border border-navy-200 flex items-center justify-center flex-shrink-0 mb-1 shadow-sm">
-                    <Bot size={14} className="text-navy-900" />
+                  <div className="w-8 h-8 rounded-full bg-navy-900 border border-gold-500/40 flex items-center justify-center flex-shrink-0 mb-1 shadow-sm p-1">
+                    <img src="/logo-mark.png" alt="Halopengacara.id" className="w-full h-full object-contain" />
                   </div>
                 )}
                 <div
@@ -342,9 +399,14 @@ const ChatWidget: React.FC<ChatWidgetProps> = ({
                     }`}
                 >
                   <Markdown content={msg.text} className={msg.role === 'user' ? 'text-white prose-invert' : ''} />
-                  <span className={`text-[10px] mt-2 block opacity-70 ${msg.role === 'user' ? 'text-slate-300 text-right' : 'text-slate-400'}`}>
-                    {msg.timestamp.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
-                  </span>
+                  <div className={`mt-2 flex items-center gap-2 ${msg.role === 'user' ? 'justify-end' : 'justify-between'}`}>
+                    <span className={`text-[10px] opacity-70 ${msg.role === 'user' ? 'text-slate-300' : 'text-slate-400'}`}>
+                      {msg.timestamp.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                    </span>
+                    {msg.role === 'model' && (
+                      <CopyButton text={msg.text} label="Salin" copiedLabel="Tersalin" variant="subtle" />
+                    )}
+                  </div>
                 </div>
                 {msg.role === 'user' && (
                   <div className="w-8 h-8 rounded-full bg-gold-100 border border-gold-200 flex items-center justify-center flex-shrink-0 mb-1 shadow-sm">
@@ -356,8 +418,8 @@ const ChatWidget: React.FC<ChatWidgetProps> = ({
 
             {isLoading && (
               <div className="flex justify-start items-end gap-2 animate-fade-in">
-                <div className="w-8 h-8 rounded-full bg-navy-100 flex items-center justify-center flex-shrink-0 mb-1 border border-navy-200">
-                  <Bot size={14} className="text-navy-900" />
+                <div className="w-8 h-8 rounded-full bg-navy-900 flex items-center justify-center flex-shrink-0 mb-1 border border-gold-500/40 p-1">
+                  <img src="/logo-mark.png" alt="Halopengacara.id" className="w-full h-full object-contain" />
                 </div>
                 <div className="flex flex-col gap-1.5">
                   <div className="bg-white rounded-2xl rounded-bl-none p-4 shadow-sm border border-slate-100 flex items-center gap-1.5 h-[48px] w-fit">
@@ -429,26 +491,77 @@ const ChatWidget: React.FC<ChatWidgetProps> = ({
         </div>
       )}
 
-      {/* Floating Button */}
+      {/* Floating Button (Desktop: penuh di pojok kanan bawah; Mobile: mode swipe di tepi kanan) */}
       {!isOpen && (
-        <button
-          onClick={() => setIsOpen(true)}
-          className="group flex items-center gap-3 bg-navy-900 hover:bg-navy-800 text-white pl-4 pr-6 py-4 rounded-full shadow-2xl hover:shadow-gold-500/20 hover:-translate-y-1 transition-all duration-300 border border-white/10"
-        >
-          <div className="relative">
-            <div className="bg-gradient-to-br from-gold-400 to-gold-600 p-2.5 rounded-full shadow-inner">
-              <Bot size={24} className="text-white" />
+        <>
+          {/* Desktop Floating Button */}
+          <button
+            onClick={() => setIsOpen(true)}
+            className="pointer-events-auto hidden sm:flex group items-center gap-3 bg-navy-900 hover:bg-navy-800 text-white pl-4 pr-6 py-4 rounded-full shadow-2xl hover:shadow-gold-500/20 hover:-translate-y-1 transition-all duration-300 border border-white/10"
+          >
+            <div className="relative">
+              <div className="bg-navy-950/90 border border-gold-500/40 p-1.5 rounded-full shadow-inner">
+                <img src="/logo-mark.png" alt="Halopengacara.id" className="w-7 h-7 object-contain" />
+              </div>
+              <span className="absolute top-0 right-0 flex h-3 w-3">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+                <span className="relative inline-flex rounded-full h-3 w-3 bg-green-500 border-2 border-navy-900"></span>
+              </span>
             </div>
-            <span className="absolute top-0 right-0 flex h-3 w-3">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-3 w-3 bg-green-500 border-2 border-navy-900"></span>
-            </span>
+            <div className="flex flex-col items-start">
+              <span className="font-bold text-sm tracking-wide">{t('chat.konsultasiAI')}</span>
+              <span className="text-xs text-slate-300 group-hover:text-gold-300 transition-colors">{t('chat.bantuanHukum')}</span>
+            </div>
+          </button>
+
+          {/* Mobile Swipeable Edge Bubble */}
+          <div
+            onTouchStart={handleBubbleTouchStart}
+            onTouchEnd={handleBubbleTouchEnd}
+            className="pointer-events-auto sm:hidden fixed right-0 bottom-20 z-50 flex items-center"
+          >
+            {!mobileBubbleRevealed ? (
+              <button
+                type="button"
+                onClick={() => setMobileBubbleRevealed(true)}
+                aria-label="Geser ke kiri untuk membuka Konsultasi AI"
+                className="flex items-center gap-1.5 bg-navy-900/95 backdrop-blur text-white pl-2.5 pr-2 py-3 rounded-l-2xl shadow-xl border border-r-0 border-gold-500/40 active:scale-95 transition-all"
+              >
+                <ChevronLeft size={14} className="text-gold-400 animate-pulse" />
+                <div className="bg-navy-950 border border-gold-500/40 p-1 rounded-full">
+                  <img src="/logo-mark.png" alt="Halopengacara.id" className="w-5 h-5 object-contain" />
+                </div>
+              </button>
+            ) : (
+              <div className="flex items-center gap-1 mr-3 animate-slide-in-right">
+                <button
+                  type="button"
+                  onClick={() => setIsOpen(true)}
+                  className="flex items-center gap-2.5 bg-navy-900 text-white pl-3 pr-4 py-2.5 rounded-full shadow-2xl border border-gold-500/40 active:scale-95 transition-all"
+                >
+                  <div className="relative">
+                    <div className="bg-navy-950 border border-gold-500/40 p-1 rounded-full">
+                      <img src="/logo-mark.png" alt="Halopengacara.id" className="w-6 h-6 object-contain" />
+                    </div>
+                    <span className="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-green-500 border-2 border-navy-900" />
+                  </div>
+                  <div className="flex flex-col items-start leading-tight">
+                    <span className="font-bold text-xs">{t('chat.konsultasiAI')}</span>
+                    <span className="text-[10px] text-gold-300">Ketuk / swipe kanan tutup</span>
+                  </div>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setMobileBubbleRevealed(false)}
+                  aria-label="Sembunyikan bubble chat"
+                  className="p-2 rounded-full bg-white/95 text-navy-900 shadow-lg border border-navy-900/10"
+                >
+                  <ChevronRight size={14} />
+                </button>
+              </div>
+            )}
           </div>
-          <div className="flex flex-col items-start">
-            <span className="font-bold text-sm tracking-wide">{t('chat.konsultasiAI')}</span>
-            <span className="text-xs text-slate-300 group-hover:text-gold-300 transition-colors">{t('chat.bantuanHukum')}</span>
-          </div>
-        </button>
+        </>
       )}
     </div>
   );

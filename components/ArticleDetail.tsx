@@ -179,7 +179,7 @@ const ArticleDetail: React.FC<ArticleDetailProps> = ({ article, onBack }) => {
                     <div className="flex-1">
                       <div className="flex flex-wrap items-center gap-2">
                         <p className="text-[14px] text-navy-900 font-medium leading-snug">
-                          {src.regulation ? `${src.regulation} — ${src.title}` : src.title}
+                          {src.regulation ? `${src.regulation}: ${src.title}` : src.title}
                         </p>
                         {src.verified && (
                           <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-green-50 border border-green-200 text-green-700 text-[9px] font-semibold uppercase tracking-[0.12em]">
