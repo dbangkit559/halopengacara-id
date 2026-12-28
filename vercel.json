@@ -4,7 +4,11 @@
   "framework": "vite",
   "rewrites": [
     {
-      "source": "/((?!assets/).*)",
+      "source": "/sitemap.xml",
+      "destination": "/api/sitemap"
+    },
+    {
+      "source": "/((?!assets/|api/|robots\\.txt|sitemap\\.xml|logo-mark\\.png|hero-law\\.webp).*)",
       "destination": "/index.html"
     }
   ],

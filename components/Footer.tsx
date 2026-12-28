@@ -55,6 +55,7 @@ const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                 <li><button onClick={() => onNavigate('articles')} className="hover:text-gold-300 transition-colors text-left">{t('nav.literasi')}</button></li>
                 <li><button onClick={() => onNavigate('glossary')} className="hover:text-gold-300 transition-colors text-left">{t('nav.pustaka')}</button></li>
                 <li><button onClick={() => onNavigate('pasal')} className="hover:text-gold-300 transition-colors text-left">{t('nav.cariPasal')}</button></li>
+                <li><button onClick={() => onNavigate('quiz')} className="hover:text-gold-300 transition-colors text-left">{t('nav.kuisHukum')}</button></li>
                 <li><button onClick={() => onNavigate('guides')} className="hover:text-gold-300 transition-colors text-left">{t('nav.panduanAlur')}</button></li>
                 <li><button onClick={() => onNavigate('templates')} className="hover:text-gold-300 transition-colors text-left">{t('nav.contohSurat')}</button></li>
                 <li><button onClick={() => onNavigate('ai-hub')} className="hover:text-gold-300 transition-colors text-left">{t('nav.aiLegalHub')}</button></li>

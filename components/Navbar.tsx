@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Menu, X, User, MessageSquare, ChevronDown, Sparkles, ChevronRight, Globe, Scale, BookOpen, Library, Sparkle, ListChecks, FileText, FileSearch } from 'lucide-react';
+import { Menu, X, User, MessageSquare, ChevronDown, Sparkles, ChevronRight, Globe, Scale, BookOpen, Library, Sparkle, ListChecks, FileText, FileSearch, HelpCircle } from 'lucide-react';
 import { useLanguage, Language } from '../contexts/LanguageContext';
 import { LAWYER_MARKETPLACE_ENABLED, AUTH_ENABLED } from '../config/features';
 import BrandLogo from './BrandLogo';
@@ -89,6 +89,7 @@ const Navbar: React.FC<NavbarProps> = ({ onNavigate, pendingBookings = 0, user, 
   const services = [
     ...(LAWYER_MARKETPLACE_ENABLED ? [{ id: 'services', label: t('nav.paketLegalitas'), desc: t('nav.paketLegalitasDesc'), icon: <Scale size={16} /> }] : []),
     { id: 'pasal', label: t('nav.cariPasal'), desc: t('nav.cariPasalDesc'), icon: <FileSearch size={16} /> },
+    { id: 'quiz', label: t('nav.kuisHukum'), desc: t('nav.kuisHukumDesc'), icon: <HelpCircle size={16} /> },
     { id: 'guides', label: t('nav.panduanAlur'), desc: t('nav.panduanAlurDesc'), icon: <ListChecks size={16} /> },
     { id: 'templates', label: t('nav.contohSurat'), desc: t('nav.contohSuratDesc'), icon: <FileText size={16} /> },
     { id: 'ai-hub', label: t('nav.aiLegalHub'), desc: t('nav.aiLegalHubDesc'), icon: <Sparkles size={16} /> },

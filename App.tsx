@@ -30,6 +30,7 @@ import GlossaryPage from './components/GlossaryPage';
 import LegalGuidesPage from './components/LegalGuidesPage';
 import LegalTemplatesPage from './components/LegalTemplatesPage';
 import LegalArticleLookupPage from './components/LegalArticleLookupPage';
+import LegalQuizPage from './components/LegalQuizPage';
 import ComingSoonPage from './components/ComingSoonPage';
 import { LAWYER_MARKETPLACE_ENABLED, AUTH_ENABLED } from './config/features';
 import { MOCK_LAWYERS, MOCK_SERVICES, MOCK_ARTICLES, MOCK_BOOKINGS, MOCK_REGISTRATIONS } from './constants';
@@ -42,7 +43,7 @@ type Page =
   | 'services' | 'service-detail' | 'lawyer-detail' | 'articles' | 'article-detail'
   | 'publish-article' | 'consultation-list' | 'consultation-room' | 'simulation'
   | 'about' | 'contact' | 'terms' | 'privacy' | 'lawyer-portal' | 'register-client'
-  | 'glossary' | 'guides' | 'templates' | 'pasal';
+  | 'glossary' | 'guides' | 'templates' | 'pasal' | 'quiz';
 
 type SortOption = 'default' | 'rating-desc';
 
@@ -533,6 +534,17 @@ const AppContent: React.FC<AppContentProps> = ({
       case 'pasal':
         return <LegalArticleLookupPage onBack={() => setCurrentPage('home')} />;
 
+      case 'quiz':
+        return (
+          <LegalQuizPage
+            onBack={() => setCurrentPage('home')}
+            onExploreArticles={(spec) => {
+              if (spec) setArticleCategory(spec);
+              setCurrentPage('articles');
+            }}
+          />
+        );
+
       case 'directory':
         return (
           <AdvocateDirectory
@@ -716,7 +728,7 @@ const AppContent: React.FC<AppContentProps> = ({
         pendingBookings={bookings.filter(b => b.status === 'PENDING').length}
         user={user}
         onLogout={handleLogout}
-        darkHeader={['glossary', 'articles', 'article-detail', 'about', 'terms', 'privacy', 'pasal', 'guides', 'templates'].includes(currentPage)}
+        darkHeader={['glossary', 'articles', 'article-detail', 'about', 'terms', 'privacy', 'pasal', 'guides', 'templates', 'quiz'].includes(currentPage)}
       />
       <main className="flex-grow">{renderPage()}</main>
       <Footer onNavigate={handleNavigate} />

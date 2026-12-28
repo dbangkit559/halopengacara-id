@@ -2,7 +2,7 @@ import React from 'react';
 import {
   BookOpen, Scale, Briefcase, Heart, Home, Copyright,
   Sparkles, ArrowRight, Library, Users, ShieldCheck, Landmark, Calculator, FileText, Gavel,
-  Quote, Clock, CheckCircle2, ListChecks, FileSearch
+  Quote, Clock, CheckCircle2, ListChecks, FileSearch, HelpCircle
 } from 'lucide-react';
 import { Article, Specialization } from '../types';
 import { useLanguage } from '../contexts/LanguageContext';
@@ -54,6 +54,12 @@ const LiteracyHome: React.FC<LiteracyHomeProps> = ({ articles, onNavigate, onArt
       title: t('nav.cariPasal'),
       desc: t('nav.cariPasalDesc'),
       icon: <FileSearch size={26} strokeWidth={2.3} />,
+    },
+    {
+      id: 'quiz',
+      title: t('nav.kuisHukum'),
+      desc: t('nav.kuisHukumDesc'),
+      icon: <HelpCircle size={26} strokeWidth={2.3} />,
     },
     {
       id: 'guides',

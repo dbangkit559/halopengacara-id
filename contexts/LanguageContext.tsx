@@ -654,6 +654,8 @@ const translations: Record<Language, Record<string, string>> = {
         'nav.contohSuratDesc': 'Struktur Somasi, Bipartit, Sewa, Kuasa, dan NDA siap salin',
         'nav.cariPasal': 'Cari Pasal UU',
         'nav.cariPasalDesc': 'Telusuri isi pasal, undang-undang, tahun, dan contoh kasusnya',
+        'nav.kuisHukum': 'Kuis Mitos vs Fakta',
+        'nav.kuisHukumDesc': 'Uji pemahaman hukum Indonesia dengan pembahasan & dasar hukum',
     },
 
     en: {
@@ -1277,6 +1279,8 @@ const translations: Record<Language, Record<string, string>> = {
         'nav.contohSuratDesc': 'Annotated Somasi, Bipartite, Lease, Power of Attorney & NDA',
         'nav.cariPasal': 'Find Law Articles',
         'nav.cariPasalDesc': 'Search Indonesian statutory articles, years, and case examples',
+        'nav.kuisHukum': 'Myth vs Fact Quiz',
+        'nav.kuisHukumDesc': 'Test your Indonesian legal literacy with statutory explanations',
     },
 
     zh: {
@@ -1912,6 +1916,8 @@ const translations: Record<Language, Record<string, string>> = {
         'nav.contohSuratDesc': '催告函、劳资协商、租约、授权书与保密协议模板',
         'nav.cariPasal': '法条查询',
         'nav.cariPasalDesc': '查询印尼法律条文、颁布年份与适用案例',
+        'nav.kuisHukum': '误区与事实测验',
+        'nav.kuisHukumDesc': '通过法条解析测试您的印尼法律素养',
     },
 };
 
