@@ -375,7 +375,7 @@ const Navbar: React.FC<NavbarProps> = ({ onNavigate, pendingBookings = 0, user, 
       >
         <div className="absolute inset-0 bg-navy-950/50 backdrop-blur-sm" onClick={() => setIsOpen(false)} />
         <div
-          className={`absolute top-0 right-0 h-full w-[86%] max-w-sm bg-ivory-50 shadow-3xl flex flex-col transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${isOpen ? 'translate-x-0' : 'translate-x-full'}`}
+          className={`absolute top-0 right-0 h-[100dvh] w-[86%] max-w-sm bg-ivory-50 shadow-3xl flex flex-col transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${isOpen ? 'translate-x-0' : 'translate-x-full'}`}
         >
           <div className="flex items-center justify-between px-6 h-[68px] border-b border-navy-950/[0.07] shrink-0">
             <span className="font-serif text-lg text-navy-950">Menu</span>
@@ -384,7 +384,7 @@ const Navbar: React.FC<NavbarProps> = ({ onNavigate, pendingBookings = 0, user, 
             </button>
           </div>
 
-          <div className="flex-1 overflow-y-auto custom-scrollbar px-6 py-6">
+          <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain custom-scrollbar px-6 py-6 pb-10">
             <nav className="flex flex-col" aria-label="Navigasi mobile">
               <button onClick={() => handleNavClick('home')} className="text-left py-4 border-b border-navy-950/[0.06] font-serif text-xl text-navy-950 hover:text-gold-700 transition-colors">
                 {t('nav.beranda')}
@@ -399,7 +399,7 @@ const Navbar: React.FC<NavbarProps> = ({ onNavigate, pendingBookings = 0, user, 
                   {t('nav.layanan')}
                   <ChevronDown size={18} className={`transition-transform duration-300 text-gold-600 ${mobileLayananOpen ? 'rotate-180' : ''}`} />
                 </button>
-                <div className={`overflow-hidden transition-all duration-400 ${mobileLayananOpen ? 'max-h-[420px] pb-3' : 'max-h-0'}`}>
+                <div className={`transition-all duration-400 ${mobileLayananOpen ? 'max-h-[1400px] opacity-100 pb-3 overflow-visible' : 'max-h-0 opacity-0 overflow-hidden'}`}>
                   <div className="flex flex-col gap-1.5">
                     {services.map(item => (
                       <button
