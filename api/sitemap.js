@@ -31,12 +31,19 @@ export default async function handler(req, res) {
   );
 
   const urls = [
-    {
-      loc: `${baseUrl}/`,
-      lastmod: today,
-      changefreq: 'daily',
-      priority: '1.0',
-    },
+    { loc: `${baseUrl}/`, lastmod: today, changefreq: 'daily', priority: '1.0' },
+    { loc: `${baseUrl}/?halaman=articles`, lastmod: today, changefreq: 'daily', priority: '0.9' },
+    { loc: `${baseUrl}/?halaman=glossary`, lastmod: today, changefreq: 'weekly', priority: '0.9' },
+    { loc: `${baseUrl}/?halaman=pasal`, lastmod: today, changefreq: 'weekly', priority: '0.9' },
+    { loc: `${baseUrl}/?halaman=quiz`, lastmod: today, changefreq: 'weekly', priority: '0.8' },
+    { loc: `${baseUrl}/?halaman=guides`, lastmod: today, changefreq: 'weekly', priority: '0.9' },
+    { loc: `${baseUrl}/?halaman=templates`, lastmod: today, changefreq: 'weekly', priority: '0.9' },
+    { loc: `${baseUrl}/?halaman=ai-hub`, lastmod: today, changefreq: 'weekly', priority: '0.8' },
+    { loc: `${baseUrl}/?halaman=simulation`, lastmod: today, changefreq: 'weekly', priority: '0.8' },
+    { loc: `${baseUrl}/?halaman=about`, lastmod: today, changefreq: 'monthly', priority: '0.6' },
+    { loc: `${baseUrl}/?halaman=contact`, lastmod: today, changefreq: 'monthly', priority: '0.6' },
+    { loc: `${baseUrl}/?halaman=terms`, lastmod: today, changefreq: 'monthly', priority: '0.4' },
+    { loc: `${baseUrl}/?halaman=privacy`, lastmod: today, changefreq: 'monthly', priority: '0.4' },
   ];
 
   if (supabaseUrl && supabaseKey) {

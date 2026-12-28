@@ -54,8 +54,17 @@ const App: React.FC = () => {
     localStorage.removeItem('halopengacara_user_session');
   }
 
-  // Navigation & View State with Session Persistence
+  // Navigation & View State with URL Deep-Link & Session Persistence
   const [currentPage, setCurrentPage] = useState<Page>(() => {
+    const params = new URLSearchParams(window.location.search);
+    const pageParam = params.get('halaman');
+    const validPages: Page[] = [
+      'home', 'articles', 'glossary', 'pasal', 'quiz', 'guides',
+      'templates', 'ai-hub', 'simulation', 'about', 'contact', 'terms', 'privacy'
+    ];
+    if (pageParam && validPages.includes(pageParam as Page)) {
+      return pageParam as Page;
+    }
     const saved = localStorage.getItem('halopengacara_current_page');
     return (saved as Page) || 'home';
   });
@@ -250,8 +259,13 @@ const App: React.FC = () => {
       const url = new URL(window.location.href);
       if (url.searchParams.has('artikel')) {
         url.searchParams.delete('artikel');
-        window.history.replaceState({}, '', url.toString());
       }
+      if (page === 'home') {
+        url.searchParams.delete('halaman');
+      } else {
+        url.searchParams.set('halaman', page);
+      }
+      window.history.replaceState({}, '', url.toString());
     }
 
     setPrevPage(currentPage);
