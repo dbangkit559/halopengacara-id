@@ -90,7 +90,6 @@ const CATEGORIES = [
   'Properti',
   'Hak Kekayaan Intelektual',
   'Hukum Pajak',
-  'Umum',
 ];
 
 const NEWS_QUERIES = {
