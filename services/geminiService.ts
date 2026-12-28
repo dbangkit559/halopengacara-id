@@ -364,6 +364,8 @@ export interface SeoArticleDraft {
   readTime: string;
   sources: ArticleSource[];
   grounded: boolean;
+  focusKeyword?: string;
+  groundingLinks?: { title: string; url: string }[];
 }
 
 /** Slug URL yang aman (lowercase, tanda hubung). */
@@ -378,77 +380,112 @@ export const slugify = (text: string): string =>
     .replace(/^-+|-+$/g, '')
     .slice(0, 80);
 
+const isSafeHttpUrl = (raw?: string): string | undefined => {
+  if (!raw) return undefined;
+  const trimmed = raw.trim();
+  if (!trimmed) return undefined;
+  try {
+    const u = new URL(trimmed);
+    if (u.protocol !== 'http:' && u.protocol !== 'https:') return undefined;
+    if (/(^|\.)example\.(com|org|net)$/i.test(u.hostname)) return undefined;
+    return u.toString();
+  } catch {
+    return undefined;
+  }
+};
+
+const estimateReadTime = (markdown: string): string => {
+  const words = markdown.trim().split(/\s+/).filter(Boolean).length;
+  const mins = Math.max(3, Math.ceil(words / 200));
+  return `${mins} Menit`;
+};
+
+const MANDATORY_DISCLAIMER_MD =
+  '\n\n---\n\n> **Disclaimer:** Artikel ini disusun untuk tujuan edukasi dan literasi hukum Indonesia semata, bukan nasihat hukum maupun pendapat hukum resmi, dan tidak menggantikan konsultasi dengan advokat, notaris, atau profesional berlisensi lainnya. Peraturan perundang-undangan dapat berubah; selalu verifikasi teks resmi terbaru sebelum mengambil keputusan hukum.';
+
 const SEO_ARTICLE_SCHEMA = {
   type: Type.OBJECT,
   properties: {
     title: { type: Type.STRING, description: "Judul SEO 50-70 karakter, mengandung kata kunci utama" },
     slug: { type: Type.STRING, description: "slug URL lowercase dengan tanda hubung" },
-    excerpt: { type: Type.STRING, description: "Meta description 140-160 karakter yang memuat kata kunci" },
-    content: { type: Type.STRING, description: "Isi artikel dalam Markdown (H2/H3, daftar, FAQ)" },
-    keywords: { type: Type.ARRAY, items: { type: Type.STRING }, description: "5-8 kata kunci SEO" },
+    focusKeyword: { type: Type.STRING, description: "1 frasa kata kunci utama artikel" },
+    excerpt: { type: Type.STRING, description: "Meta description 140-160 karakter yang memuat kata kunci utama" },
+    content: { type: Type.STRING, description: "Isi artikel mendalam dalam Markdown (H2/H3, daftar, FAQ)" },
+    keywords: { type: Type.ARRAY, items: { type: Type.STRING }, description: "5-8 kata kunci SEO relevan" },
     readTime: { type: Type.STRING, description: "Estimasi waktu baca, mis. '6 Menit'" },
     sources: {
       type: Type.ARRAY,
-      description: "3-6 sumber rujukan resmi Indonesia",
+      description: "3-6 sumber rujukan resmi Indonesia (UU, PP, Perpres, Permen, Putusan MA/MK, JDIH)",
       items: {
         type: Type.OBJECT,
         properties: {
-          title: { type: Type.STRING, description: "Nama lengkap peraturan/putusan/sumber, mis. UU No. 13 Tahun 2003 tentang Ketenagakerjaan" },
+          title: { type: Type.STRING, description: "Nama lengkap peraturan/putusan/sumber resmi" },
           regulation: { type: Type.STRING, description: "Nomor/jenis peraturan singkat, mis. UU 13/2003" },
-          url: { type: Type.STRING, description: "URL resmi (peraturan.go.id, JDIH, dll) atau string kosong" },
-          note: { type: Type.STRING, description: "Pasal/bagian yang dirujuk atau catatan singkat" }
+          url: { type: Type.STRING, description: "URL resmi (peraturan.go.id, JDIH, dsb.) atau string kosong jika tidak yakin" },
+          note: { type: Type.STRING, description: "Pasal/bagian yang dirujuk atau catatan relevansi singkat" }
         },
         required: ["title", "regulation", "url", "note"]
       }
     }
   },
-  required: ["title", "slug", "excerpt", "content", "keywords", "readTime", "sources"]
+  required: ["title", "slug", "focusKeyword", "excerpt", "content", "keywords", "readTime", "sources"]
 };
 
 /**
  * Generate draf artikel hukum SEO-friendly yang berbobot:
  * - hanya merujuk peraturan/putusan Indonesia yang benar-benar ada,
- * - menyertakan daftar sumber,
- * - memuat disclaimer "bukan nasihat hukum".
+ * - menyertakan daftar sumber (dan menautkan hasil Google Search grounding bila aktif),
+ * - memuat disclaimer wajib "bukan nasihat hukum".
  * Bila Google Search grounding tidak tersedia, hasil ditandai grounded=false
- * agar UI dapat mengingatkan editor untuk memverifikasi sumber.
+ * agar UI mengingatkan editor untuk memverifikasi sumber secara manual.
  */
 export const generateSeoArticle = async (
   topic: string,
   category: string,
-  language: AILanguage = 'id'
+  language: AILanguage = 'id',
+  extraNotes?: string
 ): Promise<SeoArticleDraft> => {
   if (!ai) throw new AIUnavailableError("Fitur AI belum dikonfigurasi.", "NO_KEY");
 
   const langName = LANGUAGE_NAME[language];
+  const notesBlock = extraNotes?.trim()
+    ? `\nCATATAN FOKUS EDITOR: ${extraNotes.trim()}\n`
+    : '';
+
   const prompt = `Kamu adalah editor hukum senior untuk Halopengacara.id, pusat literasi hukum Indonesia.
 
-TUGAS: Susun satu artikel edukasi hukum Indonesia yang berbobot, akurat, dan dioptimalkan untuk SEO (search engine optimization), tentang topik: "${topic}". Kategori: "${category}".
+TUGAS: Susun satu artikel edukasi hukum Indonesia yang berbobot, akurat, dan dioptimalkan untuk SEO (search engine optimization), tentang topik: "${topic}".
+Kategori hukum di website: "${category}".${notesBlock}
 
-ATURAN AKURASI (WAJIB):
-- Hanya rujuk peraturan perundang-undangan, putusan pengadilan, atau sumber resmi Indonesia yang benar-benar ada (contoh: UU, PP, Perpres, Permen, Putusan MA/MK, situs peraturan.go.id / JDIH).
-- JANGAN mengarang nomor undang-undang, nomor pasal, nomor putusan, atau tautan. Bila tidak yakin nomor/pasalnya, sebut nama peraturannya secara umum tanpa mengarang nomor, atau hilangkan.
-- JANGAN menyajikan berita bohong, desas-desus, opini sepihak, atau klaim tanpa dasar. Setiap klaim normatif harus bisa ditelusuri ke peraturan/sumber yang dicantumkan.
-- Bila suatu hal tidak pasti atau bisa berubah, tulis secara hati-hati dan sarankan pembaca memeriksa teks resmi.
+ATURAN AKURASI & ANTI-HOAKS (WAJIB):
+- Hanya rujuk peraturan perundang-undangan, putusan pengadilan, atau sumber resmi Indonesia yang benar-benar ada dan masih relevan (contoh: UUD 1945, KUHP/KUHPerdata, UU, PP, Perpres, Permen, Putusan MA/MK, peraturan.go.id, JDIH MA/MK/Kementerian, DJKI, DJP, OJK, BPN).
+- DILARANG mengarang nomor undang-undang, nomor pasal, nomor putusan, tanggal, angka sanksi, atau tautan URL. Bila tidak yakin nomor/pasalnya, sebut nama peraturannya secara umum tanpa mengarang nomor, dan kosongkan field URL.
+- DILARANG menulis berita bohong, isu/desas-desus, klaim tak berdasar, atau menjanjikan hasil perkara. Setiap penjelasan normatif harus dapat ditelusuri ke sumber resmi yang dicantumkan.
+- Bila suatu ketentuan pernah diubah (mis. oleh UU Cipta Kerja atau UU terbaru lainnya) atau berpotensi berubah, nyatakan secara hati-hati dan sarankan pembaca mengecek teks resmi terbaru.
 
-STRUKTUR KONTEN (Markdown):
-- Minimal 800 kata.
-- Judul (title) 50-70 karakter, memuat kata kunci utama.
-- Pembuka 2-3 paragraf yang langsung menjawab kebutuhan pembaca.
-- Bagian H2/H3 jelas: latar/dasar hukum, penjelasan pokok, hak & kewajiban, langkah praktis, hal yang perlu dihindari, dan FAQ (3-4 pertanyaan) di akhir.
-- Gunakan daftar berpoin bila membantu keterbacaan; sebutkan dasar hukum (UU/pasal) secara akurat di dalam teks.
-- Tutup dengan paragraf: informasi ini bersifat edukasi dan BUKAN nasihat hukum; konsultasikan kasus konkret Anda dengan advokat berlisensi.
-- Jangan memakai HTML; gunakan Markdown murni (##, ###, - , **tebal**).
+STRUKTUR KONTEN (Markdown murni, tanpa HTML):
+- Panjang minimal 850 kata, bernas, terstruktur, dan mudah dipahami masyarakat awam maupun pelaku usaha.
+- title: 50-70 karakter, memuat kata kunci utama di awal/tengah kalimat.
+- Pembuka 2-3 paragraf yang langsung menjawab pertanyaan/kebutuhan pembaca.
+- Bagian H2 (##) dan H3 (###) yang runtut:
+  1. Dasar Hukum & Konteks di Indonesia
+  2. Penjelasan Pokok / Ketentuan Utama
+  3. Hak dan Kewajiban Para Pihak
+  4. Langkah Praktis & Dokumen yang Perlu Disiapkan
+  5. Risiko / Kesalahan Umum yang Perlu Dihindari
+  6. Pertanyaan Umum (FAQ) — 3 sampai 4 tanya-jawab ringkas (format ### Pertanyaan)
+- Gunakan daftar berpoin atau tabel Markdown bila membantu keterbacaan.
+- Tutup dengan catatan tegas bahwa artikel ini bersifat edukasi dan BUKAN nasihat hukum serta tidak menggantikan konsultasi dengan advokat berlisensi.
 
 SEO:
-- excerpt = meta description 140-160 karakter, memuat kata kunci utama, bernada informatif.
-- keywords = 5-8 frasa kunci relevan (bahasa Indonesia).
-- slug = huruf kecil, tanda hubung, tanpa stopword yang tidak perlu.
-- readTime diperkirakan dari panjang konten.
-- Seluruh teks harus dalam ${langName}${language === 'id' ? '' : ' (pertahankan nama peraturan dalam Bahasa Indonesia)'}.
+- focusKeyword: 1 frasa kata kunci utama yang muncul alami di judul, excerpt, paragraf pembuka, dan minimal satu subjudul H2.
+- excerpt: meta description 140-160 karakter, informatif, mengandung focusKeyword.
+- keywords: 5-8 frasa kunci relevan dalam Bahasa Indonesia.
+- slug: lowercase, dipisah tanda hubung, singkat dan deskriptif.
+- Bahasa output: ${langName}${language === 'id' ? '' : ' (pertahankan nama resmi peraturan Indonesia)'}.
 
 SUMBER:
-- Sertakan 3-6 sumber di field "sources": nama lengkap peraturan/putusan, kode singkat (mis. UU 13/2003), URL resmi bila pasti (peraturan.go.id / JDIH; kosongkan bila tidak yakin), dan catatan pasal/bagian yang dirujuk.`;
+- Sertakan 3-6 sumber resmi di field "sources": nama lengkap peraturan/putusan, kode singkat (mis. UU 13/2003), URL resmi bila pasti benar (kosongkan bila tidak yakin), dan catatan pasal/bagian yang dirujuk.`;
 
   const response = await generateWithSearch({
     contents: prompt,
@@ -458,29 +495,59 @@ SUMBER:
   });
 
   const parsed = JSON.parse(response.text || '{}');
-  const grounded = wasGrounded.value && (response.candidates?.[0]?.groundingMetadata?.groundingChunks?.length ?? 0) > 0;
+  const rawChunks: any[] = response.candidates?.[0]?.groundingMetadata?.groundingChunks ?? [];
+  const grounded = wasGrounded.value && rawChunks.length > 0;
+
+  const groundingLinks: { title: string; url: string }[] = [];
+  const seenGroundingUrls = new Set<string>();
+  for (const chunk of rawChunks) {
+    const uri = isSafeHttpUrl(chunk?.web?.uri);
+    if (!uri || seenGroundingUrls.has(uri)) continue;
+    seenGroundingUrls.add(uri);
+    groundingLinks.push({
+      title: String(chunk?.web?.title || uri.replace(/^https?:\/\//, '').split('/')[0]),
+      url: uri,
+    });
+  }
 
   const sources: ArticleSource[] = Array.isArray(parsed.sources)
     ? parsed.sources
         .filter((x: any) => x && (x.title || x.regulation))
-        .map((x: any) => ({
-          title: String(x.title || x.regulation || ''),
-          regulation: x.regulation ? String(x.regulation) : undefined,
-          url: x.url ? String(x.url) : undefined,
-          note: x.note ? String(x.note) : undefined,
-        }))
+        .map((x: any) => {
+          const safeUrl = isSafeHttpUrl(x.url ? String(x.url) : undefined);
+          return {
+            title: String(x.title || x.regulation || '').trim(),
+            regulation: x.regulation ? String(x.regulation).trim() : undefined,
+            url: safeUrl,
+            note: x.note ? String(x.note).trim() : undefined,
+            verified: Boolean(safeUrl && seenGroundingUrls.has(safeUrl)),
+          };
+        })
     : [];
 
+  let content = String(parsed.content || '').trim();
+  if (content && !/bukan nasihat hukum/i.test(content)) {
+    content += MANDATORY_DISCLAIMER_MD;
+  }
+
+  const title = String(parsed.title || topic).trim();
+  const focusKeyword = String(parsed.focusKeyword || topic).trim();
+  const excerpt = String(parsed.excerpt || '').trim();
+
   return {
-    title: String(parsed.title || topic),
-    slug: slugify(String(parsed.slug || parsed.title || topic)),
-    category: String(parsed.category || category),
-    excerpt: String(parsed.excerpt || ''),
-    content: String(parsed.content || ''),
-    keywords: Array.isArray(parsed.keywords) ? parsed.keywords.map(String).slice(0, 10) : [],
-    readTime: String(parsed.readTime || '5 Menit'),
+    title,
+    slug: slugify(String(parsed.slug || title || topic)),
+    category,
+    focusKeyword,
+    excerpt,
+    content,
+    keywords: Array.isArray(parsed.keywords)
+      ? parsed.keywords.map((k: any) => String(k).trim()).filter(Boolean).slice(0, 10)
+      : [],
+    readTime: estimateReadTime(content),
     sources,
     grounded,
+    groundingLinks,
   };
 };
 

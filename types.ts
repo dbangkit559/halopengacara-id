@@ -59,6 +59,8 @@ export interface ArticleSource {
   /** Nama peraturan/putusan, misal "UU No. 13 Tahun 2003". */
   regulation?: string;
   note?: string;
+  /** true bila tautan berasal dari grounding pencarian online. */
+  verified?: boolean;
 }
 
 export interface Article {

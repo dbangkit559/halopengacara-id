@@ -1,0 +1,60 @@
+name: Auto Publish SEO Legal Articles
+
+on:
+  schedule:
+    # 3x sehari (WIB = UTC+7):
+    - cron: '0 0 * * *'   # 07:00 WIB
+    - cron: '0 6 * * *'   # 13:00 WIB
+    - cron: '0 12 * * *'  # 19:00 WIB
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Uji generate tanpa menyimpan ke Supabase'
+        required: false
+        type: boolean
+        default: false
+      category:
+        description: 'Paksa kategori hukum tertentu (opsional)'
+        required: false
+        type: string
+        default: ''
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Generate & publish trending Indonesian legal article
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: 'gemini-4-hydrogen'
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          INPUT_DRY_RUN: ${{ inputs.dry_run }}
+          INPUT_CATEGORY: ${{ inputs.category }}
+        run: |
+          if [ "$INPUT_DRY_RUN" = "true" ] && [ -n "$INPUT_CATEGORY" ]; then
+            node scripts/auto-publish-article.mjs --dry-run --category "$INPUT_CATEGORY"
+          elif [ "$INPUT_DRY_RUN" = "true" ]; then
+            node scripts/auto-publish-article.mjs --dry-run
+          elif [ -n "$INPUT_CATEGORY" ]; then
+            node scripts/auto-publish-article.mjs --category "$INPUT_CATEGORY"
+          else
+            node scripts/auto-publish-article.mjs
+          fi

@@ -57,20 +57,34 @@ create table if not exists bookings (
 
 create table if not exists articles (
   id text primary key,
+  slug text,
   title text,
   excerpt text,
   content text,
+  summary text,
   category text,
+  "authorId" text,
+  "authorName" text,
+  "authorImageUrl" text,
   author text,
   "authorRole" text,
+  "publishedAt" text,
   date text,
   "readTime" text,
   "imageUrl" text,
+  keywords text[],
+  sources jsonb default '[]'::jsonb,
+  "aiAssisted" boolean default false,
+  "sourcesUnverified" boolean default false,
   likes numeric default 0,
   views numeric default 0,
   status text default 'PUBLISHED',
   created_at timestamp with time zone default timezone('utc'::text, now())
 );
+
+create unique index if not exists articles_slug_unique_idx
+  on public.articles (slug)
+  where slug is not null and slug <> '';
 
 create table if not exists registrations (
   id text primary key,
@@ -90,17 +104,21 @@ alter table bookings disable row level security;
 alter table articles disable row level security;
 alter table registrations disable row level security;
 
--- 3. Enable Realtime
-begin;
-  alter publication supabase_realtime drop table if exists lawyers;
-  alter publication supabase_realtime drop table if exists clients;
-  alter publication supabase_realtime drop table if exists bookings;
-  alter publication supabase_realtime drop table if exists articles;
-  alter publication supabase_realtime drop table if exists registrations;
-
-  alter publication supabase_realtime add table lawyers;
-  alter publication supabase_realtime add table clients;
-  alter publication supabase_realtime add table bookings;
-  alter publication supabase_realtime add table articles;
-  alter publication supabase_realtime add table registrations;
-commit;
+-- 3. Enable Realtime (idempoten & kompatibel dengan PostgreSQL/Supabase)
+do $$
+declare
+  tbl text;
+begin
+  foreach tbl in array array['lawyers', 'clients', 'bookings', 'articles', 'registrations']
+  loop
+    if not exists (
+      select 1
+      from pg_publication_tables
+      where pubname = 'supabase_realtime'
+        and schemaname = 'public'
+        and tablename = tbl
+    ) then
+      execute format('alter publication supabase_realtime add table public.%I', tbl);
+    end if;
+  end loop;
+end $$;

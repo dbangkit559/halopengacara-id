@@ -648,7 +648,6 @@ const translations: Record<Language, Record<string, string>> = {
         'nav.pustaka': 'Pustaka Istilah',
         'nav.tools': 'AI & Tools',
         'nav.tentang': 'Tentang',
-        'nav.studioArtikel': 'Studio Artikel SEO',
     },
 
     en: {
@@ -1266,7 +1265,6 @@ const translations: Record<Language, Record<string, string>> = {
         'nav.pustaka': 'Legal Glossary',
         'nav.tools': 'AI & Tools',
         'nav.tentang': 'About',
-        'nav.studioArtikel': 'SEO Article Studio',
     },
 
     zh: {
@@ -1896,7 +1894,6 @@ const translations: Record<Language, Record<string, string>> = {
         'nav.pustaka': '法律术语库',
         'nav.tools': 'AI 与工具',
         'nav.tentang': '关于',
-        'nav.studioArtikel': 'SEO 文章工作室',
     },
 };
 

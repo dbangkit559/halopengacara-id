@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Article, Specialization } from '../types';
-import { Search, BookOpen, Clock, ArrowRight, X, Sparkles } from 'lucide-react';
+import { Search, BookOpen, Clock, ArrowRight, X, Scale } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
 import LegalDisclaimer from './LegalDisclaimer';
 
@@ -8,11 +8,10 @@ interface ArticlesListProps {
     articles: Article[];
     onArticleClick: (article: Article) => void;
     onPublishClick: () => void;
-    onOpenStudio?: () => void;
     initialCategory?: string;
 }
 
-const ArticlesList: React.FC<ArticlesListProps> = ({ articles, onArticleClick, onPublishClick, onOpenStudio, initialCategory }) => {
+const ArticlesList: React.FC<ArticlesListProps> = ({ articles, onArticleClick, onPublishClick, initialCategory }) => {
     const { t } = useLanguage();
     const [filter, setFilter] = useState<string>(initialCategory || 'All');
     const [searchTerm, setSearchTerm] = useState('');
@@ -40,14 +39,6 @@ const ArticlesList: React.FC<ArticlesListProps> = ({ articles, onArticleClick, o
                             <h1 className="serif-display text-3xl sm:text-4xl md:text-5xl text-ivory-50 mb-4 leading-[1.1]">{t('blog.title')}</h1>
                             <p className="text-ivory-200/70 text-base sm:text-lg max-w-2xl leading-relaxed">{t('blog.subtitle')}</p>
                         </div>
-                        {onOpenStudio && (
-                            <button
-                                onClick={onOpenStudio}
-                                className="btn btn-gold rounded-full shrink-0 w-full md:w-auto"
-                            >
-                                <Sparkles size={14} /> {t('nav.studioArtikel')}
-                            </button>
-                        )}
                     </div>
                 </div>
             </header>
@@ -104,6 +95,11 @@ const ArticlesList: React.FC<ArticlesListProps> = ({ articles, onArticleClick, o
                                             <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-navy-950/85 backdrop-blur text-gold-300 text-[9px] font-semibold uppercase tracking-[0.16em]">
                                                 {t('spec.' + article.category)}
                                             </span>
+                                            {article.sources && article.sources.length > 0 && (
+                                                <span className="absolute bottom-3 right-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/90 backdrop-blur text-navy-950 text-[9px] font-semibold uppercase tracking-[0.12em]">
+                                                    <Scale size={10} className="text-gold-600" /> {article.sources.length} sumber
+                                                </span>
+                                            )}
                                         </div>
                                         <div className="p-5 sm:p-6 flex flex-col flex-1">
                                             <div className="flex items-center gap-2 text-[10px] font-semibold text-navy-500 mb-2.5 uppercase tracking-[0.14em]">

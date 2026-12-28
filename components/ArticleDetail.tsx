@@ -1,6 +1,6 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { Article } from '../types';
-import { ArrowLeft, Clock, Calendar, Bookmark, Facebook, Twitter, Linkedin, BookOpen, ExternalLink, Scale, AlertTriangle } from 'lucide-react';
+import { ArrowLeft, Clock, Calendar, Bookmark, Check, Facebook, Twitter, Linkedin, BookOpen, ExternalLink, Scale, AlertTriangle, ShieldCheck, Sparkles } from 'lucide-react';
 import LegalDisclaimer from './LegalDisclaimer';
 import Markdown from './Markdown';
 
@@ -9,19 +9,107 @@ interface ArticleDetailProps {
   onBack: () => void;
 }
 
+const upsertMeta = (attr: 'name' | 'property', key: string, value: string): (() => void) => {
+  let el = document.querySelector(`meta[${attr}="${key}"]`) as HTMLMetaElement | null;
+  const created = !el;
+  const prev = el?.getAttribute('content') ?? null;
+  if (!el) {
+    el = document.createElement('meta');
+    el.setAttribute(attr, key);
+    document.head.appendChild(el);
+  }
+  el.setAttribute('content', value);
+  return () => {
+    if (!el) return;
+    if (created) el.remove();
+    else if (prev !== null) el.setAttribute('content', prev);
+  };
+};
+
 const ArticleDetail: React.FC<ArticleDetailProps> = ({ article, onBack }) => {
-  // SEO: perbarui judul & meta description halaman sesuai artikel yang dibuka.
+  const [copied, setCopied] = useState(false);
+
+  const shareUrl = useMemo(() => {
+    const slug = article.slug || article.id;
+    return `${window.location.origin}${window.location.pathname}?artikel=${encodeURIComponent(slug)}`;
+  }, [article.slug, article.id]);
+
+  // SEO lengkap: title, meta description, keywords, Open Graph, canonical, dan JSON-LD Article.
   useEffect(() => {
     const prevTitle = document.title;
     document.title = `${article.title} | Halopengacara.id`;
-    const meta = document.querySelector('meta[name="description"]');
-    const prevDesc = meta?.getAttribute('content') || '';
-    if (meta) meta.setAttribute('content', article.excerpt);
+
+    const cleanups: (() => void)[] = [
+      upsertMeta('name', 'description', article.excerpt),
+      upsertMeta('property', 'og:type', 'article'),
+      upsertMeta('property', 'og:title', article.title),
+      upsertMeta('property', 'og:description', article.excerpt),
+      upsertMeta('property', 'og:image', article.imageUrl),
+      upsertMeta('property', 'og:url', shareUrl),
+      upsertMeta('name', 'twitter:card', 'summary_large_image'),
+      upsertMeta('name', 'twitter:title', article.title),
+      upsertMeta('name', 'twitter:description', article.excerpt),
+    ];
+
+    if (article.keywords && article.keywords.length > 0) {
+      cleanups.push(upsertMeta('name', 'keywords', article.keywords.join(', ')));
+    }
+
+    let canonical = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
+    const createdCanonical = !canonical;
+    const prevCanonical = canonical?.getAttribute('href') ?? null;
+    if (!canonical) {
+      canonical = document.createElement('link');
+      canonical.setAttribute('rel', 'canonical');
+      document.head.appendChild(canonical);
+    }
+    canonical.setAttribute('href', shareUrl);
+
+    // JSON-LD Article schema dengan citation dari daftar sumber resmi
+    const jsonLdId = 'hp-article-jsonld';
+    document.getElementById(jsonLdId)?.remove();
+    const script = document.createElement('script');
+    script.id = jsonLdId;
+    script.type = 'application/ld+json';
+    script.text = JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'Article',
+      headline: article.title,
+      description: article.excerpt,
+      image: [article.imageUrl],
+      datePublished: article.publishedAt,
+      articleSection: article.category,
+      keywords: article.keywords?.join(', '),
+      mainEntityOfPage: { '@type': 'WebPage', '@id': shareUrl },
+      author: { '@type': 'Organization', name: article.authorName },
+      publisher: {
+        '@type': 'Organization',
+        name: 'Halopengacara.id',
+        logo: { '@type': 'ImageObject', url: `${window.location.origin}/logo-mark.png` },
+      },
+      citation: (article.sources || []).map((s) =>
+        s.url ? `${s.regulation ? `${s.regulation} - ` : ''}${s.title} (${s.url})` : `${s.regulation ? `${s.regulation} - ` : ''}${s.title}`
+      ),
+    });
+    document.head.appendChild(script);
+
     return () => {
       document.title = prevTitle;
-      if (meta) meta.setAttribute('content', prevDesc);
+      cleanups.forEach((fn) => fn());
+      if (canonical) {
+        if (createdCanonical) canonical.remove();
+        else if (prevCanonical !== null) canonical.setAttribute('href', prevCanonical);
+      }
+      document.getElementById(jsonLdId)?.remove();
     };
-  }, [article]);
+  }, [article, shareUrl]);
+
+  const handleCopyLink = () => {
+    navigator.clipboard?.writeText(shareUrl).then(() => {
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    });
+  };
 
   return (
     <div className="min-h-screen bg-ivory-50">
@@ -40,9 +128,16 @@ const ArticleDetail: React.FC<ArticleDetailProps> = ({ article, onBack }) => {
             <ArrowLeft size={14} /> Kembali ke Artikel
           </button>
 
-          <span className="inline-block px-2.5 py-1 rounded-full bg-gold-500 text-navy-950 text-[9px] font-semibold uppercase tracking-[0.18em] mb-5">
-            {article.category}
-          </span>
+          <div className="flex flex-wrap items-center gap-2.5 mb-5">
+            <span className="inline-block px-2.5 py-1 rounded-full bg-gold-500 text-navy-950 text-[9px] font-semibold uppercase tracking-[0.18em]">
+              {article.category}
+            </span>
+            {article.aiAssisted && (
+              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-ivory-50/10 border border-ivory-50/20 text-ivory-100 text-[9px] font-semibold uppercase tracking-[0.14em]">
+                <Sparkles size={10} className="text-gold-300" /> Bantuan AI &amp; Ditinjau Redaksi
+              </span>
+            )}
+          </div>
 
           <h1 className="serif-display text-3xl sm:text-4xl md:text-[2.9rem] leading-[1.12] text-ivory-50 mb-7">
             {article.title}
@@ -82,9 +177,16 @@ const ArticleDetail: React.FC<ArticleDetailProps> = ({ article, onBack }) => {
                       {i + 1}
                     </span>
                     <div className="flex-1">
-                      <p className="text-[14px] text-navy-900 font-medium leading-snug">
-                        {src.regulation ? `${src.regulation} — ${src.title}` : src.title}
-                      </p>
+                      <div className="flex flex-wrap items-center gap-2">
+                        <p className="text-[14px] text-navy-900 font-medium leading-snug">
+                          {src.regulation ? `${src.regulation} — ${src.title}` : src.title}
+                        </p>
+                        {src.verified && (
+                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-green-50 border border-green-200 text-green-700 text-[9px] font-semibold uppercase tracking-[0.12em]">
+                            <ShieldCheck size={10} /> Terverifikasi
+                          </span>
+                        )}
+                      </div>
                       {src.note && <p className="text-[12.5px] text-slate-500 mt-0.5 leading-relaxed">{src.note}</p>}
                       {src.url && (
                         <a
@@ -109,6 +211,17 @@ const ArticleDetail: React.FC<ArticleDetailProps> = ({ article, onBack }) => {
             </section>
           )}
 
+          {/* Keywords */}
+          {article.keywords && article.keywords.length > 0 && (
+            <div className="mt-8 flex flex-wrap gap-2">
+              {article.keywords.map((k) => (
+                <span key={k} className="px-3 py-1 rounded-full bg-ivory-100 border border-navy-950/10 text-[11px] text-navy-600">
+                  #{k}
+                </span>
+              ))}
+            </div>
+          )}
+
           {/* Disclaimer & Sumber */}
           <LegalDisclaimer variant="full" className="mt-12" />
 
@@ -117,10 +230,10 @@ const ArticleDetail: React.FC<ArticleDetailProps> = ({ article, onBack }) => {
             <p className="text-[10px] font-semibold text-navy-500 uppercase tracking-[0.2em] mb-4">Bagikan Artikel</p>
             <div className="flex flex-wrap gap-2.5">
               {[
-                { i: <Facebook size={15} />, l: 'Facebook', href: `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(window.location.href)}`, c: 'hover:text-blue-700 hover:border-blue-300' },
-                { i: <Twitter size={15} />, l: 'X', href: `https://twitter.com/intent/tweet?text=${encodeURIComponent(article.title)}&url=${encodeURIComponent(window.location.href)}`, c: 'hover:text-sky-600 hover:border-sky-300' },
-                { i: <Linkedin size={15} />, l: 'LinkedIn', href: `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(window.location.href)}`, c: 'hover:text-blue-800 hover:border-blue-300' },
-                { i: <Bookmark size={15} />, l: 'Salin tautan', href: '', c: 'hover:text-gold-700 hover:border-gold-400' },
+                { i: <Facebook size={15} />, l: 'Facebook', href: `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}`, c: 'hover:text-blue-700 hover:border-blue-300' },
+                { i: <Twitter size={15} />, l: 'X', href: `https://twitter.com/intent/tweet?text=${encodeURIComponent(article.title)}&url=${encodeURIComponent(shareUrl)}`, c: 'hover:text-sky-600 hover:border-sky-300' },
+                { i: <Linkedin size={15} />, l: 'LinkedIn', href: `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(shareUrl)}`, c: 'hover:text-blue-800 hover:border-blue-300' },
+                { i: copied ? <Check size={15} className="text-green-600" /> : <Bookmark size={15} />, l: copied ? 'Tautan tersalin' : 'Salin tautan', href: '', c: copied ? 'border-green-300 text-green-700 bg-green-50' : 'hover:text-gold-700 hover:border-gold-400' },
               ].map(s => (
                 s.href ? (
                   <a key={s.l} href={s.href} target="_blank" rel="noopener noreferrer" className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-full border border-navy-950/10 text-navy-600 text-[11px] font-medium transition-colors ${s.c}`}>
@@ -129,7 +242,7 @@ const ArticleDetail: React.FC<ArticleDetailProps> = ({ article, onBack }) => {
                 ) : (
                   <button
                     key={s.l}
-                    onClick={() => navigator.clipboard?.writeText(window.location.href)}
+                    onClick={handleCopyLink}
                     className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-full border border-navy-950/10 text-navy-600 text-[11px] font-medium transition-colors ${s.c}`}
                   >
                     {s.i} <span>{s.l}</span>
