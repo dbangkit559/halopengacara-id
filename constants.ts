@@ -371,61 +371,125 @@ export const LOCATIONS = ['Jakarta Selatan', 'Jakarta Pusat', 'Jakarta Utara', '
 export const MOCK_ARTICLES: Article[] = [
   {
     id: 'art1',
-    title: 'Panduan Legalitas Startup 2024',
-    excerpt: 'Langkah hukum krusial bagi pendiri startup di Indonesia agar terhindar dari sengketa di masa depan.',
-    content: 'Isi konten lengkap mengenai PT, NIB, dan HKI...',
-    summary: 'Ringkasan AI: Startup butuh badan hukum dan perlindungan merek sejak dini untuk keamanan operasional.',
+    slug: 'panduan-legalitas-usaha-umkm-dan-startup',
+    title: 'Panduan Legalitas Usaha untuk UMKM dan Startup di Indonesia',
+    excerpt: 'Langkah dasar pendirian badan usaha, penerbitan NIB melalui OSS, dan perlindungan merek sejak dini sesuai hukum Indonesia.',
+    content: `## Pentingnya Legalitas Usaha Sejak Awal
+
+Membangun usaha rintisan (*startup*) maupun UMKM di Indonesia tidak cukup hanya mengandalkan produk dan pemasaran. Status badan usaha, perizinan berusaha, serta perlindungan merek dagang menjadi fondasi penting agar usaha dapat membuka rekening perusahaan, bermitra dengan korporasi, mengikuti pengadaan, hingga terlindungi dari sengketa kepemilikan.
+
+## 1. Memilih Bentuk Usaha: PT, PT Perorangan, atau CV
+
+- **Perseroan Terbatas (PT):** Badan hukum dengan pemisahan kekayaan pribadi dan kekayaan perusahaan, diatur dalam **UU No. 40 Tahun 2007** sebagaimana diubah sebagian dalam **UU Cipta Kerja**.
+- **PT Perorangan:** Dapat didirikan oleh 1 (satu) orang warga negara Indonesia untuk kategori usaha mikro dan kecil melalui sistem AHU Kementerian Hukum.
+- **CV (Persekutuan Komanditer):** Badan usaha bukan badan hukum yang memiliki sekutu aktif dan sekutu pasif; harta pribadi sekutu aktif tetap dapat tersentuh bila terjadi kewajiban usaha.
+
+## 2. Mengurus NIB Melalui Sistem OSS
+
+Berdasarkan **PP No. 5 Tahun 2021** tentang Penyelenggaraan Perizinan Berusaha Berbasis Risiko, setiap pelaku usaha wajib memiliki **Nomor Induk Berusaha (NIB)** yang diterbitkan melalui sistem **OSS (Online Single Submission)** sesuai tingkat risiko bidang usaha (KBLI).
+
+## 3. Melindungi Merek dan Hak Cipta Sejak Dini
+
+Nama merek dan logo usaha sebaiknya segera didaftarkan ke **Direktorat Jenderal Kekayaan Intelektual (DJKI)** karena Indonesia menganut prinsip *first to file* untuk merek (**UU No. 20 Tahun 2016**). Sementara itu, kode perangkat lunak, materi desain, dan karya tulis dilindungi oleh **UU No. 28 Tahun 2014 tentang Hak Cipta**.
+
+---
+
+> **Disclaimer:** Materi ini bersifat edukasi dan literasi hukum semata, bukan nasihat hukum. Periksa teks resmi peraturan di peraturan.go.id atau konsultasikan kebutuhan pendirian usaha Anda dengan notaris/advokat berlisensi.`,
+    summary: 'Ringkasan Edukasi: Pemilihan badan usaha (PT/PT Perorangan/CV), NIB via OSS, dan pendaftaran merek sejak dini melindungi bisnis dari risiko hukum.',
     authorId: '1',
-    authorName: 'Budi Santoso',
-    authorImageUrl: 'https://images.unsplash.com/photo-1556157382-97eda2d62296?auto=format&fit=crop&q=80&w=100',
+    authorName: 'Tim Redaksi Halopengacara.id',
+    authorImageUrl: '/logo-mark.png',
     category: Specialization.CORPORATE,
     imageUrl: 'https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&q=80&w=800',
-    publishedAt: '2024-01-10',
-    readTime: '5 min',
+    publishedAt: '2026-01-10',
+    readTime: '5 Menit',
     sources: [
-      { title: 'Undang-Undang Nomor 11 Tahun 2020 tentang Cipta Kerja', regulation: 'UU 11/2020', url: 'https://peraturan.go.id', note: 'Perubahan atas UU No. 40 Tahun 2007 tentang Perseroan Terbatas — pendirian & modal PT' },
+      { title: 'Undang-Undang Nomor 40 Tahun 2007 tentang Perseroan Terbatas (beserta perubahannya dalam UU Cipta Kerja)', regulation: 'UU 40/2007', url: 'https://peraturan.go.id', note: 'Ketentuan pendirian PT dan PT Perorangan' },
       { title: 'Peraturan Pemerintah Nomor 5 Tahun 2021 tentang Penyelenggaraan Perizinan Berusaha Berbasis Risiko', regulation: 'PP 5/2021', url: 'https://peraturan.go.id', note: 'NIB, OSS, dan perizinan berusaha berbasis risiko' },
-      { title: 'Undang-Undang Nomor 13 Tahun 2016 tentang Paten dan UU Nomor 30 Tahun 2000 tentang Hak Cipta', regulation: 'UU 13/2016; UU 30/2000', url: 'https://peraturan.go.id', note: 'Perlindungan HKI untuk merek, paten, dan hak cipta' },
+      { title: 'Undang-Undang Nomor 20 Tahun 2016 tentang Merek dan Indikasi Geografis & UU Nomor 28 Tahun 2014 tentang Hak Cipta', regulation: 'UU 20/2016; UU 28/2014', url: 'https://peraturan.go.id', note: 'Perlindungan merek dagang dan hak cipta' },
     ],
     status: 'PUBLISHED'
   },
   {
     id: 'art2',
-    title: 'Hak Pekerja Saat PHK Sepihak',
-    excerpt: 'Kenali hak pesangon, uang penghargaan masa kerja, dan langkah hukum PHI sesuai UU Cipta Kerja.',
-    content: 'Pekerja memiliki hak atas kompensasi yang diatur dalam undang-undang...',
-    summary: 'Ringkasan AI: Pekerja berhak atas pesangon dan uang penggantian hak jika terjadi pemutusan hubungan kerja.',
+    slug: 'hak-pekerja-saat-phk-dan-alur-pphi',
+    title: 'Hak Pekerja Saat Terjadi PHK & Alur Penyelesaiannya',
+    excerpt: 'Memahami komponen pesangon, uang penghargaan masa kerja, uang penggantian hak, dan alur Bipartit hingga PHI.',
+    content: `## Hak Normatif Pekerja Saat Mengalami PHK
+
+Pemutusan Hubungan Kerja (PHK) tidak serta-merta menghapus hak pekerja. Dalam **UU No. 13 Tahun 2003 tentang Ketenagakerjaan** (beserta perubahannya dalam **UU Cipta Kerja**) dan **PP No. 35 Tahun 2021**, pengusaha dan pekerja memiliki hak dan kewajiban yang terukur sesuai jenis perjanjian kerja (PKWTT atau PKWT) serta alasan PHK.
+
+## 1. Komponen Hak Bagi Pekerja Tetap (PKWTT)
+
+- **Uang Pesangon:** Dihitung berdasarkan masa kerja sesuai tabel pada **Pasal 40 ayat (2) PP No. 35 Tahun 2021** dan dikalikan faktor alasan PHK.
+- **Uang Penghargaan Masa Kerja (UPMK):** Diberikan bagi pekerja dengan masa kerja minimal 3 tahun atau lebih.
+- **Uang Penggantian Hak (UPH):** Meliputi cuti tahunan yang belum diambil dan belum gugur, biaya pulang ke tempat asal, serta hak lain yang diatur dalam perjanjian kerja/PKB.
+
+## 2. Komponen Bagi Pekerja Kontrak (PKWT)
+
+Pekerja dengan PKWT yang berakhir jangka waktunya atau diakhiri sebelum waktunya memiliki ketentuan uang kompensasi dan ganti rugi sesuai **PP No. 35 Tahun 2021**.
+
+## 3. Alur Penyelesaian Bila Terjadi Perselisihan
+
+Sesuai **UU No. 2 Tahun 2004 tentang Penyelesaian Perselisihan Hubungan Industrial (PPHI)**, perselisihan wajib ditempuh terlebih dahulu melalui **perundingan Bipartit** (maksimal 30 hari kerja), dilanjutkan **mediasi/konsiliasi di Disnaker (Tripartit)**, dan apabila tetap tidak sepakat barulah diajukan ke **Pengadilan Hubungan Industrial (PHI)**.
+
+---
+
+> **Disclaimer:** Materi ini bersifat edukasi dan literasi hukum semata, bukan nasihat hukum. Untuk perhitungan kasus konkret, konsultasikan dengan Disnaker atau advokat berlisensi.`,
+    summary: 'Ringkasan Edukasi: Pekerja yang mengalami PHK memiliki hak normatif sesuai masa kerja dan alasan PHK, dengan alur penyelesaian Bipartit, Tripartit, dan PHI.',
     authorId: '5',
-    authorName: 'Marcus Tobing',
-    authorImageUrl: 'https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&q=80&w=100',
+    authorName: 'Tim Redaksi Halopengacara.id',
+    authorImageUrl: '/logo-mark.png',
     category: Specialization.LABOR,
     imageUrl: 'https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&q=80&w=800',
-    publishedAt: '2024-02-15',
-    readTime: '7 min',
+    publishedAt: '2026-02-15',
+    readTime: '6 Menit',
     sources: [
-      { title: 'Undang-Undang Nomor 13 Tahun 2003 tentang Ketenagakerjaan', regulation: 'UU 13/2003', url: 'https://peraturan.go.id', note: 'Pasal-pasal PHK, pesangon, dan uang penggantian hak' },
-      { title: 'Peraturan Pemerintah Nomor 35 Tahun 2021 tentang PKWT, Alih Daya, Waktu Kerja dan PHK', regulation: 'PP 35/2021', url: 'https://peraturan.go.id', note: 'Ketentuan pelaksanaan PHK dan perhitungan pesangon (turunan UU Cipta Kerja)' },
-      { title: 'Peraturan Mahkamah Agung tentang Prosedur Pengajuan Perselisihan Hubungan Industrial', regulation: 'Perma 1/2016', url: 'https://jdih.mahkamahagung.go.id', note: 'Jalur Bipartit, Mediasi, hingga Pengadilan Hubungan Industrial' },
+      { title: 'Undang-Undang Nomor 13 Tahun 2003 tentang Ketenagakerjaan (beserta perubahannya dalam UU Cipta Kerja)', regulation: 'UU 13/2003', url: 'https://peraturan.go.id', note: 'Ketentuan hubungan kerja dan PHK' },
+      { title: 'Peraturan Pemerintah Nomor 35 Tahun 2021 tentang PKWT, Alih Daya, Waktu Kerja dan PHK', regulation: 'PP 35/2021', url: 'https://peraturan.go.id', note: 'Pasal 40–58 tentang perhitungan pesangon, UPMK, dan kompensasi PKWT' },
+      { title: 'Undang-Undang Nomor 2 Tahun 2004 tentang Penyelesaian Perselisihan Hubungan Industrial', regulation: 'UU 2/2004', url: 'https://peraturan.go.id', note: 'Jalur Bipartit, Mediasi Disnaker, hingga Pengadilan Hubungan Industrial' },
     ],
     status: 'PUBLISHED'
   },
   {
     id: 'art3',
-    title: 'Cara Cek Keaslian Sertifikat Tanah',
-    excerpt: 'Jangan sampai tertipu sertifikat ganda. Berikut cara verifikasi ke Kantor Pertanahan setempat.',
-    content: 'Pengecekan sertifikat tanah sangat krusial sebelum melakukan transaksi jual beli properti...',
-    summary: 'Ringkasan AI: Verifikasi sertifikat ke BPN adalah langkah wajib untuk mencegah sengketa kepemilikan lahan.',
+    slug: 'cara-cek-keaslian-sertifikat-tanah-sebelum-transaksi',
+    title: 'Cara Memeriksa Keaslian Sertifikat Tanah Sebelum Transaksi',
+    excerpt: 'Langkah verifikasi sertifikat ke Kantor Pertanahan (ATR/BPN) dan PPAT agar terhindar dari sengketa atau sertifikat bermasalah.',
+    content: `## Mengapa Pengecekan Sertifikat Tanah Wajib Dilakukan?
+
+Transaksi jual beli tanah atau rumah memiliki nilai ekonomi besar dan rentan sengketa bila dilakukan tanpa pemeriksaan hukum yang cermat. Sebelum menyerahkan pembayaran lunas, pembeli perlu memastikan data fisik dan data yuridis tanah sesuai dengan catatan resmi negara.
+
+## 1. Pengecekan Resmi di Kantor Pertanahan (BPN) Melalui PPAT
+
+Sesuai **PP No. 24 Tahun 1997** tentang Pendaftaran Tanah dan **PP No. 18 Tahun 2021**, pengecekan sertifikat dilakukan pada Kantor Pertanahan setempat (umumnya melalui Pejabat Pembuat Akta Tanah / PPAT) untuk memastikan:
+- Sertifikat terdaftar resmi dan sesuai buku tanah di BPN;
+- Tidak sedang dalam status blokir, sita pengadilan, atau sengketa;
+- Tidak sedang dibebani **Hak Tanggungan** (agunan bank).
+
+## 2. Verifikasi Fisik, Batas Bidang, dan Pajak
+
+Cocokkan batas fisik tanah di lapangan dengan gambar ukur pada sertifikat, pastikan persetujuan pasangan (jika harta bersama) atau seluruh ahli waris (jika harta warisan), serta periksa bukti pelunasan **PBB**, **PPh Final penjual**, dan **BPHTB pembeli**.
+
+## 3. Penandatanganan AJB dan Balik Nama
+
+Peralihan hak atas tanah dilakukan secara terang dan tunai melalui **Akta Jual Beli (AJB)** di hadapan PPAT berwenang, dilanjutkan pendaftaran **balik nama** ke Kantor Pertanahan.
+
+---
+
+> **Disclaimer:** Materi ini bersifat edukasi dan literasi hukum semata, bukan nasihat hukum. Lakukan verifikasi langsung melalui PPAT dan Kantor Pertanahan (ATR/BPN) sebelum bertransaksi.`,
+    summary: 'Ringkasan Edukasi: Pemeriksaan sertifikat di BPN melalui PPAT, pengecekan batas fisik, dan pembuatan AJB adalah kunci transaksi properti yang aman.',
     authorId: '4',
-    authorName: 'Diana Putri',
-    authorImageUrl: 'https://images.unsplash.com/photo-1589118949245-7d38baf380d6?auto=format&fit=crop&q=80&w=100',
+    authorName: 'Tim Redaksi Halopengacara.id',
+    authorImageUrl: '/logo-mark.png',
     category: Specialization.PROPERTY,
     imageUrl: 'https://images.unsplash.com/photo-1582408921715-18e7806365c1?auto=format&fit=crop&q=80&w=800',
-    publishedAt: '2024-03-01',
-    readTime: '6 min',
+    publishedAt: '2026-03-01',
+    readTime: '6 Menit',
     sources: [
-      { title: 'Undang-Undang Pokok Agraria (UU No. 5 Tahun 1960) dan PP No. 18 Tahun 2021 tentang pendaftaran tanah', regulation: 'UUPA 1960; PP 18/2021', url: 'https://peraturan.go.id', note: 'Dasar hak atas tanah dan pendaftaran tanah sistematis' },
-      { title: 'Peraturan Pemerintah Nomor 18 Tahun 2021 tentang Tata Cara Pendaftaran Tanah', regulation: 'PP 18/2021', url: 'https://peraturan.go.id', note: 'Turunan UU Cipta Kerja — pendaftaran tanah dan sertifikat' },
-      { title: 'Peraturan Menteri ATR/BPN tentang Verifikasi dan Validasi Data Yuridis', regulation: 'Permen ATR/BPN', url: 'https://www.atrbpn.go.id', note: 'Verifikasi keaslian dan pemblokiran sertifikat' },
+      { title: 'Undang-Undang Nomor 5 Tahun 1960 tentang Peraturan Dasar Pokok-Pokok Agraria', regulation: 'UU 5/1960 (UUPA)', url: 'https://peraturan.go.id', note: 'Dasar hak milik dan hak atas tanah di Indonesia' },
+      { title: 'Peraturan Pemerintah Nomor 24 Tahun 1997 jo. PP Nomor 18 Tahun 2021 tentang Pendaftaran Tanah', regulation: 'PP 24/1997; PP 18/2021', url: 'https://peraturan.go.id', note: 'Pengecekan sertifikat, balik nama, dan pendaftaran tanah' },
+      { title: 'Portal Resmi Kementerian Agraria dan Tata Ruang / BPN', regulation: 'ATR/BPN', url: 'https://www.atrbpn.go.id', note: 'Informasi layanan pertanahan dan Sentuh Tanahku' },
     ],
     status: 'PUBLISHED'
   }

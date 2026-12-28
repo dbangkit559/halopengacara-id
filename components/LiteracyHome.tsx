@@ -2,7 +2,7 @@ import React from 'react';
 import {
   BookOpen, Scale, Briefcase, Heart, Home, Copyright,
   Sparkles, ArrowRight, Library, Users, ShieldCheck, Landmark, Calculator, FileText, Gavel,
-  Quote, Clock, CheckCircle2
+  Quote, Clock, CheckCircle2, ListChecks, FileSearch
 } from 'lucide-react';
 import { Article, Specialization } from '../types';
 import { useLanguage } from '../contexts/LanguageContext';
@@ -49,6 +49,24 @@ const LiteracyHome: React.FC<LiteracyHomeProps> = ({ articles, onNavigate, onArt
   const sideArticles = rest.slice(0, 2);
 
   const tools = [
+    {
+      id: 'pasal',
+      title: t('nav.cariPasal'),
+      desc: t('nav.cariPasalDesc'),
+      icon: <FileSearch size={26} strokeWidth={2.3} />,
+    },
+    {
+      id: 'guides',
+      title: t('nav.panduanAlur'),
+      desc: t('nav.panduanAlurDesc'),
+      icon: <ListChecks size={26} strokeWidth={2.3} />,
+    },
+    {
+      id: 'templates',
+      title: t('nav.contohSurat'),
+      desc: t('nav.contohSuratDesc'),
+      icon: <FileText size={26} strokeWidth={2.3} />,
+    },
     {
       id: 'ai-hub',
       title: t('lit.toolAuditTitle'),

@@ -200,7 +200,7 @@ const AUDIT_SCHEMA = {
 export const auditContract = async (contractText: string, language: AILanguage = 'id') => {
   if (!ai) throw new AIUnavailableError("Fitur AI belum dikonfigurasi.", "NO_KEY");
   const langInstr = LANGUAGE_INSTRUCTION[language];
-  const prompt = `${langInstr}\nAnalyze the following contract and provide a detailed report in JSON format. All text fields (summary, traps, recommendations) MUST be written in ${LANGUAGE_NAME[language]}:\n"${contractText}"`;
+  const prompt = `${langInstr}\nAnalyze the following contract in the context of Indonesian law and provide a factual, balanced report in JSON format. Do NOT invent statute/article numbers that are not certain; if referencing general contract principles, state them clearly without fabricating citations. All text fields (summary, traps, recommendations) MUST be written in ${LANGUAGE_NAME[language]}:\n"${contractText}"`;
 
   const response = await generateWithFallback({
     contents: prompt,
@@ -216,7 +216,7 @@ export const auditContract = async (contractText: string, language: AILanguage =
 export const auditContractFile = async (fileData: string, mimeType: string, language: AILanguage = 'id') => {
   if (!ai) throw new AIUnavailableError("Fitur AI belum dikonfigurasi.", "NO_KEY");
   const langInstr = LANGUAGE_INSTRUCTION[language];
-  const prompt = `${langInstr}\nAnalyze the contract document in this image/file. Identify risks, trap clauses, and provide legal improvement recommendations. All text fields MUST be written in ${LANGUAGE_NAME[language]}. Provide result in JSON.`;
+  const prompt = `${langInstr}\nAnalyze the contract document in this image/file in the context of Indonesian law. Identify risks, trap clauses, and provide legal improvement recommendations without fabricating statute/article numbers. All text fields MUST be written in ${LANGUAGE_NAME[language]}. Provide result in JSON.`;
 
   const response = await generateWithFallback({
     contents: {
@@ -237,11 +237,15 @@ export const auditContractFile = async (fileData: string, mimeType: string, lang
 export const getLegalSimulation = async (category: string, description: string, details: Record<string, string>) => {
   if (!ai) throw new AIUnavailableError("Fitur AI belum dikonfigurasi.", "NO_KEY");
   const prompt = `
-    Lakukan simulasi hukum mendalam untuk kasus berikut di Indonesia:
+    Lakukan simulasi edukasi alur hukum untuk kasus berikut di Indonesia:
     Kategori: ${category}
     Deskripsi Awal: ${description}
     Detail Tambahan: ${JSON.stringify(details)}
  
+    ATURAN AKURASI:
+    - Jangan mengarang nomor undang-undang, nomor pasal, atau menjanjikan kemenangan/hasil perkara.
+    - Estimasi biaya (IDR) dan estimasi waktu harus disampaikan secara realistis sebagai kisaran kasar yang bervariasi menurut wilayah dan kompleksitas.
+    - Jelaskan di aiAdvice bahwa simulasi ini bersifat edukasi awal, bukan nasihat hukum.
     Berikan hasil dalam format JSON yang mencakup estimasi biaya (IDR), estimasi waktu, tingkat kompleksitas, klasifikasi jenis kasus (Perdata/Pidana/Tata Usaha Negara), dan langkah-langkah strategis.
   `;
 
@@ -645,6 +649,132 @@ export function encode(bytes: Uint8Array) {
   }
   return btoa(binary);
 }
+
+export interface LegalArticleLookupResult {
+  pasal: string;
+  lawName: string;
+  year: string;
+  status: string;
+  exactTextAvailable: boolean;
+  articleText: string;
+  explanation: string;
+  caseExample: string;
+  relatedArticles: string[];
+  sources: { title: string; url: string }[];
+  grounded: boolean;
+}
+
+const LAW_ARTICLE_LOOKUP_SCHEMA = {
+  type: Type.OBJECT,
+  properties: {
+    pasal: { type: Type.STRING, description: "Nomor pasal dan ayat yang dicari, mis. Pasal 378" },
+    lawName: { type: Type.STRING, description: "Nama lengkap undang-undang/peraturan beserta nomornya" },
+    year: { type: Type.STRING, description: "Tahun pengundangan peraturan, mis. 2023" },
+    status: { type: Type.STRING, description: "Status keberlakuan (Berlaku / Diubah / Dicabut / Transisi)" },
+    exactTextAvailable: {
+      type: Type.BOOLEAN,
+      description: "true HANYA jika isi/bunyi pasal ditemukan secara akurat dan dapat dipertanggungjawabkan; false jika tidak yakin"
+    },
+    articleText: {
+      type: Type.STRING,
+      description: "Bunyi resmi atau ringkasan isi pasal yang akurat. JANGAN mengarang bunyi pasal bila tidak yakin."
+    },
+    explanation: { type: Type.STRING, description: "Penjelasan makna dan unsur penting pasal dalam bahasa yang mudah dipahami" },
+    caseExample: { type: Type.STRING, description: "Contoh kasus konkret penerapan pasal tersebut di Indonesia" },
+    relatedArticles: {
+      type: Type.ARRAY,
+      items: { type: Type.STRING },
+      description: "2-4 pasal lain yang berkaitan erat"
+    },
+  },
+  required: [
+    "pasal",
+    "lawName",
+    "year",
+    "status",
+    "exactTextAvailable",
+    "articleText",
+    "explanation",
+    "caseExample",
+    "relatedArticles",
+  ],
+};
+
+/**
+ * Cari detail pasal undang-undang Indonesia menggunakan Google Search grounding.
+ * Menekankan akurasi tinggi: dilarang mengarang bunyi pasal.
+ */
+export const lookupLegalArticle = async (
+  pasalQuery: string,
+  lawQuery: string,
+  yearQuery: string,
+  language: AILanguage = 'id'
+): Promise<LegalArticleLookupResult> => {
+  if (!ai) throw new AIUnavailableError("Fitur AI belum dikonfigurasi.", "NO_KEY");
+
+  const fullQuery = [pasalQuery.trim(), lawQuery.trim(), yearQuery.trim() ? `Tahun ${yearQuery.trim()}` : '']
+    .filter(Boolean)
+    .join(' ');
+
+  const langInstr = LANGUAGE_INSTRUCTION[language];
+  const prompt = `
+${langInstr}
+Kamu adalah asisten riset perundang-undangan Indonesia untuk Halopengacara.id.
+
+PENGGUNA MENCARI PASAL BERIKUT:
+- Pasal / Ayat: "${pasalQuery.trim() || '-'}"
+- Undang-Undang / Peraturan: "${lawQuery.trim() || '-'}"
+- Tahun: "${yearQuery.trim() || '-'}"
+- Kueri gabungan: "${fullQuery}"
+
+ATURAN AKURASI MUTLAK (WAJIB DIPATUHI):
+1. Cari teks resmi pasal tersebut dari sumber hukum Indonesia terpercaya (peraturan.go.id, JDIH BPK/MA/MK/Kementerian, atau dokumentasi hukum terverifikasi).
+2. DILARANG KERAS mengarang bunyi pasal, ayat, ancaman pidana, nominal denda, atau nomor undang-undang.
+3. Jika pasal atau undang-undang yang dicari tidak ditemukan atau kamu tidak yakin 100% atas bunyi resminya, set "exactTextAvailable": false dan tulis pada "articleText" bahwa teks resmi pasal tersebut belum dapat dipastikan serta sarankan pengguna memeriksa langsung di peraturan.go.id / JDIH.
+4. Bila undang-undang tersebut sudah diubah atau dicabut oleh undang-undang baru (misalnya KUHP Lama vs UU No. 1 Tahun 2023, UU Cipta Kerja, atau perubahan UU ITE), jelaskan statusnya dengan jujur.
+5. Sertakan "caseExample" berupa satu contoh kasus penerapan pasal tersebut yang relevan, edukatif, dan tidak mengandung tuduhan terhadap pihak nyata.
+6. Seluruh penjelasan harus dalam ${LANGUAGE_NAME[language]} (pertahankan nama resmi peraturan Indonesia).
+`;
+
+  const response = await generateWithSearch({
+    contents: prompt,
+  }, {
+    responseMimeType: "application/json",
+    responseSchema: LAW_ARTICLE_LOOKUP_SCHEMA,
+  });
+
+  const parsed = JSON.parse(response.text || '{}');
+  const rawChunks: any[] = response.candidates?.[0]?.groundingMetadata?.groundingChunks ?? [];
+  const grounded = wasGrounded.value && rawChunks.length > 0;
+
+  const sources: { title: string; url: string }[] = [];
+  const seen = new Set<string>();
+  for (const chunk of rawChunks) {
+    const uri = isSafeHttpUrl(chunk?.web?.uri);
+    if (!uri || seen.has(uri)) continue;
+    seen.add(uri);
+    sources.push({
+      title: String(chunk?.web?.title || uri.replace(/^https?:\/\//, '').split('/')[0]),
+      url: uri,
+    });
+  }
+
+  return {
+    pasal: String(parsed.pasal || pasalQuery || '-').trim(),
+    lawName: String(parsed.lawName || lawQuery || '-').trim(),
+    year: String(parsed.year || yearQuery || '-').trim(),
+    status: String(parsed.status || 'Perlu Verifikasi').trim(),
+    exactTextAvailable: Boolean(parsed.exactTextAvailable),
+    articleText: String(parsed.articleText || '').trim(),
+    explanation: String(parsed.explanation || '').trim(),
+    caseExample: String(parsed.caseExample || '').trim(),
+    relatedArticles: Array.isArray(parsed.relatedArticles)
+      ? parsed.relatedArticles.map(String).filter(Boolean).slice(0, 5)
+      : [],
+    sources,
+    grounded,
+  };
+};
 
 export const findLegalDocuments = async (query: string, language: AILanguage = 'id') => {
   if (!ai) throw new AIUnavailableError("Fitur AI belum dikonfigurasi.", "NO_KEY");

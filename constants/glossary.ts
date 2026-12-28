@@ -977,10 +977,10 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
     legalBasis: 'PP Pendaftaran Tanah',
   },
   {
-    term: 'Xenia / Hak Kekayaan Intelektual Komunal (KIK)',
+    term: 'Hak Kekayaan Intelektual Komunal (KIK)',
     category: Specialization.INTELLECTUAL_PROPERTY,
     definition: 'Kekayaan intelektual yang kepemilikannya bersifat komunal dan bernilai ekonomi dengan menjunjung tinggi nilai moral, sosial, dan budaya bangsa (seperti ekspresi budaya tradisional dan pengetahuan tradisional).',
-    legalBasis: 'PP tentang Kekayaan Intelektual Komunal',
+    legalBasis: 'PP No. 56 Tahun 2022 tentang Kekayaan Intelektual Komunal',
   },
   {
     term: 'Yayasan',

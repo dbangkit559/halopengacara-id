@@ -414,14 +414,29 @@ const AILegalHub: React.FC = () => {
                                                 {doc.summary || doc.about}
                                             </p>
 
-                                            <a
-                                                href={doc.sourceUrl}
-                                                target="_blank"
-                                                rel="noopener noreferrer"
-                                                className="w-full py-3 bg-white/10 hover:bg-gold-500 hover:text-navy-900 text-white rounded-xl flex items-center justify-center gap-2 text-[10px] font-black uppercase tracking-widest transition-all"
-                                            >
-                                                <Download size={14} /> {t('hub.lihatDokumen')}
-                                            </a>
+                                            {(() => {
+                                                const raw = (doc.sourceUrl || '').trim();
+                                                let safeUrl: string | null = null;
+                                                try {
+                                                    const u = new URL(raw);
+                                                    if ((u.protocol === 'http:' || u.protocol === 'https:') && !/(^|\.)example\.(com|org|net)$/i.test(u.hostname)) {
+                                                        safeUrl = u.toString();
+                                                    }
+                                                } catch {
+                                                    safeUrl = null;
+                                                }
+                                                const targetUrl = safeUrl || 'https://peraturan.go.id';
+                                                return (
+                                                    <a
+                                                        href={targetUrl}
+                                                        target="_blank"
+                                                        rel="noopener noreferrer"
+                                                        className="w-full py-3 bg-white/10 hover:bg-gold-500 hover:text-navy-900 text-white rounded-xl flex items-center justify-center gap-2 text-[10px] font-black uppercase tracking-widest transition-all"
+                                                    >
+                                                        <Download size={14} /> {safeUrl ? t('hub.lihatDokumen') : 'Cek di peraturan.go.id'}
+                                                    </a>
+                                                );
+                                            })()}
                                         </div>
                                     ))}
                                     {docResults.length === 0 && !isDocSearching && (

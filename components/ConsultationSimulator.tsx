@@ -225,6 +225,7 @@ const ConsultationSimulator: React.FC<SimulatorProps> = ({ onBack, onFindLawyer 
                                         </div>
                                         <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-2">{t('sim.estCost')}</p>
                                         <p className="text-2xl font-black text-navy-900 tracking-tighter">Rp {(simulationResult.costMin / 1000000).toFixed(1)}jt - {(simulationResult.costMax / 1000000).toFixed(1)}jt</p>
+                                        <p className="text-[10px] text-slate-400 mt-2 leading-snug">Kisaran simulasi edukatif, bukan tarif resmi.</p>
                                     </div>
                                     <div className="bg-white p-10 rounded-[3rem] border border-slate-100 shadow-xl flex flex-col items-center text-center group hover:border-blue-500/30 transition-all">
                                         <div className="w-14 h-14 bg-blue-50 text-blue-600 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
@@ -291,7 +292,9 @@ const ConsultationSimulator: React.FC<SimulatorProps> = ({ onBack, onFindLawyer 
                                     </div>
                                 </div>
 
-                                <div className="flex flex-col md:flex-row gap-6 pt-12 border-t border-slate-100">
+                                <LegalDisclaimer />
+
+                                <div className="flex flex-col md:flex-row gap-6 pt-8 border-t border-slate-100">
                                     <button
                                         onClick={() => onFindLawyer(category)}
                                         className="flex-1 bg-navy-900 text-white py-6 rounded-2xl font-black uppercase tracking-[0.2em] text-[11px] shadow-2xl hover:bg-gold-500 transition-all transform active:scale-95 flex items-center justify-center gap-4"

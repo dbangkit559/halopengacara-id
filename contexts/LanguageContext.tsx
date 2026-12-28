@@ -526,7 +526,7 @@ const translations: Record<Language, Record<string, string>> = {
         'lang.switchTo': 'Ganti Bahasa',
         // Simulator
         'sim.title': 'Legal Strategy AI',
-        'sim.subtitle': 'Simulator Prediksi Kasus v3.0 • Gemini 3 Engine',
+        'sim.subtitle': 'Simulasi Alur & Langkah Hukum Indonesia (Edukasi)',
         'sim.chooseDomain': 'Pilih Domain Hukum',
         'sim.chooseDomainSub': 'Pilih kategori yang paling sesuai dengan permasalahan Anda untuk kalibrasi algoritma AI.',
         'sim.probActive': 'Analisis Probabilitas Aktif',
@@ -648,6 +648,12 @@ const translations: Record<Language, Record<string, string>> = {
         'nav.pustaka': 'Pustaka Istilah',
         'nav.tools': 'AI & Tools',
         'nav.tentang': 'Tentang',
+        'nav.panduanAlur': 'Panduan Alur & Checklist',
+        'nav.panduanAlurDesc': 'Langkah resmi, dokumen bukti, dan lembaga tujuan di Indonesia',
+        'nav.contohSurat': 'Bedah Contoh Surat',
+        'nav.contohSuratDesc': 'Struktur Somasi, Bipartit, Sewa, Kuasa, dan NDA siap salin',
+        'nav.cariPasal': 'Cari Pasal UU',
+        'nav.cariPasalDesc': 'Telusuri isi pasal, undang-undang, tahun, dan contoh kasusnya',
     },
 
     en: {
@@ -1143,7 +1149,7 @@ const translations: Record<Language, Record<string, string>> = {
         'lang.switchTo': 'Change Language',
         // Simulator
         'sim.title': 'Legal Strategy AI',
-        'sim.subtitle': 'Case Prediction Simulator v3.0 • Gemini 3 Engine',
+        'sim.subtitle': 'Indonesian Legal Steps & Flow Simulation (Educational)',
         'sim.chooseDomain': 'Choose Legal Domain',
         'sim.chooseDomainSub': 'Select the category that best fits your problem for AI algorithm calibration.',
         'sim.probActive': 'Active Probability Analysis',
@@ -1265,6 +1271,12 @@ const translations: Record<Language, Record<string, string>> = {
         'nav.pustaka': 'Legal Glossary',
         'nav.tools': 'AI & Tools',
         'nav.tentang': 'About',
+        'nav.panduanAlur': 'Legal Guides & Checklist',
+        'nav.panduanAlurDesc': 'Official steps, evidence checklists, and Indonesian institutions',
+        'nav.contohSurat': 'Legal Template Breakdown',
+        'nav.contohSuratDesc': 'Annotated Somasi, Bipartite, Lease, Power of Attorney & NDA',
+        'nav.cariPasal': 'Find Law Articles',
+        'nav.cariPasalDesc': 'Search Indonesian statutory articles, years, and case examples',
     },
 
     zh: {
@@ -1772,7 +1784,7 @@ const translations: Record<Language, Record<string, string>> = {
         'lang.switchTo': '切换语言',
         // Simulator
         'sim.title': '法律策略人工智能',
-        'sim.subtitle': '案件预测模拟器 v3.0 • Gemini 3 引擎',
+        'sim.subtitle': '印尼法律流程与步骤模拟（教育用途）',
         'sim.chooseDomain': '选择法律领域',
         'sim.chooseDomainSub': '选择最适合您问题的类别，以便进行 AI 算法校准。',
         'sim.probActive': '主动概率分析',
@@ -1894,6 +1906,12 @@ const translations: Record<Language, Record<string, string>> = {
         'nav.pustaka': '法律术语库',
         'nav.tools': 'AI 与工具',
         'nav.tentang': '关于',
+        'nav.panduanAlur': '法律流程与清单',
+        'nav.panduanAlurDesc': '印尼官方维权步骤、证据清单与受理机构',
+        'nav.contohSurat': '法律文书范本解析',
+        'nav.contohSuratDesc': '催告函、劳资协商、租约、授权书与保密协议模板',
+        'nav.cariPasal': '法条查询',
+        'nav.cariPasalDesc': '查询印尼法律条文、颁布年份与适用案例',
     },
 };
 
