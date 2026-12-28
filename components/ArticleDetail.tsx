@@ -2,6 +2,7 @@ import React, { useEffect } from 'react';
 import { Article } from '../types';
 import { ArrowLeft, Clock, Calendar, Bookmark, Facebook, Twitter, Linkedin, BookOpen, ExternalLink, Scale, AlertTriangle } from 'lucide-react';
 import LegalDisclaimer from './LegalDisclaimer';
+import Markdown from './Markdown';
 
 interface ArticleDetailProps {
   article: Article;
@@ -66,24 +67,7 @@ const ArticleDetail: React.FC<ArticleDetailProps> = ({ article, onBack }) => {
             {article.excerpt}
           </p>
 
-          <div className="prose-legal max-w-none">
-            <p>{article.content}</p>
-            <p>
-              Secara umum, hal ini diatur dalam undang-undang yang berlaku. Penting bagi masyarakat untuk memahami hak-hak dasarnya agar tidak dirugikan dalam proses hukum. Konsultasi dengan ahli hukum sangat disarankan sebelum mengambil langkah legal apapun.
-            </p>
-            <h3>Dasar Hukum yang Perlu Diketahui</h3>
-            <p>
-              Beberapa pasal krusial seringkali menjadi penentu dalam kasus semacam ini. Memahami yurisprudensi dan preseden sebelumnya dapat membantu memperkuat posisi Anda.
-            </p>
-            <ul>
-              <li>Pastikan dokumen lengkap dan sah secara hukum.</li>
-              <li>Simpan bukti-bukti pendukung yang relevan.</li>
-              <li>Jangan ragu meminta pendampingan profesional.</li>
-            </ul>
-            <p>
-              Kesimpulannya, persiapan yang matang adalah kunci keberhasilan. Jangan menunggu hingga masalah menjadi rumit.
-            </p>
-          </div>
+          <Markdown content={article.content} className="max-w-none" />
 
           {/* Sumber rujukan */}
           {article.sources && article.sources.length > 0 && (
@@ -133,14 +117,24 @@ const ArticleDetail: React.FC<ArticleDetailProps> = ({ article, onBack }) => {
             <p className="text-[10px] font-semibold text-navy-500 uppercase tracking-[0.2em] mb-4">Bagikan Artikel</p>
             <div className="flex flex-wrap gap-2.5">
               {[
-                { i: <Facebook size={15} />, l: 'Facebook', c: 'hover:text-blue-700 hover:border-blue-300' },
-                { i: <Twitter size={15} />, l: 'Twitter', c: 'hover:text-sky-600 hover:border-sky-300' },
-                { i: <Linkedin size={15} />, l: 'LinkedIn', c: 'hover:text-blue-800 hover:border-blue-300' },
-                { i: <Bookmark size={15} />, l: 'Simpan', c: 'hover:text-gold-700 hover:border-gold-400' },
+                { i: <Facebook size={15} />, l: 'Facebook', href: `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(window.location.href)}`, c: 'hover:text-blue-700 hover:border-blue-300' },
+                { i: <Twitter size={15} />, l: 'X', href: `https://twitter.com/intent/tweet?text=${encodeURIComponent(article.title)}&url=${encodeURIComponent(window.location.href)}`, c: 'hover:text-sky-600 hover:border-sky-300' },
+                { i: <Linkedin size={15} />, l: 'LinkedIn', href: `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(window.location.href)}`, c: 'hover:text-blue-800 hover:border-blue-300' },
+                { i: <Bookmark size={15} />, l: 'Salin tautan', href: '', c: 'hover:text-gold-700 hover:border-gold-400' },
               ].map(s => (
-                <button key={s.l} className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-full border border-navy-950/10 text-navy-600 text-[11px] font-medium transition-colors ${s.c}`}>
-                  {s.i} <span>{s.l}</span>
-                </button>
+                s.href ? (
+                  <a key={s.l} href={s.href} target="_blank" rel="noopener noreferrer" className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-full border border-navy-950/10 text-navy-600 text-[11px] font-medium transition-colors ${s.c}`}>
+                    {s.i} <span>{s.l}</span>
+                  </a>
+                ) : (
+                  <button
+                    key={s.l}
+                    onClick={() => navigator.clipboard?.writeText(window.location.href)}
+                    className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-full border border-navy-950/10 text-navy-600 text-[11px] font-medium transition-colors ${s.c}`}
+                  >
+                    {s.i} <span>{s.l}</span>
+                  </button>
+                )
               ))}
             </div>
           </div>
