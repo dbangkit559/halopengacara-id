@@ -1,8 +1,9 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { Search, BookOpen, Scale, ArrowLeft, Library, X, RotateCcw, ExternalLink } from 'lucide-react';
 import { GLOSSARY_TERMS, GLOSSARY_SOURCES, GlossaryTerm } from '../constants/glossary';
 import { Specialization } from '../types';
 import { useLanguage } from '../contexts/LanguageContext';
+import { supabase } from '../services/supabase';
 import LegalDisclaimer from './LegalDisclaimer';
 
 interface GlossaryPageProps {
@@ -22,13 +23,51 @@ const GlossaryPage: React.FC<GlossaryPageProps> = ({ onBack, onExploreArticles }
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState<string>('ALL');
   const [letter, setLetter] = useState<string>('ALL');
+  const [dynamicTerms, setDynamicTerms] = useState<GlossaryTerm[]>([]);
+
+  // Ambil istilah tambahan harian dari Supabase (bila tabel sudah aktif)
+  useEffect(() => {
+    if (!supabase) return;
+    supabase
+      .from('glossary_terms')
+      .select('term, category, definition, example, legalBasis')
+      .order('created_at', { ascending: false })
+      .limit(1000)
+      .then(({ data, error }) => {
+        if (error || !Array.isArray(data)) return;
+        setDynamicTerms(
+          data
+            .filter((r: any) => r?.term && r?.definition)
+            .map((r: any) => ({
+              term: String(r.term),
+              category: r.category as Specialization,
+              definition: String(r.definition),
+              example: r.example ? String(r.example) : undefined,
+              legalBasis: r.legalBasis ? String(r.legalBasis) : undefined,
+            }))
+        );
+      })
+      .catch(() => {});
+  }, []);
+
+  const allTerms = useMemo(() => {
+    const seen = new Set(GLOSSARY_TERMS.map((g) => g.term.toLowerCase()));
+    const merged = [...GLOSSARY_TERMS];
+    for (const dt of dynamicTerms) {
+      if (!seen.has(dt.term.toLowerCase())) {
+        seen.add(dt.term.toLowerCase());
+        merged.push(dt);
+      }
+    }
+    return merged;
+  }, [dynamicTerms]);
 
   const categories = useMemo(() => Object.values(Specialization), []);
 
   // Urutkan seluruh istilah berdasarkan abjad Bahasa Indonesia
   const sortedTerms = useMemo(
-    () => [...GLOSSARY_TERMS].sort((a, b) => a.term.localeCompare(b.term, 'id', { sensitivity: 'base' })),
-    []
+    () => [...allTerms].sort((a, b) => a.term.localeCompare(b.term, 'id', { sensitivity: 'base' })),
+    [allTerms]
   );
 
   // Hitung istilah per huruf berdasarkan pencarian & kategori aktif (agar tombol abjad akurat)
@@ -204,7 +243,7 @@ const GlossaryPage: React.FC<GlossaryPageProps> = ({ onBack, onExploreArticles }
         {/* Status jumlah & reset */}
         <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
           <p className="text-[10px] font-semibold text-navy-500 uppercase tracking-[0.2em]">
-            {t('glossary.showing')} <span className="text-navy-950">{filtered.length}</span> / {GLOSSARY_TERMS.length} istilah
+            {t('glossary.showing')} <span className="text-navy-950">{filtered.length}</span> / {allTerms.length} istilah
             {letter !== 'ALL' && <span> · Huruf <span className="text-navy-950">{letter}</span></span>}
             {category !== 'ALL' && <span> · <span className="text-navy-950">{t('spec.' + category)}</span></span>}
           </p>

@@ -1,0 +1,54 @@
+name: Auto Update Legal Glossary Daily
+
+on:
+  schedule:
+    # Setiap hari pukul 08:00 WIB (01:00 UTC)
+    - cron: '0 1 * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Uji tanpa menyimpan ke Supabase'
+        required: false
+        type: boolean
+        default: false
+      count:
+        description: 'Jumlah istilah baru (minimal 5)'
+        required: false
+        type: string
+        default: '5'
+
+permissions:
+  contents: read
+
+jobs:
+  update-glossary:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Generate & add 5+ new legal terms to Supabase
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: 'gemini-4-hydrogen'
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          INPUT_DRY_RUN: ${{ inputs.dry_run }}
+          INPUT_COUNT: ${{ inputs.count }}
+        run: |
+          if [ "$INPUT_DRY_RUN" = "true" ]; then
+            node scripts/auto-update-glossary.mjs --dry-run --count "${INPUT_COUNT:-5}"
+          else
+            node scripts/auto-update-glossary.mjs --count "${INPUT_COUNT:-5}"
+          fi
