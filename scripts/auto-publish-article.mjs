@@ -105,17 +105,103 @@ const NEWS_QUERIES = {
   'Umum': 'putusan MK MA aturan hukum baru indonesia',
 };
 
-const COVER_BY_CATEGORY = {
-  'Pidana': 'https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&q=80&w=1000',
-  'Perdata': 'https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&q=80&w=1000',
-  'Hukum Keluarga': 'https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&q=80&w=1000',
-  'Bisnis & Korporasi': 'https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&q=80&w=1000',
-  'Ketenagakerjaan': 'https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&q=80&w=1000',
-  'Properti': 'https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&q=80&w=1000',
-  'Hak Kekayaan Intelektual': 'https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&q=80&w=1000',
-  'Hukum Pajak': 'https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&q=80&w=1000',
-  'Umum': 'https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&q=80&w=1000',
+const unsplashUrl = (photoId) =>
+  `https://images.unsplash.com/${photoId}?auto=format&fit=crop&q=80&w=1000`;
+
+const COVER_POOL_BY_CATEGORY = {
+  'Pidana': [
+    'photo-1589829545856-d10d557cf95f',
+    'photo-1589994965851-a8f479c573a9',
+    'photo-1479142506502-19b3a3b7ff33',
+    'photo-1505664194779-8beaceb93744',
+    'photo-1593115057322-e94b77572f20',
+  ],
+  'Perdata': [
+    'photo-1450101499163-c8848c66ca85',
+    'photo-1454165804606-c3d57bc86b40',
+    'photo-1521791055366-0d553872125f',
+    'photo-1455390582262-044cdead277a',
+    'photo-1577962917302-cd874c4e31d2',
+  ],
+  'Hukum Keluarga': [
+    'photo-1511895426328-dc8714191300',
+    'photo-1529156069898-49953e39b3ac',
+    'photo-1491438590914-bc09fcaaf77a',
+    'photo-1521791136064-7986c2920216',
+    'photo-1573497019940-1c28c88b4f3e',
+  ],
+  'Bisnis & Korporasi': [
+    'photo-1507679799987-c73779587ccf',
+    'photo-1486406146926-c627a92ad1ab',
+    'photo-1497366216548-37526070297c',
+    'photo-1542744173-8e7e53415bb0',
+    'photo-1556761175-5973dc0f32e7',
+  ],
+  'Ketenagakerjaan': [
+    'photo-1521737711867-e3b97375f902',
+    'photo-1522071820081-009f0129c71c',
+    'photo-1552664730-d307ca884978',
+    'photo-1600880292203-757bb62b4baf',
+    'photo-1568992687947-868a62a9f521',
+  ],
+  'Properti': [
+    'photo-1560518883-ce09059eeffa',
+    'photo-1560520653-9e0e4c89eb11',
+    'photo-1582407947304-fd86f028f716',
+    'photo-1570129477492-45c003edd2be',
+    'photo-1512917774080-9991f1c4c750',
+  ],
+  'Hak Kekayaan Intelektual': [
+    'photo-1516321318423-f06f85e504b3',
+    'photo-1553877522-43269d4ea984',
+    'photo-1519389950473-47ba0277781c',
+    'photo-1532619675605-1ede6c2ed2b0',
+    'photo-1497366811353-6870744d04b2',
+  ],
+  'Hukum Pajak': [
+    'photo-1554224155-6726b3ff858f',
+    'photo-1554224154-26032ffc0d07',
+    'photo-1554224155-8d04cb21cd6c',
+    'photo-1460925895917-afdab827c52f',
+    'photo-1551288049-bebda4e38f71',
+  ],
+  'Umum': [
+    'photo-1436450412740-6b988f486c6b',
+    'photo-1481627834876-b7833e8f5570',
+    'photo-1524995997946-a1c2e315a42f',
+    'photo-1560179707-f14e90ef3623',
+    'photo-1444653614773-995cb1ef9efa',
+    'photo-1590283603385-17ffb3a7f29f',
+  ],
 };
+
+function pickUniqueImageUrl(category, existing) {
+  const usedUrls = new Set(existing.map((a) => a.imageUrl).filter(Boolean));
+  const categoryPool = (COVER_POOL_BY_CATEGORY[category] || []).map(unsplashUrl);
+  const allPool = Object.values(COVER_POOL_BY_CATEGORY).flat().map(unsplashUrl);
+
+  const unusedInCategory = categoryPool.filter((u) => !usedUrls.has(u));
+  if (unusedInCategory.length > 0) {
+    return unusedInCategory[0];
+  }
+
+  const unusedAny = allPool.filter((u) => !usedUrls.has(u));
+  if (unusedAny.length > 0) {
+    return unusedAny[0];
+  }
+
+  // Jika semua 46 foto sudah terpakai, pilih yang paling lama tidak dipakai
+  const lastUsedIdx = new Map();
+  existing.forEach((row, idx) => {
+    if (row.imageUrl && !lastUsedIdx.has(row.imageUrl)) {
+      lastUsedIdx.set(row.imageUrl, idx);
+    }
+  });
+  const candidatePool = categoryPool.length > 0 ? categoryPool : allPool;
+  return [...candidatePool].sort(
+    (a, b) => (lastUsedIdx.get(b) ?? Infinity) - (lastUsedIdx.get(a) ?? Infinity)
+  )[0];
+}
 
 const FALLBACK_TOPICS = {
   'Pidana': 'Hak tersangka dan asas praduga tak bersalah dalam pemeriksaan pidana di Indonesia',
@@ -280,7 +366,7 @@ function parseJsonResponse(rawText) {
 async function fetchExistingArticles() {
   const { data, error } = await supabase
     .from('articles')
-    .select('id, slug, title, category, publishedAt, created_at')
+    .select('id, slug, title, category, imageUrl, publishedAt, created_at')
     .order('created_at', { ascending: false })
     .limit(100);
 
@@ -520,7 +606,7 @@ async function main() {
     authorName: 'Tim Redaksi Halopengacara.id',
     authorImageUrl: '/logo-mark.png',
     category,
-    imageUrl: COVER_BY_CATEGORY[category] || COVER_BY_CATEGORY['Umum'],
+    imageUrl: pickUniqueImageUrl(category, existing),
     publishedAt: todayWIB(),
     readTime: draft.readTime,
     status: 'PUBLISHED',
