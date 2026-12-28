@@ -16,6 +16,7 @@ import ServiceDetail from './components/ServiceDetail';
 import ArticlesList from './components/ArticlesList';
 import ArticleDetail from './components/ArticleDetail';
 import PublishArticle from './components/PublishArticle';
+import SeoArticleStudio from './components/SeoArticleStudio';
 import ConsultationList from './components/ConsultationList';
 import ConsultationRoom from './components/ConsultationRoom';
 import ConsultationSimulator from './components/ConsultationSimulator';
@@ -39,7 +40,7 @@ type Page =
   | 'services' | 'service-detail' | 'lawyer-detail' | 'articles' | 'article-detail'
   | 'publish-article' | 'consultation-list' | 'consultation-room' | 'simulation'
   | 'about' | 'contact' | 'terms' | 'privacy' | 'lawyer-portal' | 'register-client'
-  | 'glossary';
+  | 'glossary' | 'seo-article-studio';
 
 type SortOption = 'default' | 'rating-desc';
 
@@ -241,6 +242,20 @@ const App: React.FC = () => {
     }
   };
 
+  const handlePublishArticle = async (article: Article) => {
+    setArticles(prev => [article, ...prev]);
+    localStorage.setItem('hp_articles', JSON.stringify([article, ...articles]));
+    if (supabase) {
+      try {
+        await supabase.from('articles').insert([article]);
+      } catch (e) {
+        console.warn('Supabase insert article gagal, tersimpan lokal:', e);
+      }
+    }
+    setSelectedArticle(article);
+    setCurrentPage('article-detail');
+  };
+
   const handleUpdateRegistration = async (id: string, status: LawyerRegistration['status']) => {
     console.log(`[Admin] Updating registration ${id} to ${status}`);
 
@@ -401,6 +416,7 @@ const App: React.FC = () => {
         searchCriteria={searchCriteria}
         handleSearch={handleSearch}
         addBooking={addBooking}
+        handlePublishArticle={handlePublishArticle}
         handleUpdateRegistration={handleUpdateRegistration}
         handleClientRegister={handleClientRegister}
         handleUpdateClient={handleUpdateClient}
@@ -436,6 +452,7 @@ interface AppContentProps {
   searchCriteria: any;
   handleSearch: (term: string, location: string, spec: string) => void;
   addBooking: (b: Booking) => void;
+  handlePublishArticle: (article: Article) => void;
   handleUpdateRegistration: (id: string, s: any) => void;
   handleClientRegister: (d: any) => void;
   handleUpdateClient: (id: string, s: any) => void;
@@ -447,7 +464,7 @@ const AppContent: React.FC<AppContentProps> = ({
   currentPage, setCurrentPage, prevPage, handleNavigate, lawyers, bookings, articles, registrations, clients, user, setUser,
   selectedLawyer, setSelectedLawyer, selectedService, setSelectedService, selectedArticle, setSelectedArticle,
   activeConsultation, setActiveConsultation, isChatOpen, setIsChatOpen, searchCriteria, handleSearch,
-  addBooking, handleUpdateRegistration, handleClientRegister, handleUpdateClient, handleLoginSuccess, handleLogout
+  addBooking, handlePublishArticle, handleUpdateRegistration, handleClientRegister, handleUpdateClient, handleLoginSuccess, handleLogout
 }) => {
   console.log('AppContent rendering, current page:', currentPage);
   const { t } = useLanguage();
@@ -511,13 +528,16 @@ const AppContent: React.FC<AppContentProps> = ({
         return selectedService && <ServiceDetail service={selectedService} onBack={() => setCurrentPage('services')} />;
 
       case 'articles':
-        return <ArticlesList articles={articles} initialCategory={articleCategory} onArticleClick={(a) => { setSelectedArticle(a); setCurrentPage('article-detail'); }} onPublishClick={() => setCurrentPage('publish-article')} />;
+        return <ArticlesList articles={articles} initialCategory={articleCategory} onArticleClick={(a) => { setSelectedArticle(a); setCurrentPage('article-detail'); }} onPublishClick={() => setCurrentPage('publish-article')} onOpenStudio={() => setCurrentPage('seo-article-studio')} />;
 
       case 'article-detail':
         return selectedArticle && <ArticleDetail article={selectedArticle} onBack={() => setCurrentPage('articles')} />;
 
       case 'publish-article':
         return <PublishArticle onBack={() => setCurrentPage('articles')} onSuccess={() => setCurrentPage('articles')} />;
+
+      case 'seo-article-studio':
+        return <SeoArticleStudio onBack={() => setCurrentPage('articles')} onPublish={handlePublishArticle} />;
 
       case 'simulation':
         return <ConsultationSimulator

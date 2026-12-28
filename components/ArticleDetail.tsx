@@ -1,6 +1,6 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { Article } from '../types';
-import { ArrowLeft, Clock, Calendar, Bookmark, Facebook, Twitter, Linkedin, BookOpen } from 'lucide-react';
+import { ArrowLeft, Clock, Calendar, Bookmark, Facebook, Twitter, Linkedin, BookOpen, ExternalLink, Scale, AlertTriangle } from 'lucide-react';
 import LegalDisclaimer from './LegalDisclaimer';
 
 interface ArticleDetailProps {
@@ -9,6 +9,19 @@ interface ArticleDetailProps {
 }
 
 const ArticleDetail: React.FC<ArticleDetailProps> = ({ article, onBack }) => {
+  // SEO: perbarui judul & meta description halaman sesuai artikel yang dibuka.
+  useEffect(() => {
+    const prevTitle = document.title;
+    document.title = `${article.title} | Halopengacara.id`;
+    const meta = document.querySelector('meta[name="description"]');
+    const prevDesc = meta?.getAttribute('content') || '';
+    if (meta) meta.setAttribute('content', article.excerpt);
+    return () => {
+      document.title = prevTitle;
+      if (meta) meta.setAttribute('content', prevDesc);
+    };
+  }, [article]);
+
   return (
     <div className="min-h-screen bg-ivory-50">
       {/* Header */}
@@ -71,6 +84,46 @@ const ArticleDetail: React.FC<ArticleDetailProps> = ({ article, onBack }) => {
               Kesimpulannya, persiapan yang matang adalah kunci keberhasilan. Jangan menunggu hingga masalah menjadi rumit.
             </p>
           </div>
+
+          {/* Sumber rujukan */}
+          {article.sources && article.sources.length > 0 && (
+            <section className="mt-12 rounded-2xl border border-navy-950/[0.08] bg-white p-6 sm:p-8">
+              <div className="flex items-center gap-2 kicker text-gold-700 mb-4">
+                <Scale size={13} /> Sumber &amp; Dasar Hukum ({article.sources.length})
+              </div>
+              <ol className="space-y-3">
+                {article.sources.map((src, i) => (
+                  <li key={i} className="flex items-start gap-3">
+                    <span className="mt-0.5 w-6 h-6 rounded-full bg-navy-950 text-gold-400 flex items-center justify-center text-[11px] font-semibold shrink-0">
+                      {i + 1}
+                    </span>
+                    <div className="flex-1">
+                      <p className="text-[14px] text-navy-900 font-medium leading-snug">
+                        {src.regulation ? `${src.regulation} — ${src.title}` : src.title}
+                      </p>
+                      {src.note && <p className="text-[12.5px] text-slate-500 mt-0.5 leading-relaxed">{src.note}</p>}
+                      {src.url && (
+                        <a
+                          href={src.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 text-[11px] font-semibold text-gold-700 hover:text-navy-950 mt-1 transition-colors"
+                        >
+                          {src.url.replace(/^https?:\/\//, '').slice(0, 50)} <ExternalLink size={11} />
+                        </a>
+                      )}
+                    </div>
+                  </li>
+                ))}
+              </ol>
+              {article.sourcesUnverified && (
+                <p className="mt-5 flex items-start gap-2 text-[12px] text-amber-700 bg-amber-50 border border-amber-200 rounded-xl px-4 py-3 leading-relaxed">
+                  <AlertTriangle size={14} className="shrink-0 mt-0.5" />
+                  Sebagian tautan sumber belum diverifikasi otomatis. Periksa kembali teks resmi peraturan di peraturan.go.id atau JDIH sebelum mengutip.
+                </p>
+              )}
+            </section>
+          )}
 
           {/* Disclaimer & Sumber */}
           <LegalDisclaimer variant="full" className="mt-12" />

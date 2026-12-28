@@ -1,6 +1,6 @@
 
 import { GoogleGenAI, Type, Modality } from "@google/genai";
-import { Lawyer } from "../types";
+import { Lawyer, ArticleSource } from "../types";
 
 export type AILanguage = 'id' | 'en' | 'zh';
 
@@ -352,6 +352,136 @@ export const generateArticleDraft = async (title: string) => {
     }
   });
   return JSON.parse(response.text || '{}');
+};
+
+export interface SeoArticleDraft {
+  title: string;
+  slug: string;
+  category: string;
+  excerpt: string;
+  content: string;
+  keywords: string[];
+  readTime: string;
+  sources: ArticleSource[];
+  grounded: boolean;
+}
+
+/** Slug URL yang aman (lowercase, tanda hubung). */
+export const slugify = (text: string): string =>
+  text
+    .toLowerCase()
+    .normalize('NFKD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9\s-]/g, '')
+    .trim()
+    .replace(/[\s-]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .slice(0, 80);
+
+const SEO_ARTICLE_SCHEMA = {
+  type: Type.OBJECT,
+  properties: {
+    title: { type: Type.STRING, description: "Judul SEO 50-70 karakter, mengandung kata kunci utama" },
+    slug: { type: Type.STRING, description: "slug URL lowercase dengan tanda hubung" },
+    excerpt: { type: Type.STRING, description: "Meta description 140-160 karakter yang memuat kata kunci" },
+    content: { type: Type.STRING, description: "Isi artikel dalam Markdown (H2/H3, daftar, FAQ)" },
+    keywords: { type: Type.ARRAY, items: { type: Type.STRING }, description: "5-8 kata kunci SEO" },
+    readTime: { type: Type.STRING, description: "Estimasi waktu baca, mis. '6 Menit'" },
+    sources: {
+      type: Type.ARRAY,
+      description: "3-6 sumber rujukan resmi Indonesia",
+      items: {
+        type: Type.OBJECT,
+        properties: {
+          title: { type: Type.STRING, description: "Nama lengkap peraturan/putusan/sumber, mis. UU No. 13 Tahun 2003 tentang Ketenagakerjaan" },
+          regulation: { type: Type.STRING, description: "Nomor/jenis peraturan singkat, mis. UU 13/2003" },
+          url: { type: Type.STRING, description: "URL resmi (peraturan.go.id, JDIH, dll) atau string kosong" },
+          note: { type: Type.STRING, description: "Pasal/bagian yang dirujuk atau catatan singkat" }
+        },
+        required: ["title", "regulation", "url", "note"]
+      }
+    }
+  },
+  required: ["title", "slug", "excerpt", "content", "keywords", "readTime", "sources"]
+};
+
+/**
+ * Generate draf artikel hukum SEO-friendly yang berbobot:
+ * - hanya merujuk peraturan/putusan Indonesia yang benar-benar ada,
+ * - menyertakan daftar sumber,
+ * - memuat disclaimer "bukan nasihat hukum".
+ * Bila Google Search grounding tidak tersedia, hasil ditandai grounded=false
+ * agar UI dapat mengingatkan editor untuk memverifikasi sumber.
+ */
+export const generateSeoArticle = async (
+  topic: string,
+  category: string,
+  language: AILanguage = 'id'
+): Promise<SeoArticleDraft> => {
+  if (!ai) throw new AIUnavailableError("Fitur AI belum dikonfigurasi.", "NO_KEY");
+
+  const langName = LANGUAGE_NAME[language];
+  const prompt = `Kamu adalah editor hukum senior untuk Halopengacara.id, pusat literasi hukum Indonesia.
+
+TUGAS: Susun satu artikel edukasi hukum Indonesia yang berbobot, akurat, dan dioptimalkan untuk SEO (search engine optimization), tentang topik: "${topic}". Kategori: "${category}".
+
+ATURAN AKURASI (WAJIB):
+- Hanya rujuk peraturan perundang-undangan, putusan pengadilan, atau sumber resmi Indonesia yang benar-benar ada (contoh: UU, PP, Perpres, Permen, Putusan MA/MK, situs peraturan.go.id / JDIH).
+- JANGAN mengarang nomor undang-undang, nomor pasal, nomor putusan, atau tautan. Bila tidak yakin nomor/pasalnya, sebut nama peraturannya secara umum tanpa mengarang nomor, atau hilangkan.
+- JANGAN menyajikan berita bohong, desas-desus, opini sepihak, atau klaim tanpa dasar. Setiap klaim normatif harus bisa ditelusuri ke peraturan/sumber yang dicantumkan.
+- Bila suatu hal tidak pasti atau bisa berubah, tulis secara hati-hati dan sarankan pembaca memeriksa teks resmi.
+
+STRUKTUR KONTEN (Markdown):
+- Minimal 800 kata.
+- Judul (title) 50-70 karakter, memuat kata kunci utama.
+- Pembuka 2-3 paragraf yang langsung menjawab kebutuhan pembaca.
+- Bagian H2/H3 jelas: latar/dasar hukum, penjelasan pokok, hak & kewajiban, langkah praktis, hal yang perlu dihindari, dan FAQ (3-4 pertanyaan) di akhir.
+- Gunakan daftar berpoin bila membantu keterbacaan; sebutkan dasar hukum (UU/pasal) secara akurat di dalam teks.
+- Tutup dengan paragraf: informasi ini bersifat edukasi dan BUKAN nasihat hukum; konsultasikan kasus konkret Anda dengan advokat berlisensi.
+- Jangan memakai HTML; gunakan Markdown murni (##, ###, - , **tebal**).
+
+SEO:
+- excerpt = meta description 140-160 karakter, memuat kata kunci utama, bernada informatif.
+- keywords = 5-8 frasa kunci relevan (bahasa Indonesia).
+- slug = huruf kecil, tanda hubung, tanpa stopword yang tidak perlu.
+- readTime diperkirakan dari panjang konten.
+- Seluruh teks harus dalam ${langName}${language === 'id' ? '' : ' (pertahankan nama peraturan dalam Bahasa Indonesia)'}.
+
+SUMBER:
+- Sertakan 3-6 sumber di field "sources": nama lengkap peraturan/putusan, kode singkat (mis. UU 13/2003), URL resmi bila pasti (peraturan.go.id / JDIH; kosongkan bila tidak yakin), dan catatan pasal/bagian yang dirujuk.`;
+
+  const response = await generateWithSearch({
+    contents: prompt,
+  }, {
+    responseMimeType: "application/json",
+    responseSchema: SEO_ARTICLE_SCHEMA,
+  });
+
+  const parsed = JSON.parse(response.text || '{}');
+  const grounded = wasGrounded.value && (response.candidates?.[0]?.groundingMetadata?.groundingChunks?.length ?? 0) > 0;
+
+  const sources: ArticleSource[] = Array.isArray(parsed.sources)
+    ? parsed.sources
+        .filter((x: any) => x && (x.title || x.regulation))
+        .map((x: any) => ({
+          title: String(x.title || x.regulation || ''),
+          regulation: x.regulation ? String(x.regulation) : undefined,
+          url: x.url ? String(x.url) : undefined,
+          note: x.note ? String(x.note) : undefined,
+        }))
+    : [];
+
+  return {
+    title: String(parsed.title || topic),
+    slug: slugify(String(parsed.slug || parsed.title || topic)),
+    category: String(parsed.category || category),
+    excerpt: String(parsed.excerpt || ''),
+    content: String(parsed.content || ''),
+    keywords: Array.isArray(parsed.keywords) ? parsed.keywords.map(String).slice(0, 10) : [],
+    readTime: String(parsed.readTime || '5 Menit'),
+    sources,
+    grounded,
+  };
 };
 
 export const generateLawyerSummary = async (lawyer: Lawyer, criteria?: { term: string, location: string, spec: string }) => {

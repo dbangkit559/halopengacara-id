@@ -52,8 +52,18 @@ export interface Lawyer extends User {
 }
 
 // Added Article interface
+/** Sumber rujukan resmi yang dicantumkan dalam artikel (undang-undang, putusan, dsb.). */
+export interface ArticleSource {
+  title: string;
+  url?: string;
+  /** Nama peraturan/putusan, misal "UU No. 13 Tahun 2003". */
+  regulation?: string;
+  note?: string;
+}
+
 export interface Article {
   id: string;
+  slug?: string;
   title: string;
   excerpt: string;
   content: string;
@@ -66,6 +76,14 @@ export interface Article {
   publishedAt: string;
   readTime: string;
   status: 'DRAFT' | 'PUBLISHED' | 'REJECTED';
+  /** Kata kunci SEO (meta keywords). */
+  keywords?: string[];
+  /** Sumber rujukan resmi yang diverifikasi oleh penulis/editor. */
+  sources?: ArticleSource[];
+  /** true bila dibuat dengan AI dan sudah diverifikasi editor. */
+  aiAssisted?: boolean;
+  /** true bila AI tidak dapat memverifikasi sumber secara online. */
+  sourcesUnverified?: boolean;
 }
 
 // Added LawyerRegistration interface

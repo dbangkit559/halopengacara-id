@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Article, Specialization } from '../types';
-import { Search, BookOpen, Clock, ArrowRight, X } from 'lucide-react';
+import { Search, BookOpen, Clock, ArrowRight, X, Sparkles } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
 import LegalDisclaimer from './LegalDisclaimer';
 
@@ -8,10 +8,11 @@ interface ArticlesListProps {
     articles: Article[];
     onArticleClick: (article: Article) => void;
     onPublishClick: () => void;
+    onOpenStudio?: () => void;
     initialCategory?: string;
 }
 
-const ArticlesList: React.FC<ArticlesListProps> = ({ articles, onArticleClick, onPublishClick, initialCategory }) => {
+const ArticlesList: React.FC<ArticlesListProps> = ({ articles, onArticleClick, onPublishClick, onOpenStudio, initialCategory }) => {
     const { t } = useLanguage();
     const [filter, setFilter] = useState<string>(initialCategory || 'All');
     const [searchTerm, setSearchTerm] = useState('');
@@ -39,6 +40,14 @@ const ArticlesList: React.FC<ArticlesListProps> = ({ articles, onArticleClick, o
                             <h1 className="serif-display text-3xl sm:text-4xl md:text-5xl text-ivory-50 mb-4 leading-[1.1]">{t('blog.title')}</h1>
                             <p className="text-ivory-200/70 text-base sm:text-lg max-w-2xl leading-relaxed">{t('blog.subtitle')}</p>
                         </div>
+                        {onOpenStudio && (
+                            <button
+                                onClick={onOpenStudio}
+                                className="btn btn-gold rounded-full shrink-0 w-full md:w-auto"
+                            >
+                                <Sparkles size={14} /> {t('nav.studioArtikel')}
+                            </button>
+                        )}
                     </div>
                 </div>
             </header>
