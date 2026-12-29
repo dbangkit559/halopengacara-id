@@ -92,4 +92,109 @@ export const YURISPRUDENSI_ENTRIES: YurisprudensiEntry[] = [
       'Seseorang yang ditetapkan sebagai tersangka berhak menguji keabsahan penetapan tersebut di pengadilan melalui mekanisme praperadilan.',
     officialUrl: 'https://www.mkri.id/',
   },
+  {
+    id: 'mk-12-2003',
+    court: 'Mahkamah Konstitusi',
+    number: 'Putusan MK No. 012/PUU-I/2003',
+    year: '2004',
+    category: 'Ketenagakerjaan',
+    title: 'Larangan PHK karena Alasan Pekerja Menikah atau Hubungan Keluarga',
+    summary:
+      'Pengujian Pasal 158 dan ketentuan terkait PHK dalam UU No. 13 Tahun 2003 tentang Ketenagakerjaan.',
+    holding:
+      'MK membatalkan ketentuan yang memperbolehkan pengusaha mem-PHK pekerja dengan alasan kesalahan berat tanpa adanya putusan pidana pengadilan yang telah berkekuatan hukum tetap (inkracht).',
+    kaidahHukum:
+      'Pengusaha tidak boleh mem-PHK sepihak atas tuduhan tindak pidana/kesalahan berat sebelum ada putusan pengadilan pidana yang inkracht.',
+    officialUrl: 'https://www.mkri.id/',
+  },
+  {
+    id: 'mk-13-2017',
+    court: 'Mahkamah Konstitusi',
+    number: 'Putusan MK No. 13/PUU-XV/2017',
+    year: '2017',
+    category: 'Ketenagakerjaan',
+    title: 'Kebebasan Menikah dengan Teman Sekantor',
+    summary:
+      'Pengujian Pasal 153 ayat (1) huruf f UU Ketenagakerjaan yang sebelumnya membuka celah larangan pernikahan antarpegawai dalam satu perusahaan.',
+    holding:
+      'MK menghapus frasa yang mengizinkan perusahaan melarang pernikahan antarpekerja dalam satu perusahaan melalui Perjanjian Kerja, PP, atau PKB.',
+    kaidahHukum:
+      'Perusahaan dilarang mem-PHK pekerja hanya karena mempunyai pertalian darah atau ikatan perkawinan dengan pekerja lainnya di perusahaan yang sama.',
+    officialUrl: 'https://www.mkri.id/',
+  },
+  {
+    id: 'mk-20-2016',
+    court: 'Mahkamah Konstitusi',
+    number: 'Putusan MK No. 20/PUU-XIV/2016',
+    year: '2016',
+    category: 'Pidana',
+    title: 'Syarat Sahnya Rekaman Elektronik sebagai Alat Bukti',
+    summary:
+      'Pengujian pasal-pasal terkait informasi dan dokumen elektronik dalam UU ITE dan UU Tipikor mengenai penyadapan atau perekaman.',
+    holding:
+      'MK menegaskan bahwa informasi atau dokumen elektronik yang diperoleh melalui penyadapan/perekaman baru sah sebagai alat bukti apabila dilakukan oleh penegak hukum dalam rangka penegakan hukum yang sah.',
+    kaidahHukum:
+      'Rekaman elektronik yang diperoleh secara ilegal atau tanpa kewenangan hukum yang sah tidak dapat serta-merta dijadikan alat bukti pidana.',
+    officialUrl: 'https://www.mkri.id/',
+  },
+  {
+    id: 'mk-18-2019',
+    court: 'Mahkamah Konstitusi',
+    number: 'Putusan MK No. 18/PUU-XVII/2019',
+    year: '2020',
+    category: 'Perdata',
+    title: 'Syarat Eksekusi Jaminan Fidusia oleh Kreditur',
+    summary:
+      'Pengujian Pasal 15 ayat (2) dan (3) UU No. 42 Tahun 1999 tentang Jaminan Fidusia terkait penarikan paksa kendaraan oleh perusahaan pembiayaan.',
+    holding:
+      'MK menyatakan kreditur tidak boleh mengeksekusi objek jaminan fidusia secara sepihak apabila debitur tidak mengakui cidera janji (wanprestasi) dan tidak menyerahkan objek secara sukarela; dalam hal demikian, eksekusi harus melalui mekanisme pengadilan.',
+    kaidahHukum:
+      'Penarikan paksa objek jaminan fidusia tanpa kesepakatan sukarela atau putusan pengadilan tidak dibenarkan secara hukum.',
+    officialUrl: 'https://www.mkri.id/',
+  },
+  {
+    id: 'mk-65-2010',
+    court: 'Mahkamah Konstitusi',
+    number: 'Putusan MK No. 65/PUU-VIII/2010',
+    year: '2011',
+    category: 'Pidana',
+    title: 'Perluasan Makna Saksi dalam Perkara Pidana',
+    summary:
+      'Pengujian Pasal 1 angka 26 dan 27 serta Pasal 116 ayat (3) dan (4) KUHAP mengenai definisi saksi.',
+    holding:
+      'MK memperluas pengertian saksi sehingga tidak hanya orang yang mendengar, melihat, dan mengalami sendiri peristiwa pidana, tetapi juga orang yang dapat memberikan keterangan yang relevan dengan perkara pidana meskipun tidak mengalami langsung.',
+    kaidahHukum:
+      'Saksi yang meringankan (a de charge) tidak wajib mengalami langsung kejadian sepanjang keterangannya relevan untuk mengungkap kebenaran materiel.',
+    officialUrl: 'https://www.mkri.id/',
+  },
+  {
+    id: 'mk-22-2017',
+    court: 'Mahkamah Konstitusi',
+    number: 'Putusan MK No. 22/PUU-XV/2017',
+    year: '2018',
+    category: 'Hukum Keluarga',
+    title: 'Penyetaraan Batas Usia Minimal Perkawinan',
+    summary:
+      'Pengujian batas usia minimal menikah bagi perempuan dalam Pasal 7 ayat (1) UU No. 1 Tahun 1974 tentang Perkawinan.',
+    holding:
+      'MK menyatakan pembedaan batas usia minimal kawin antara laki-laki (19 tahun) dan perempuan (16 tahun) bersifat diskriminatif dan memerintahkan pembentuk undang-undang merevisinya.',
+    kaidahHukum:
+      'Menjadi dasar lahirnya UU No. 16 Tahun 2019 yang menyamakan batas usia minimal perkawinan menjadi 19 tahun bagi laki-laki maupun perempuan.',
+    officialUrl: 'https://www.mkri.id/',
+  },
+  {
+    id: 'mk-91-2020',
+    court: 'Mahkamah Konstitusi',
+    number: 'Putusan MK No. 91/PUU-XVIII/2020',
+    year: '2021',
+    category: 'Tata Negara',
+    title: 'Syarat Partisipasi Publik Bermakna dalam Pembentukan UU',
+    summary:
+      'Uji formil UU No. 11 Tahun 2020 tentang Cipta Kerja mengenai prosedur dan asas pembentukan peraturan perundang-undangan.',
+    holding:
+      'MK menyatakan pembentukan undang-undang wajib memenuhi prinsip meaningful participation (hak didengar, dipertimbangkan, dan dijelaskan pendapatnya) serta metode omnibus harus memiliki pedoman jelas dalam UU PPP.',
+    kaidahHukum:
+      'Pembentukan undang-undang wajib melibatkan partisipasi publik secara bermakna agar memenuhi asas keterbukaan dan keabsahan formil.',
+    officialUrl: 'https://www.mkri.id/',
+  },
 ];
