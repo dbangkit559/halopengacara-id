@@ -831,3 +831,79 @@ export async function decodeAudioData(data: Uint8Array, ctx: AudioContext, sampl
   }
   return buffer;
 }
+
+/**
+ * AI Penyederhana Bahasa Hukum ("Terjemahkan ke Bahasa Awam").
+ */
+export async function simplifyLegalText(rawText: string, language: AILanguage = 'id'): Promise<string> {
+  if (!apiKey) throw new Error('VITE_GEMINI_API_KEY belum diset.');
+  const prompt = `${LANGUAGE_INSTRUCTION[language]}
+Anda adalah Asisten Halopengacara, editor edukasi hukum Indonesia.
+Tugas Anda: ubah teks hukum yang rumit di bawah ini menjadi bahasa sehari-hari yang mudah dipahami masyarakat awam.
+
+Struktur jawaban (gunakan Markdown rapi):
+### 1. Inti dalam Bahasa Sederhana
+(jelaskan maksud teks dalam 2–4 kalimat sederhana)
+
+### 2. Apa Artinya Bagi Anda?
+(3–4 poin praktis hak, kewajiban, atau risiko yang perlu diperhatikan)
+
+### 3. Istilah Sulit yang Dijelaskan
+(daftar singkat jika ada istilah hukum khusus)
+
+Aturan wajib:
+- Jangan mengarang nomor pasal yang tidak ada di teks.
+- Tambahkan pengingat singkat di akhir bahwa ini adalah edukasi umum, bukan nasihat hukum resmi.
+
+Teks hukum yang ingin disederhanakan:
+"""
+${rawText}
+"""`;
+
+  const response = await ai.models.generateContent({
+    model: 'gemini-3.5-flash-lite',
+    contents: prompt,
+  });
+  return response.text || 'Tidak ada hasil yang dapat ditampilkan.';
+}
+
+/**
+ * AI Penyusun Kronologi Perkara.
+ */
+export async function buildCaseChronology(rawStory: string, language: AILanguage = 'id'): Promise<string> {
+  if (!apiKey) throw new Error('VITE_GEMINI_API_KEY belum diset.');
+  const prompt = `${LANGUAGE_INSTRUCTION[language]}
+Anda adalah Asisten Halopengacara, asisten literasi hukum Indonesia.
+Tugas Anda: rapikan cerita bebas dari pengguna di bawah ini menjadi **Kronologi Perkara** yang runtut, jelas, dan siap dipakai sebagai catatan awal saat berkonsultasi dengan advokat, kepolisian, atau Disnaker.
+
+Struktur jawaban (gunakan Markdown rapi):
+### 1. Ringkasan Singkat Perkara
+(2 kalimat objektif)
+
+### 2. Pihak yang Terkait
+(daftar pihak yang disebutkan dalam cerita; gunakan inisial jika perlu)
+
+### 3. Kronologi Peristiwa (Berurutan)
+(buat daftar berurutan berdasarkan tanggal/waktu; jika tanggal tidak disebut, tulis "[Tanggal belum disebutkan]")
+
+### 4. Bukti yang Perlu Disiapkan
+(daftar bukti relevan yang disebutkan atau umum dibutuhkan untuk perkara serupa)
+
+### 5. Hal yang Masih Perlu Dilengkapi
+(pertanyaan singkat untuk melengkapi fakta yang kurang)
+
+Aturan wajib:
+- Jangan mengarang fakta atau tanggal yang tidak ada di cerita pengguna.
+- Akhiri dengan pengingat singkat bahwa ini adalah draf edukatif, bukan nasihat hukum resmi.
+
+Cerita pengguna:
+"""
+${rawStory}
+"""`;
+
+  const response = await ai.models.generateContent({
+    model: 'gemini-3.5-flash-lite',
+    contents: prompt,
+  });
+  return response.text || 'Tidak ada hasil yang dapat ditampilkan.';
+}

@@ -75,6 +75,7 @@ const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
               <h4 className="kicker text-gold-400 mb-5">Alat</h4>
               <ul className="space-y-3 text-[13px] text-ivory-200/80">
                 <li><button onClick={() => onNavigate('calculator')} className="hover:text-gold-300 transition-colors text-left">{t('nav.kalkulatorHukum')}</button></li>
+                <li><button onClick={() => onNavigate('ai-tools')} className="hover:text-gold-300 transition-colors text-left">Bahasa Awam &amp; Kronologi</button></li>
                 <li><button onClick={() => onNavigate('ai-hub')} className="hover:text-gold-300 transition-colors text-left">{t('nav.aiLegalHub')}</button></li>
                 <li><button onClick={() => onNavigate('simulation')} className="hover:text-gold-300 transition-colors text-left">{t('nav.simulasiKasus')}</button></li>
                 {LAWYER_MARKETPLACE_ENABLED && (

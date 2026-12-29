@@ -118,6 +118,7 @@ const Navbar: React.FC<NavbarProps> = ({ onNavigate, pendingBookings = 0, user, 
 
   const toolItems = [
     { id: 'calculator', label: t('nav.kalkulatorHukum'), desc: t('nav.kalkulatorHukumDesc'), icon: <Calculator size={16} /> },
+    { id: 'ai-tools', label: 'Bahasa Awam & Kronologi', desc: 'Sederhanakan teks hukum & susun kronologi perkara dengan AI', icon: <FileText size={16} /> },
     { id: 'ai-hub', label: t('nav.aiLegalHub'), desc: t('nav.aiLegalHubDesc'), icon: <Sparkles size={16} /> },
     { id: 'simulation', label: t('nav.simulasiKasus'), desc: t('nav.simulasiKasusDesc'), icon: <Sparkle size={16} /> },
   ];

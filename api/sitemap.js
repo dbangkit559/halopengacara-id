@@ -48,6 +48,7 @@ export default async function handler(req, res) {
     { loc: `${baseUrl}/panduan`, lastmod: today, changefreq: 'weekly', priority: '0.9' },
     { loc: `${baseUrl}/contoh-surat`, lastmod: today, changefreq: 'weekly', priority: '0.9' },
     { loc: `${baseUrl}/ai-hub`, lastmod: today, changefreq: 'weekly', priority: '0.8' },
+    { loc: `${baseUrl}/ai-tools`, lastmod: today, changefreq: 'weekly', priority: '0.8' },
     { loc: `${baseUrl}/simulasi`, lastmod: today, changefreq: 'weekly', priority: '0.8' },
     { loc: `${baseUrl}/tentang-kami`, lastmod: today, changefreq: 'monthly', priority: '0.6' },
     { loc: `${baseUrl}/kontak`, lastmod: today, changefreq: 'monthly', priority: '0.6' },
