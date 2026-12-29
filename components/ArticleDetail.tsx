@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { Article } from '../types';
 import { ArrowLeft, Clock, Calendar, Bookmark, Check, Facebook, Twitter, Linkedin, BookOpen, ExternalLink, Scale, AlertTriangle, ShieldCheck, Sparkles } from 'lucide-react';
 import LegalDisclaimer from './LegalDisclaimer';
+import BookmarkButton from './BookmarkButton';
 import Markdown from './Markdown';
 import FeedbackModal from './FeedbackModal';
 
@@ -153,6 +154,15 @@ const ArticleDetail: React.FC<ArticleDetailProps> = ({ article, onBack }) => {
             <span className="flex items-center gap-1.5"><Calendar size={13} /> {article.publishedAt}</span>
             <span className="hidden sm:inline text-ivory-50/20">•</span>
             <span className="flex items-center gap-1.5"><Clock size={13} /> {article.readTime} baca</span>
+            <BookmarkButton
+              id={`artikel-${article.slug || article.id}`}
+              type="artikel"
+              title={article.title}
+              subtitle={article.category}
+              url={shareUrl}
+              tone="dark"
+              className="ml-auto"
+            />
           </div>
         </div>
       </header>
