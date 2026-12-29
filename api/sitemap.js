@@ -39,6 +39,7 @@ export default async function handler(req, res) {
     { loc: `${baseUrl}/kalkulator-hukum`, lastmod: today, changefreq: 'weekly', priority: '0.9' },
     { loc: `${baseUrl}/ruang-tanya`, lastmod: today, changefreq: 'weekly', priority: '0.9' },
     { loc: `${baseUrl}/regulasi`, lastmod: today, changefreq: 'weekly', priority: '0.9' },
+    { loc: `${baseUrl}/linimasa`, lastmod: today, changefreq: 'monthly', priority: '0.8' },
     { loc: `${baseUrl}/kuis`, lastmod: today, changefreq: 'weekly', priority: '0.8' },
     { loc: `${baseUrl}/panduan`, lastmod: today, changefreq: 'weekly', priority: '0.9' },
     { loc: `${baseUrl}/contoh-surat`, lastmod: today, changefreq: 'weekly', priority: '0.9' },

@@ -33,6 +33,7 @@ import LegalArticleLookupPage from './components/LegalArticleLookupPage';
 import LegalCalculatorPage from './components/LegalCalculatorPage';
 import KlinikHukumPage from './components/KlinikHukumPage';
 import RegulasiBriefPage from './components/RegulasiBriefPage';
+import LegalTimelinePage from './components/LegalTimelinePage';
 import LegalQuizPage from './components/LegalQuizPage';
 import CategoryHubPage from './components/CategoryHubPage';
 import GlobalSearchModal from './components/GlobalSearchModal';
@@ -48,7 +49,7 @@ type Page =
   | 'services' | 'service-detail' | 'lawyer-detail' | 'articles' | 'article-detail'
   | 'publish-article' | 'consultation-list' | 'consultation-room' | 'simulation'
   | 'about' | 'contact' | 'terms' | 'privacy' | 'lawyer-portal' | 'register-client'
-  | 'glossary' | 'guides' | 'templates' | 'pasal' | 'calculator' | 'ruang-tanya' | 'regulasi' | 'quiz' | 'category-hub';
+  | 'glossary' | 'guides' | 'templates' | 'pasal' | 'calculator' | 'ruang-tanya' | 'regulasi' | 'linimasa' | 'quiz' | 'category-hub';
 
 type SortOption = 'default' | 'rating-desc';
 
@@ -61,6 +62,7 @@ const PAGE_TO_PATH: Partial<Record<Page, string>> = {
   calculator: '/kalkulator-hukum',
   'ruang-tanya': '/ruang-tanya',
   regulasi: '/regulasi',
+  linimasa: '/linimasa',
   quiz: '/kuis',
   guides: '/panduan',
   templates: '/contoh-surat',
@@ -96,7 +98,7 @@ const App: React.FC = () => {
     const params = new URLSearchParams(window.location.search);
     const pageParam = params.get('halaman');
     const validPages: Page[] = [
-      'home', 'articles', 'glossary', 'pasal', 'calculator', 'ruang-tanya', 'regulasi', 'quiz', 'guides',
+      'home', 'articles', 'glossary', 'pasal', 'calculator', 'ruang-tanya', 'regulasi', 'linimasa', 'quiz', 'guides',
       'templates', 'category-hub', 'ai-hub', 'simulation', 'about', 'contact', 'terms', 'privacy'
     ];
     if (pageParam && validPages.includes(pageParam as Page)) {
@@ -331,6 +333,10 @@ const App: React.FC = () => {
       regulasi: {
         title: 'Ringkasan Regulasi Halopengacara — Intisari Peraturan & Status | Halopengacara.id',
         desc: 'Ringkasan undang-undang dan peraturan pokok Indonesia lengkap dengan status keberlakuan, pihak terdampak, poin kunci, dan tautan resmi JDIH BPK.',
+      },
+      linimasa: {
+        title: 'Peta & Timeline Perubahan Hukum Indonesia | Halopengacara.id',
+        desc: 'Garis waktu perubahan regulasi besar Indonesia: perjalanan KUHP, evolusi UU ITE & UU PDP, serta hukum ketenagakerjaan.',
       },
       quiz: {
         title: 'Kuis Mitos vs Fakta Hukum Indonesia | Halopengacara.id',
@@ -666,6 +672,14 @@ const AppContent: React.FC<AppContentProps> = ({
     }
 
     switch (currentPage) {
+      case 'linimasa':
+        return (
+          <LegalTimelinePage
+            onBack={() => setCurrentPage('home')}
+            onNavigate={(page) => setCurrentPage(page as Page)}
+          />
+        );
+
       case 'regulasi':
         return (
           <RegulasiBriefPage
@@ -932,7 +946,7 @@ const AppContent: React.FC<AppContentProps> = ({
         user={user}
         onLogout={handleLogout}
         onOpenSearch={() => setIsGlobalSearchOpen(true)}
-        darkHeader={['glossary', 'articles', 'article-detail', 'about', 'terms', 'privacy', 'pasal', 'calculator', 'ruang-tanya', 'regulasi', 'guides', 'templates', 'quiz', 'category-hub', 'contact'].includes(currentPage)}
+        darkHeader={['glossary', 'articles', 'article-detail', 'about', 'terms', 'privacy', 'pasal', 'calculator', 'ruang-tanya', 'regulasi', 'linimasa', 'guides', 'templates', 'quiz', 'category-hub', 'contact'].includes(currentPage)}
       />
       <main className="flex-grow">{renderPage()}</main>
       <Footer onNavigate={handleNavigate} />

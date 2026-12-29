@@ -3,6 +3,7 @@ import { Article } from '../types';
 import { ArrowLeft, Clock, Calendar, Bookmark, Check, Facebook, Twitter, Linkedin, BookOpen, ExternalLink, Scale, AlertTriangle, ShieldCheck, Sparkles } from 'lucide-react';
 import LegalDisclaimer from './LegalDisclaimer';
 import BookmarkButton from './BookmarkButton';
+import PrintButton from './PrintButton';
 import Markdown from './Markdown';
 import FeedbackModal from './FeedbackModal';
 
@@ -163,6 +164,7 @@ const ArticleDetail: React.FC<ArticleDetailProps> = ({ article, onBack }) => {
               tone="dark"
               className="ml-auto"
             />
+            <PrintButton tone="dark" />
           </div>
         </div>
       </header>

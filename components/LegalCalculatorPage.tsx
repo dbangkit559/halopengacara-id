@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import LegalDisclaimer from './LegalDisclaimer';
+import PrintButton from './PrintButton';
 import {
   Calculator,
   Briefcase,
@@ -573,6 +574,9 @@ const LegalCalculatorPage: React.FC<LegalCalculatorPageProps> = ({ onBack, onNav
                 <p className="text-xs uppercase tracking-[0.2em] text-gold-300 font-semibold mb-2">
                   Estimasi Total Hak PHK
                 </p>
+                <div className="mb-4">
+                  <PrintButton tone="dark" label="Cetak / Simpan PDF" />
+                </div>
                 <div className="font-serif text-3xl sm:text-4xl font-semibold text-white mb-6">
                   {formatRupiah(pesangonResult.total)}
                 </div>
@@ -788,6 +792,9 @@ const LegalCalculatorPage: React.FC<LegalCalculatorPageProps> = ({ onBack, onNav
                 <p className="text-xs uppercase tracking-[0.2em] text-gold-300 font-semibold mb-2">
                   Simulasi Bagian Waris ({warisSystem === 'islam' ? 'KHI' : 'KUHPerdata'})
                 </p>
+                <div className="mb-4">
+                  <PrintButton tone="dark" label="Cetak / Simpan PDF" />
+                </div>
                 <div className="font-serif text-2xl sm:text-3xl font-semibold text-white mb-6">
                   {formatRupiah(warisResult.harta)}
                 </div>
