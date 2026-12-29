@@ -2,7 +2,8 @@ import React from 'react';
 import {
   BookOpen, Scale, Briefcase, Heart, Home, Copyright,
   Sparkles, ArrowRight, Library, Users, ShieldCheck, Landmark, Calculator, FileText, Gavel,
-  Quote, Clock, CheckCircle2, ListChecks, FileSearch, HelpCircle
+  Quote, Clock, CheckCircle2, ListChecks, FileSearch, HelpCircle,
+  MessageCircleQuestion, ScrollText, History, Layers
 } from 'lucide-react';
 import { Article, Specialization } from '../types';
 import { useLanguage } from '../contexts/LanguageContext';
@@ -271,6 +272,81 @@ const LiteracyHome: React.FC<LiteracyHomeProps> = ({ articles, onNavigate, onArt
           >
             {t('lit.glossLihat')} <ArrowRight size={14} strokeWidth={2.4} />
           </button>
+        </div>
+
+        {/* ===== Quick shortcuts to new Edukasi & Alat features ===== */}
+        <div className="mt-10 lg:mt-14">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6">
+            <div>
+              <span className="kicker text-gold-700 block mb-1.5">Jelajahi Fitur</span>
+              <h2 className="font-display font-semibold text-2xl sm:text-3xl text-navy-950">
+                Referensi &amp; Alat Bantu Praktis
+              </h2>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {[
+              {
+                id: 'calculator',
+                title: 'Kalkulator Hukum',
+                desc: 'Hitung estimasi pesangon PHK (PP 35/2021) dan simulasi waris (KHI & KUHPerdata) lengkap dengan PDF resmi.',
+                icon: <Calculator size={20} />,
+              },
+              {
+                id: 'ruang-tanya',
+                title: 'Ruang Tanya',
+                desc: '24 tanya-jawab persoalan hukum sehari-hari lintas 8 kategori lengkap dengan dasar hukum resmi.',
+                icon: <MessageCircleQuestion size={20} />,
+              },
+              {
+                id: 'regulasi',
+                title: 'Ringkasan Regulasi',
+                desc: 'Intisari UU dan PP penting beserta status keberlakuan, pihak terdampak, dan tautan JDIH BPK.',
+                icon: <ScrollText size={20} />,
+              },
+              {
+                id: 'linimasa',
+                title: 'Linimasa Hukum',
+                desc: 'Cerita sejarah perubahan KUHP, UU ITE & UU PDP, hingga hukum ketenagakerjaan Indonesia.',
+                icon: <History size={20} />,
+              },
+              {
+                id: 'yurisprudensi',
+                title: 'Putusan & Yurisprudensi',
+                desc: '12 putusan penting MK & MA lengkap dengan pertimbangan hakim dan kaidah hukumnya.',
+                icon: <Gavel size={20} />,
+              },
+              {
+                id: 'flashcard',
+                title: 'Flashcard Istilah',
+                desc: 'Belajar 283+ istilah hukum (Latin, Belanda, dan asas hukum) dengan kartu bolak-balik interaktif.',
+                icon: <Layers size={20} />,
+              },
+            ].map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => onNavigate(item.id)}
+                className="group text-left bg-white border border-navy-950/[0.08] rounded-2xl p-5 sm:p-6 hover:border-gold-500/60 hover:shadow-md transition-all flex flex-col gap-3"
+              >
+                <div className="w-10 h-10 rounded-xl bg-navy-950 text-gold-300 flex items-center justify-center group-hover:bg-gold-500 group-hover:text-navy-950 transition-colors">
+                  {item.icon}
+                </div>
+                <div>
+                  <h3 className="font-serif text-lg font-semibold text-navy-950 mb-1">
+                    {item.title}
+                  </h3>
+                  <p className="text-xs sm:text-sm text-navy-700/80 leading-relaxed">
+                    {item.desc}
+                  </p>
+                </div>
+                <span className="mt-auto inline-flex items-center gap-1.5 text-[11px] font-semibold text-gold-700 group-hover:text-navy-950">
+                  Buka Fitur <ArrowRight size={13} className="transition-transform group-hover:translate-x-1" />
+                </span>
+              </button>
+            ))}
+          </div>
         </div>
       </section>
 
