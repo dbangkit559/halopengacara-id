@@ -9,6 +9,8 @@ import {
 } from 'lucide-react';
 import Markdown from './Markdown';
 import CopyButton from './CopyButton';
+import { openOfficialPdfReport } from '../utils/pdfReport';
+import { Printer } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
 import LegalDisclaimer from './LegalDisclaimer';
 
@@ -213,21 +215,54 @@ const AILegalHub: React.FC = () => {
                                 </div>
 
                                 <div className="space-y-6">
-                                    <div className="flex items-center justify-between gap-3">
+                                    <div className="flex flex-wrap items-center justify-between gap-3">
                                         <h4 className="font-black text-navy-900 uppercase text-xs tracking-widest border-l-4 border-gold-500 pl-4">{t('hub.analisisEksekutif')}</h4>
-                                        <CopyButton
-                                            variant="light"
-                                            label="Salin Hasil Audit"
-                                            text={[
-                                                `Skor Risiko: ${auditResult.riskScore}/100`,
-                                                '',
-                                                `Analisis Eksekutif:\n${auditResult.summary || ''}`,
-                                                '',
-                                                `Klausul Berbahaya:\n${(auditResult.traps || []).map((x: string, i: number) => `${i + 1}. ${x}`).join('\n') || '-'}`,
-                                                '',
-                                                `Rekomendasi:\n${(auditResult.recommendations || []).map((x: string, i: number) => `${i + 1}. ${x}`).join('\n') || '-'}`,
-                                            ].join('\n')}
-                                        />
+                                        <div className="flex flex-wrap items-center gap-2">
+                                            <button
+                                                type="button"
+                                                onClick={() =>
+                                                    openOfficialPdfReport({
+                                                        title: 'Laporan Audit Kontrak (AI Contract Auditor)',
+                                                        subtitle: 'Hasil pemeriksaan awal klausul dokumen menggunakan kecerdasan buatan Halopengacara.id',
+                                                        totalLabel: 'Skor Risiko Kontrak',
+                                                        totalValue: `${auditResult.riskScore} / 100`,
+                                                        sections: [
+                                                            { heading: 'Analisis Eksekutif', body: auditResult.summary || '-' },
+                                                            {
+                                                                heading: 'Klausul Berbahaya / Perlu Perhatian',
+                                                                items:
+                                                                    auditResult.traps && auditResult.traps.length > 0
+                                                                        ? auditResult.traps
+                                                                        : ['Tidak ditemukan klausul berbahaya yang mencolok pada tinjauan awal.'],
+                                                            },
+                                                            {
+                                                                heading: 'Rekomendasi Perbaikan',
+                                                                items: auditResult.recommendations || [],
+                                                            },
+                                                        ],
+                                                        sourceUrl: 'https://www.halopengacara.id/ai-hub',
+                                                        disclaimer:
+                                                            'Laporan ini dihasilkan oleh kecerdasan buatan (AI) untuk keperluan edukasi dan riset awal dokumen, bukan nasihat hukum resmi, dan tidak menggantikan peninjauan advokat atau notaris berlisensi.',
+                                                    })
+                                                }
+                                                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-navy-950/15 bg-white text-navy-900 hover:border-gold-500 text-xs font-semibold transition-colors"
+                                            >
+                                                <Printer size={13} /> Unduh PDF Resmi
+                                            </button>
+                                            <CopyButton
+                                                variant="light"
+                                                label="Salin Hasil Audit"
+                                                text={[
+                                                    `Skor Risiko: ${auditResult.riskScore}/100`,
+                                                    '',
+                                                    `Analisis Eksekutif:\n${auditResult.summary || ''}`,
+                                                    '',
+                                                    `Klausul Berbahaya:\n${(auditResult.traps || []).map((x: string, i: number) => `${i + 1}. ${x}`).join('\n') || '-'}`,
+                                                    '',
+                                                    `Rekomendasi:\n${(auditResult.recommendations || []).map((x: string, i: number) => `${i + 1}. ${x}`).join('\n') || '-'}`,
+                                                ].join('\n')}
+                                            />
+                                        </div>
                                     </div>
                                     <div className="bg-slate-50 p-6 rounded-2xl">
                                         <Markdown content={auditResult.summary} />

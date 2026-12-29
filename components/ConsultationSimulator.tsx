@@ -9,6 +9,8 @@ import { Specialization } from '../types';
 import { getLegalSimulation } from '../services/geminiService';
 import Markdown from './Markdown';
 import CopyButton from './CopyButton';
+import { openOfficialPdfReport } from '../utils/pdfReport';
+import { Printer } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
 import LegalDisclaimer from './LegalDisclaimer';
 
@@ -265,24 +267,58 @@ const ConsultationSimulator: React.FC<SimulatorProps> = ({ onBack, onFindLawyer 
                                         <div className="bg-navy-900 p-10 rounded-[3rem] text-white relative overflow-hidden shadow-2xl group">
                                             <div className="absolute top-0 right-0 p-8 opacity-5 group-hover:opacity-10 transition-opacity"><Zap size={100} /></div>
                                             <div className="relative z-10">
-                                                <div className="flex items-center justify-between gap-3 mb-6">
+                                                <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
                                                     <div className="flex items-center gap-3">
                                                         <Sparkles size={20} className="text-gold-500 animate-pulse" />
                                                         <span className="text-[10px] font-black uppercase tracking-[0.4em] text-slate-400">Analisis AI</span>
                                                     </div>
-                                                    <CopyButton
-                                                        variant="dark"
-                                                        label="Salin Jawaban"
-                                                        text={[
-                                                            `Kategori: ${category}`,
-                                                            `Estimasi Biaya: Rp ${(simulationResult.costMin / 1000000).toFixed(1)}jt - ${(simulationResult.costMax / 1000000).toFixed(1)}jt`,
-                                                            `Estimasi Durasi: ${simulationResult.timeframe}`,
-                                                            '',
-                                                            `Langkah Strategis:\n${(simulationResult.roadmap || []).map((s: string, i: number) => `${i + 1}. ${s}`).join('\n')}`,
-                                                            '',
-                                                            `Analisis:\n${simulationResult.aiAdvice || ''}`,
-                                                        ].join('\n')}
-                                                    />
+                                                    <div className="flex flex-wrap items-center gap-2">
+                                                        <button
+                                                            type="button"
+                                                            onClick={() =>
+                                                                openOfficialPdfReport({
+                                                                    title: 'Laporan Simulasi Alur & Langkah Hukum',
+                                                                    subtitle: `Kategori perkara: ${category}`,
+                                                                    totalLabel: 'Estimasi Rentang Biaya',
+                                                                    totalValue: `Rp ${(simulationResult.costMin / 1000000).toFixed(1)} jt – ${(simulationResult.costMax / 1000000).toFixed(1)} jt`,
+                                                                    inputs: [
+                                                                        { label: 'Kategori Hukum', value: category },
+                                                                        { label: 'Estimasi Durasi', value: simulationResult.timeframe || '-' },
+                                                                        { label: 'Ringkasan Kronologi', value: description || '-' },
+                                                                    ],
+                                                                    sections: [
+                                                                        {
+                                                                            heading: 'Langkah Strategis',
+                                                                            items: simulationResult.roadmap || [],
+                                                                        },
+                                                                        {
+                                                                            heading: 'Analisis Edukatif',
+                                                                            body: simulationResult.aiAdvice || '-',
+                                                                        },
+                                                                    ],
+                                                                    sourceUrl: 'https://www.halopengacara.id/simulasi',
+                                                                    disclaimer:
+                                                                        'Hasil simulasi ini hanya berupa gambaran umum edukatif untuk membantu pemetaan awal langkah hukum, bukan prediksi putusan pengadilan atau nasihat hukum resmi.',
+                                                                })
+                                                            }
+                                                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-white/20 bg-white/10 text-ivory-100 hover:bg-white/20 text-xs font-semibold transition-colors"
+                                                        >
+                                                            <Printer size={13} /> Unduh PDF Resmi
+                                                        </button>
+                                                        <CopyButton
+                                                            variant="dark"
+                                                            label="Salin Jawaban"
+                                                            text={[
+                                                                `Kategori: ${category}`,
+                                                                `Estimasi Biaya: Rp ${(simulationResult.costMin / 1000000).toFixed(1)}jt - ${(simulationResult.costMax / 1000000).toFixed(1)}jt`,
+                                                                `Estimasi Durasi: ${simulationResult.timeframe}`,
+                                                                '',
+                                                                `Langkah Strategis:\n${(simulationResult.roadmap || []).map((s: string, i: number) => `${i + 1}. ${s}`).join('\n')}`,
+                                                                '',
+                                                                `Analisis:\n${simulationResult.aiAdvice || ''}`,
+                                                            ].join('\n')}
+                                                        />
+                                                    </div>
                                                 </div>
                                                 <div className="text-base text-slate-200 leading-relaxed font-medium italic opacity-90 border-l-2 border-gold-500/50 pl-6">
                                                     <Markdown content={simulationResult.aiAdvice} className="prose-invert" />
