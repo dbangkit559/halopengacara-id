@@ -6,6 +6,7 @@ import {
   MessageCircleQuestion, ScrollText, History, Layers
 } from 'lucide-react';
 import { Article, Specialization } from '../types';
+import { GLOSSARY_TERMS } from '../constants/glossary';
 import { useLanguage } from '../contexts/LanguageContext';
 import LiteracyHero from './LiteracyHero';
 import LegalDisclaimer from './LegalDisclaimer';
@@ -273,6 +274,44 @@ const LiteracyHome: React.FC<LiteracyHomeProps> = ({ articles, onNavigate, onArt
             {t('lit.glossLihat')} <ArrowRight size={14} strokeWidth={2.4} />
           </button>
         </div>
+
+        {/* ===== Istilah Hukum Hari Ini (Daily Widget) ===== */}
+        {(() => {
+          const daySeed = Math.floor(Date.now() / 86400000);
+          const daily = GLOSSARY_TERMS[daySeed % GLOSSARY_TERMS.length];
+          if (!daily) return null;
+          return (
+            <div className="mt-8 rounded-2xl border border-gold-500/35 bg-white p-6 sm:p-8 flex flex-col md:flex-row md:items-center gap-5 shadow-sm">
+              <div className="flex-1">
+                <span className="inline-block px-3 py-1 rounded-full bg-gold-500/15 text-gold-800 text-[10px] font-semibold uppercase tracking-[0.18em] mb-2.5">
+                  Istilah Hukum Hari Ini
+                </span>
+                <h3 className="font-serif text-xl sm:text-2xl font-semibold text-navy-950 mb-1.5">
+                  {daily.term}
+                </h3>
+                <p className="text-sm text-navy-800/85 leading-relaxed">
+                  {daily.definition}
+                </p>
+              </div>
+              <div className="flex flex-wrap gap-2.5 shrink-0">
+                <button
+                  type="button"
+                  onClick={() => onNavigate('flashcard')}
+                  className="px-4 py-2.5 rounded-full bg-navy-950 text-white text-xs font-semibold hover:bg-navy-900 transition-colors"
+                >
+                  Belajar Flashcard
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onNavigate('glossary')}
+                  className="px-4 py-2.5 rounded-full bg-ivory-100 text-navy-900 border border-navy-950/15 text-xs font-semibold hover:border-gold-500 transition-colors"
+                >
+                  Buka Kamus
+                </button>
+              </div>
+            </div>
+          );
+        })()}
 
         {/* ===== Quick shortcuts to new Edukasi & Alat features ===== */}
         <div className="mt-10 lg:mt-14">

@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Menu, X, User, MessageSquare, ChevronDown, Sparkles, ChevronRight, Globe, Scale, BookOpen, Library, Sparkle, ListChecks, FileText, FileSearch, HelpCircle, Search, Layers, Calculator, MessageCircleQuestion, ScrollText, History, Gavel } from 'lucide-react';
+import { Menu, X, User, MessageSquare, ChevronDown, Sparkles, ChevronRight, Globe, Scale, BookOpen, Library, Sparkle, ListChecks, FileText, FileSearch, HelpCircle, Search, Layers, Calculator, MessageCircleQuestion, ScrollText, History, Gavel, Landmark } from 'lucide-react';
 import { useLanguage, Language } from '../contexts/LanguageContext';
 import { LAWYER_MARKETPLACE_ENABLED, AUTH_ENABLED } from '../config/features';
 import BrandLogo from './BrandLogo';
@@ -108,6 +108,8 @@ const Navbar: React.FC<NavbarProps> = ({ onNavigate, pendingBookings = 0, user, 
     { id: 'linimasa', label: 'Linimasa Hukum', desc: 'Timeline perubahan KUHP, UU ITE, UU PDP, dan Ketenagakerjaan', icon: <History size={16} /> },
     { id: 'yurisprudensi', label: 'Putusan & Yurisprudensi', desc: 'Ringkasan putusan MK & MA beserta kaidah hukumnya', icon: <Gavel size={16} /> },
     { id: 'flashcard', label: 'Flashcard Istilah', desc: 'Kartu belajar interaktif istilah hukum Latin & Belanda', icon: <Layers size={16} /> },
+    { id: 'hierarki-hukum', label: 'Hierarki Hukum', desc: 'Piramida tata urutan peraturan UU 12/2011', icon: <BookOpen size={16} /> },
+    { id: 'alur-peradilan', label: 'Alur Peradilan', desc: '4 lingkungan peradilan dan tahapan upaya hukum', icon: <Landmark size={16} /> },
     { id: 'ruang-tanya', label: t('nav.klinikHukum'), desc: t('nav.klinikHukumDesc'), icon: <MessageCircleQuestion size={16} /> },
     { id: 'guides', label: t('nav.panduanAlur'), desc: t('nav.panduanAlurDesc'), icon: <ListChecks size={16} /> },
     { id: 'templates', label: t('nav.contohSurat'), desc: t('nav.contohSuratDesc'), icon: <FileText size={16} /> },
