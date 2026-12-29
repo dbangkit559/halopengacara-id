@@ -52,6 +52,34 @@ type Page =
 
 type SortOption = 'default' | 'rating-desc';
 
+const PAGE_TO_PATH: Partial<Record<Page, string>> = {
+  home: '/',
+  articles: '/artikel',
+  'category-hub': '/kategori',
+  glossary: '/pustaka-istilah',
+  pasal: '/cari-pasal',
+  calculator: '/kalkulator-hukum',
+  'ruang-tanya': '/ruang-tanya',
+  regulasi: '/regulasi',
+  quiz: '/kuis',
+  guides: '/panduan',
+  templates: '/contoh-surat',
+  'ai-hub': '/ai-hub',
+  simulation: '/simulasi',
+  about: '/tentang-kami',
+  contact: '/kontak',
+  terms: '/syarat-ketentuan',
+  privacy: '/kebijakan-privasi',
+};
+
+const PATH_TO_PAGE: Record<string, Page> = Object.entries(PAGE_TO_PATH).reduce(
+  (acc, [page, path]) => {
+    if (path) acc[path] = page as Page;
+    return acc;
+  },
+  {} as Record<string, Page>
+);
+
 const App: React.FC = () => {
   function handleLogout() {
     setUser(null);
@@ -59,8 +87,12 @@ const App: React.FC = () => {
     localStorage.removeItem('halopengacara_user_session');
   }
 
-  // Navigation & View State with URL Deep-Link & Session Persistence
+  // Navigation & View State with Clean URL Deep-Link & Backward-Compat ?halaman=
   const [currentPage, setCurrentPage] = useState<Page>(() => {
+    const pathname = window.location.pathname.replace(/\/+$/, '') || '/';
+    if (PATH_TO_PAGE[pathname]) {
+      return PATH_TO_PAGE[pathname];
+    }
     const params = new URLSearchParams(window.location.search);
     const pageParam = params.get('halaman');
     const validPages: Page[] = [
@@ -229,10 +261,12 @@ const App: React.FC = () => {
   const [selectedArticle, setSelectedArticle] = useState<Article | null>(null);
   const [activeConsultation, setActiveConsultation] = useState<Booking | null>(null);
 
-  // Deep link SEO: buka artikel langsung bila URL memiliki ?artikel=<slug|id>
+  // Deep link SEO: buka artikel langsung bila URL /artikel/<slug> atau ?artikel=<slug|id>
   useEffect(() => {
+    const pathname = window.location.pathname.replace(/\/+$/, '');
+    const pathMatch = pathname.match(/^\/artikel\/([^/]+)$/);
     const params = new URLSearchParams(window.location.search);
-    const slugParam = params.get('artikel');
+    const slugParam = pathMatch ? decodeURIComponent(pathMatch[1]) : params.get('artikel');
     if (!slugParam) return;
     const found = articles.find((a) => a.slug === slugParam || a.id === slugParam);
     if (found) {
@@ -240,6 +274,18 @@ const App: React.FC = () => {
       setCurrentPage('article-detail');
     }
   }, [articles]);
+
+  // Sinkronisasi tombol Back/Forward browser dengan clean URL
+  useEffect(() => {
+    const onPopState = () => {
+      const pathname = window.location.pathname.replace(/\/+$/, '') || '/';
+      if (PATH_TO_PAGE[pathname]) {
+        setCurrentPage(PATH_TO_PAGE[pathname]);
+      }
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
 
   // UI Global State
   const [isChatOpen, setIsChatOpen] = useState(false);
@@ -333,10 +379,10 @@ const App: React.FC = () => {
     const metaDesc = document.querySelector('meta[name="description"]');
     if (metaDesc) metaDesc.setAttribute('content', info.desc);
 
-    const canonicalUrl =
-      currentPage === 'home'
-        ? 'https://www.halopengacara.id/'
-        : `https://www.halopengacara.id/?halaman=${encodeURIComponent(currentPage)}`;
+    const cleanPath = PAGE_TO_PATH[currentPage];
+    const canonicalUrl = cleanPath
+      ? `https://www.halopengacara.id${cleanPath}`
+      : 'https://www.halopengacara.id/';
     let canonical = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
     if (!canonical) {
       canonical = document.createElement('link');
@@ -344,25 +390,19 @@ const App: React.FC = () => {
       document.head.appendChild(canonical);
     }
     canonical.setAttribute('href', canonicalUrl);
+
+    if (cleanPath && window.location.pathname !== cleanPath) {
+      window.history.replaceState({}, '', cleanPath);
+    }
   }, [currentPage, prevPage]);
 
   const handleNavigate = (page: string) => {
     console.log(`[Navigation] handleNavigate called for: ${page}`);
-    // Debug: Trace the caller
-    const err = new Error();
-    console.log("[Navigation] Stack Trace:", err.stack);
-
     if (page !== 'article-detail') {
-      const url = new URL(window.location.href);
-      if (url.searchParams.has('artikel')) {
-        url.searchParams.delete('artikel');
+      const cleanPath = PAGE_TO_PATH[page as Page];
+      if (cleanPath && window.location.pathname !== cleanPath) {
+        window.history.pushState({}, '', cleanPath);
       }
-      if (page === 'home') {
-        url.searchParams.delete('halaman');
-      } else {
-        url.searchParams.set('halaman', page);
-      }
-      window.history.replaceState({}, '', url.toString());
     }
 
     setPrevPage(currentPage);

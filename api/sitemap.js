@@ -32,22 +32,22 @@ export default async function handler(req, res) {
 
   const urls = [
     { loc: `${baseUrl}/`, lastmod: today, changefreq: 'daily', priority: '1.0' },
-    { loc: `${baseUrl}/?halaman=articles`, lastmod: today, changefreq: 'daily', priority: '0.9' },
-    { loc: `${baseUrl}/?halaman=category-hub`, lastmod: today, changefreq: 'weekly', priority: '0.9' },
-    { loc: `${baseUrl}/?halaman=glossary`, lastmod: today, changefreq: 'weekly', priority: '0.9' },
-    { loc: `${baseUrl}/?halaman=pasal`, lastmod: today, changefreq: 'weekly', priority: '0.9' },
-    { loc: `${baseUrl}/?halaman=calculator`, lastmod: today, changefreq: 'weekly', priority: '0.9' },
-    { loc: `${baseUrl}/?halaman=ruang-tanya`, lastmod: today, changefreq: 'weekly', priority: '0.9' },
-    { loc: `${baseUrl}/?halaman=regulasi`, lastmod: today, changefreq: 'weekly', priority: '0.9' },
-    { loc: `${baseUrl}/?halaman=quiz`, lastmod: today, changefreq: 'weekly', priority: '0.8' },
-    { loc: `${baseUrl}/?halaman=guides`, lastmod: today, changefreq: 'weekly', priority: '0.9' },
-    { loc: `${baseUrl}/?halaman=templates`, lastmod: today, changefreq: 'weekly', priority: '0.9' },
-    { loc: `${baseUrl}/?halaman=ai-hub`, lastmod: today, changefreq: 'weekly', priority: '0.8' },
-    { loc: `${baseUrl}/?halaman=simulation`, lastmod: today, changefreq: 'weekly', priority: '0.8' },
-    { loc: `${baseUrl}/?halaman=about`, lastmod: today, changefreq: 'monthly', priority: '0.6' },
-    { loc: `${baseUrl}/?halaman=contact`, lastmod: today, changefreq: 'monthly', priority: '0.6' },
-    { loc: `${baseUrl}/?halaman=terms`, lastmod: today, changefreq: 'monthly', priority: '0.4' },
-    { loc: `${baseUrl}/?halaman=privacy`, lastmod: today, changefreq: 'monthly', priority: '0.4' },
+    { loc: `${baseUrl}/artikel`, lastmod: today, changefreq: 'daily', priority: '0.9' },
+    { loc: `${baseUrl}/kategori`, lastmod: today, changefreq: 'weekly', priority: '0.9' },
+    { loc: `${baseUrl}/pustaka-istilah`, lastmod: today, changefreq: 'weekly', priority: '0.9' },
+    { loc: `${baseUrl}/cari-pasal`, lastmod: today, changefreq: 'weekly', priority: '0.9' },
+    { loc: `${baseUrl}/kalkulator-hukum`, lastmod: today, changefreq: 'weekly', priority: '0.9' },
+    { loc: `${baseUrl}/ruang-tanya`, lastmod: today, changefreq: 'weekly', priority: '0.9' },
+    { loc: `${baseUrl}/regulasi`, lastmod: today, changefreq: 'weekly', priority: '0.9' },
+    { loc: `${baseUrl}/kuis`, lastmod: today, changefreq: 'weekly', priority: '0.8' },
+    { loc: `${baseUrl}/panduan`, lastmod: today, changefreq: 'weekly', priority: '0.9' },
+    { loc: `${baseUrl}/contoh-surat`, lastmod: today, changefreq: 'weekly', priority: '0.9' },
+    { loc: `${baseUrl}/ai-hub`, lastmod: today, changefreq: 'weekly', priority: '0.8' },
+    { loc: `${baseUrl}/simulasi`, lastmod: today, changefreq: 'weekly', priority: '0.8' },
+    { loc: `${baseUrl}/tentang-kami`, lastmod: today, changefreq: 'monthly', priority: '0.6' },
+    { loc: `${baseUrl}/kontak`, lastmod: today, changefreq: 'monthly', priority: '0.6' },
+    { loc: `${baseUrl}/syarat-ketentuan`, lastmod: today, changefreq: 'monthly', priority: '0.4' },
+    { loc: `${baseUrl}/kebijakan-privasi`, lastmod: today, changefreq: 'monthly', priority: '0.4' },
   ];
 
   if (supabaseUrl && supabaseKey) {
@@ -70,7 +70,7 @@ export default async function handler(req, res) {
               (row.created_at && String(row.created_at).slice(0, 10)) ||
               today;
             urls.push({
-              loc: `${baseUrl}/?artikel=${encodeURIComponent(slug)}`,
+              loc: `${baseUrl}/artikel/${encodeURIComponent(slug)}`,
               lastmod,
               changefreq: 'weekly',
               priority: '0.8',

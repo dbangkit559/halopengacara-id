@@ -33,7 +33,7 @@ const ArticleDetail: React.FC<ArticleDetailProps> = ({ article, onBack }) => {
 
   const shareUrl = useMemo(() => {
     const slug = article.slug || article.id;
-    return `${window.location.origin}${window.location.pathname}?artikel=${encodeURIComponent(slug)}`;
+    return `${window.location.origin}/artikel/${encodeURIComponent(slug)}`;
   }, [article.slug, article.id]);
 
   // SEO lengkap: title, meta description, keywords, Open Graph, canonical, dan JSON-LD Article.
