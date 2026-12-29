@@ -1,0 +1,194 @@
+import React, { useMemo, useState } from 'react';
+import {
+  ArrowLeft,
+  Search,
+  MessageCircleQuestion,
+  ChevronDown,
+  ChevronUp,
+  BookOpenCheck,
+  AlertTriangle,
+  Scale,
+} from 'lucide-react';
+import { KLINIK_CATEGORIES, KLINIK_ENTRIES, KlinikEntry } from '../constants/klinikHukum';
+
+interface KlinikHukumPageProps {
+  onBack: () => void;
+  onNavigate?: (page: string) => void;
+}
+
+const KlinikHukumPage: React.FC<KlinikHukumPageProps> = ({ onBack, onNavigate }) => {
+  const [query, setQuery] = useState('');
+  const [selectedCategory, setSelectedCategory] = useState<string>('Semua');
+  const [openId, setOpenId] = useState<string | null>(KLINIK_ENTRIES[0]?.id || null);
+
+  const filtered = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return KLINIK_ENTRIES.filter((item) => {
+      const matchCat = selectedCategory === 'Semua' || item.category === selectedCategory;
+      if (!matchCat) return false;
+      if (!q) return true;
+      return (
+        item.question.toLowerCase().includes(q) ||
+        item.summary.toLowerCase().includes(q) ||
+        item.category.toLowerCase().includes(q) ||
+        item.tags.some((t) => t.toLowerCase().includes(q)) ||
+        item.basis.some((b) => b.toLowerCase().includes(q))
+      );
+    });
+  }, [query, selectedCategory]);
+
+  const toggleItem = (entry: KlinikEntry) => {
+    setOpenId((prev) => (prev === entry.id ? null : entry.id));
+  };
+
+  return (
+    <div className="min-h-screen bg-ivory-50 text-navy-950">
+      {/* Dark Header */}
+      <section className="relative bg-navy-950 text-ivory-50 pt-28 pb-14 sm:pt-32 sm:pb-16 overflow-hidden">
+        <div className="absolute inset-0 bg-law-lines opacity-25 pointer-events-none" />
+        <div className="relative max-w-5xl mx-auto px-5 sm:px-8">
+          <button
+            onClick={onBack}
+            className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-ivory-200/75 hover:text-gold-300 transition-colors mb-6"
+          >
+            <ArrowLeft size={14} /> Kembali ke Beranda
+          </button>
+
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gold-500/15 border border-gold-400/30 text-gold-300 text-[11px] font-semibold uppercase tracking-[0.18em] mb-5">
+            <MessageCircleQuestion size={13} /> Tanya-Jawab Hukum Praktis
+          </div>
+
+          <h1 className="font-serif text-3xl sm:text-5xl font-semibold tracking-tight leading-tight mb-4">
+            Klinik Hukum Halopengacara
+          </h1>
+          <p className="text-ivory-200/80 text-base sm:text-lg max-w-2xl leading-relaxed mb-8">
+            Arsip tanya-jawab persoalan hukum sehari-hari di Indonesia yang disusun ringkas, mudah dipahami, dan dilengkapi dasar hukum resmi.
+          </p>
+
+          {/* Search Bar */}
+          <div className="relative max-w-2xl">
+            <Search size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-ivory-200/50" />
+            <input
+              type="text"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Cari pertanyaan, topik, atau dasar hukum (mis. utang, resign, AJB, waris)..."
+              className="w-full pl-12 pr-4 py-3.5 rounded-2xl bg-white/10 border border-white/20 text-white placeholder:text-ivory-200/55 focus:outline-none focus:ring-2 focus:ring-gold-400/60 backdrop-blur-sm"
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* Main Content */}
+      <main className="max-w-5xl mx-auto px-5 sm:px-8 py-10 sm:py-12">
+        {/* Category Filters */}
+        <div className="flex flex-wrap gap-2 mb-8">
+          {['Semua', ...KLINIK_CATEGORIES].map((cat) => (
+            <button
+              key={cat}
+              onClick={() => setSelectedCategory(cat)}
+              className={`px-4 py-2 rounded-full text-xs font-semibold transition-all border ${
+                selectedCategory === cat
+                  ? 'bg-navy-950 text-white border-navy-950 shadow-sm'
+                  : 'bg-white text-navy-800 border-navy-950/15 hover:border-gold-500/60'
+              }`}
+            >
+              {cat}
+            </button>
+          ))}
+        </div>
+
+        {/* Result Count */}
+        <p className="text-xs text-navy-700/75 mb-5">
+          Menampilkan <strong className="text-navy-950">{filtered.length}</strong> pertanyaan hukum
+          {selectedCategory !== 'Semua' ? ` dalam kategori ${selectedCategory}` : ''}.
+        </p>
+
+        {/* Q&A Accordion List */}
+        {filtered.length === 0 ? (
+          <div className="bg-white border border-navy-950/10 rounded-3xl p-10 text-center">
+            <Scale size={28} className="mx-auto text-gold-600 mb-3" />
+            <p className="font-serif text-lg font-semibold text-navy-950 mb-1">
+              Pertanyaan belum ditemukan
+            </p>
+            <p className="text-sm text-navy-700/75">
+              Coba kata kunci lain atau tanyakan langsung melalui Asisten Halopengacara di pojok layar.
+            </p>
+          </div>
+        ) : (
+          <div className="space-y-4">
+            {filtered.map((item) => {
+              const isOpen = openId === item.id;
+              return (
+                <article
+                  key={item.id}
+                  className="bg-white border border-navy-950/10 rounded-2xl overflow-hidden transition-shadow hover:shadow-md"
+                >
+                  <button
+                    onClick={() => toggleItem(item)}
+                    className="w-full text-left p-5 sm:p-6 flex items-start justify-between gap-4"
+                    aria-expanded={isOpen}
+                  >
+                    <div>
+                      <span className="inline-block px-2.5 py-1 rounded-full bg-gold-500/15 text-gold-800 text-[10px] font-semibold uppercase tracking-wider mb-2.5">
+                        {item.category}
+                      </span>
+                      <h2 className="font-serif text-lg sm:text-xl font-semibold text-navy-950 leading-snug">
+                        {item.question}
+                      </h2>
+                      <p className="text-sm text-navy-700/80 mt-1.5 leading-relaxed">
+                        {item.summary}
+                      </p>
+                    </div>
+                    <span className="shrink-0 w-9 h-9 rounded-full bg-ivory-100 border border-navy-950/10 flex items-center justify-center text-navy-800 mt-1">
+                      {isOpen ? <ChevronUp size={18} /> : <ChevronDown size={18} />}
+                    </span>
+                  </button>
+
+                  {isOpen && (
+                    <div className="px-5 sm:px-6 pb-6 pt-2 border-t border-navy-950/5 space-y-4">
+                      <div className="space-y-3 text-sm sm:text-[15px] text-navy-900/90 leading-relaxed">
+                        {item.answer.map((para, i) => (
+                          <p key={i}>{para}</p>
+                        ))}
+                      </div>
+
+                      <div className="bg-ivory-50 border border-navy-950/10 rounded-xl p-4">
+                        <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-navy-800 mb-2">
+                          <BookOpenCheck size={14} className="text-gold-600" /> Dasar Hukum
+                        </div>
+                        <ul className="space-y-1 text-xs sm:text-sm text-navy-800/85">
+                          {item.basis.map((b, i) => (
+                            <li key={i}>• {b}</li>
+                          ))}
+                        </ul>
+                      </div>
+                    </div>
+                  )}
+                </article>
+              );
+            })}
+          </div>
+        )}
+
+        {/* Mandatory Educational Disclaimer */}
+        <div className="mt-10 bg-white border border-navy-950/10 rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row gap-4 items-start">
+          <AlertTriangle className="text-gold-600 shrink-0 mt-0.5" size={20} />
+          <div className="text-xs sm:text-sm text-navy-800/85 leading-relaxed">
+            <strong className="text-navy-950">Disclaimer Edukasi:</strong> Seluruh ulasan di Klinik Hukum ini disusun untuk tujuan literasi dan edukasi hukum umum, serta <strong>bukan nasihat hukum resmi</strong>. Untuk kasus spesifik, selalu konsultasikan dengan advokat berlisensi.
+            {onNavigate && (
+              <button
+                onClick={() => onNavigate('calculator')}
+                className="block mt-2 text-navy-950 font-semibold underline underline-offset-4 hover:text-gold-700"
+              >
+                Butuh simulasi hitung pesangon atau waris? Buka Kalkulator Hukum →
+              </button>
+            )}
+          </div>
+        </div>
+      </main>
+    </div>
+  );
+};
+
+export default KlinikHukumPage;
