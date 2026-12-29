@@ -8,22 +8,45 @@ interface FlashcardPageProps {
 }
 
 const FlashcardPage: React.FC<FlashcardPageProps> = ({ onBack }) => {
-  const deckBase = useMemo(() => {
-    const latinAndBelanda = GLOSSARY_TERMS.filter(
-      (t) =>
-        /latin|belanda|asas/i.test(t.category || '') ||
-        /mens rea|force majeure|ne bis|onrechtmatige|acta|de facto|de jure|habeas|in dubio|nullum|pacta|res judicata|ultra vires|wanprestasi|verjaring/i.test(
-          t.term
-        )
-    );
-    return latinAndBelanda.length >= 10 ? latinAndBelanda : GLOSSARY_TERMS.slice(0, 40);
-  }, []);
+  const [deckMode, setDeckMode] = useState<'all' | 'asas'>('all');
 
-  const [order, setOrder] = useState<number[]>(() => deckBase.map((_, i) => i));
+  const deckBase = useMemo(() => {
+    if (deckMode === 'asas') {
+      const subset = GLOSSARY_TERMS.filter(
+        (t) =>
+          /latin|belanda|asas/i.test(t.category || '') ||
+          /mens rea|force majeure|ne bis|onrechtmatige|acta|de facto|de jure|habeas|in dubio|nullum|pacta|res judicata|ultra vires|wanprestasi|verjaring/i.test(
+            t.term
+          )
+      );
+      return subset.length >= 10 ? subset : GLOSSARY_TERMS;
+    }
+    return GLOSSARY_TERMS;
+  }, [deckMode]);
+
+  const [order, setOrder] = useState<number[]>(() => GLOSSARY_TERMS.map((_, i) => i));
   const [index, setIndex] = useState(0);
   const [flipped, setFlipped] = useState(false);
 
-  const current = deckBase[order[index] ?? 0];
+  const switchDeck = (mode: 'all' | 'asas') => {
+    setDeckMode(mode);
+    const nextBase =
+      mode === 'asas'
+        ? GLOSSARY_TERMS.filter(
+            (t) =>
+              /latin|belanda|asas/i.test(t.category || '') ||
+              /mens rea|force majeure|ne bis|onrechtmatige|acta|de facto|de jure|habeas|in dubio|nullum|pacta|res judicata|ultra vires|wanprestasi|verjaring/i.test(
+                t.term
+              )
+          )
+        : GLOSSARY_TERMS;
+    const len = nextBase.length >= 10 ? nextBase.length : GLOSSARY_TERMS.length;
+    setOrder(Array.from({ length: len }, (_, i) => i));
+    setIndex(0);
+    setFlipped(false);
+  };
+
+  const current = deckBase[order[index] ?? 0] || deckBase[0];
 
   const handleNext = () => {
     setFlipped(false);
@@ -75,18 +98,41 @@ const FlashcardPage: React.FC<FlashcardPageProps> = ({ onBack }) => {
       </section>
 
       <main className="max-w-2xl mx-auto px-5 sm:px-8 py-10 sm:py-14">
-        <div className="flex items-center justify-between text-xs text-navy-700/80 mb-4">
-          <span>
-            Kartu <strong className="text-navy-950">{index + 1}</strong> dari{' '}
-            <strong className="text-navy-950">{order.length}</strong>
-          </span>
-          <button
-            type="button"
-            onClick={handleShuffle}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-navy-950/15 text-navy-800 hover:border-gold-500 font-semibold transition-colors"
-          >
-            <Shuffle size={12} /> Acak Kartu
-          </button>
+        <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
+          <div className="inline-flex p-1 rounded-full bg-white border border-navy-950/10">
+            <button
+              type="button"
+              onClick={() => switchDeck('all')}
+              className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-colors ${
+                deckMode === 'all' ? 'bg-navy-950 text-white' : 'text-navy-700 hover:text-navy-950'
+              }`}
+            >
+              Semua ({GLOSSARY_TERMS.length})
+            </button>
+            <button
+              type="button"
+              onClick={() => switchDeck('asas')}
+              className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-colors ${
+                deckMode === 'asas' ? 'bg-navy-950 text-white' : 'text-navy-700 hover:text-navy-950'
+              }`}
+            >
+              Latin, Belanda &amp; Asas
+            </button>
+          </div>
+
+          <div className="flex items-center gap-3 text-xs text-navy-700/80">
+            <span>
+              Kartu <strong className="text-navy-950">{index + 1}</strong> /{' '}
+              <strong className="text-navy-950">{order.length}</strong>
+            </span>
+            <button
+              type="button"
+              onClick={handleShuffle}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-navy-950/15 text-navy-800 hover:border-gold-500 font-semibold transition-colors"
+            >
+              <Shuffle size={12} /> Acak
+            </button>
+          </div>
         </div>
 
         {/* Interactive Flip Card */}
