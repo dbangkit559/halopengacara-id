@@ -102,41 +102,46 @@ const AILegalHub: React.FC = () => {
     };
 
     return (
-        <div className="pt-32 pb-24 bg-slate-50 min-h-screen">
-            <div className="max-w-7xl mx-auto px-6">
-
-                {/* Header */}
-                <header className="mb-16 text-center">
-                    <div className="inline-flex items-center gap-3 px-6 py-2 rounded-full bg-navy-900 text-gold-400 text-[10px] font-black uppercase tracking-[0.4em] mb-8 shadow-xl">
-                        <Sparkles size={16} /> {t('hub.title')}
+        <div className="min-h-screen bg-ivory-50 text-navy-950">
+            {/* Dark Hero Header */}
+            <section className="relative bg-navy-950 text-ivory-50 pt-28 pb-14 sm:pt-32 sm:pb-16 overflow-hidden">
+                <div className="absolute inset-0 bg-law-lines opacity-25 pointer-events-none" />
+                <div className="relative max-w-5xl mx-auto px-5 sm:px-8 text-center">
+                    <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gold-500/15 border border-gold-400/30 text-gold-300 text-[11px] font-semibold uppercase tracking-[0.18em] mb-5">
+                        <Sparkles size={13} /> {t('hub.title')}
                     </div>
-                    <h1 className="text-5xl md:text-6xl font-black text-navy-900 tracking-tighter leading-none mb-6">
+                    <h1 className="font-serif text-3xl sm:text-5xl font-semibold tracking-tight leading-tight mb-4">
                         {t('hub.heading').includes('\\n')
                             ? t('hub.heading').split('\\n').map((line, i) => <React.Fragment key={i}>{line}{i === 0 && <br />}</React.Fragment>)
                             : t('hub.heading')
                         }
                     </h1>
-                    <p className="text-slate-500 text-xl max-w-2xl mx-auto font-medium">{t('hub.subheading')}</p>
-                </header>
+                    <p className="text-ivory-200/80 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
+                        {t('hub.subheading')}
+                    </p>
+                </div>
+            </section>
+
+            <div className="max-w-7xl mx-auto px-5 sm:px-8 py-10 sm:py-14">
 
                 <LegalDisclaimer context="ai" className="mb-10" />
 
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 mb-12">
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-10">
 
                     {/* === AI CONTRACT AUDITOR === */}
-                    <div className="bg-white rounded-[4rem] p-12 shadow-premium border border-slate-100 flex flex-col h-fit">
-                        <div className="flex items-center justify-between mb-10">
+                    <div className="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-navy-950/10 flex flex-col h-fit">
+                        <div className="flex items-center justify-between mb-6">
                             <div className="flex items-center gap-4">
-                                <div className="p-4 bg-gold-100 text-gold-600 rounded-3xl"><FileCheck size={32} /></div>
+                                <div className="p-3.5 bg-gold-500/15 text-gold-700 rounded-2xl"><FileCheck size={26} /></div>
                                 <div>
-                                    <h3 className="text-2xl font-black text-navy-900 tracking-tight">{t('hub.auditTitle')}</h3>
-                                    <p className="text-slate-400 text-xs font-bold uppercase tracking-widest mt-1">{t('hub.auditSubtitle')}</p>
+                                    <h3 className="font-serif text-xl sm:text-2xl font-semibold text-navy-950 tracking-tight">{t('hub.auditTitle')}</h3>
+                                    <p className="text-navy-700/65 text-[11px] font-semibold uppercase tracking-wider mt-0.5">{t('hub.auditSubtitle')}</p>
                                 </div>
                             </div>
                         </div>
 
                         {/* Input Toggle */}
-                        <div className="flex bg-slate-50 p-1.5 rounded-2xl mb-6">
+                        <div className="flex bg-ivory-100 border border-navy-950/10 p-1 rounded-xl mb-5">
                             <button
                                 onClick={() => setInputType('text')}
                                 className={`flex-1 py-3 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all ${inputType === 'text' ? 'bg-navy-900 text-white shadow-lg' : 'text-slate-400'}`}
@@ -300,9 +305,9 @@ const AILegalHub: React.FC = () => {
                     </div>
 
                     {/* === AI RESEARCH ENGINE === */}
-                    <div className="bg-white rounded-[4rem] p-12 shadow-premium border border-slate-100 h-fit">
-                        <div className="flex items-center gap-4 mb-10">
-                            <div className="p-4 bg-blue-100 text-blue-600 rounded-3xl"><BookOpen size={32} /></div>
+                    <div className="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-navy-950/10 h-fit">
+                        <div className="flex items-center gap-4 mb-6">
+                            <div className="p-3.5 bg-navy-950 text-gold-300 rounded-2xl"><BookOpen size={26} /></div>
                             <div>
                                 <h3 className="text-2xl font-black text-navy-900 tracking-tight">{t('hub.researchTitle')}</h3>
                                 <p className="text-slate-400 text-xs font-bold uppercase tracking-widest mt-1">{t('hub.researchSubtitle')}</p>

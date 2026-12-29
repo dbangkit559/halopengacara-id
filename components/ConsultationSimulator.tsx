@@ -63,22 +63,22 @@ const ConsultationSimulator: React.FC<SimulatorProps> = ({ onBack, onFindLawyer 
                 <div className="bg-white rounded-[4rem] shadow-3xl overflow-hidden border border-slate-100 flex flex-col min-h-[700px]">
 
                     {/* Header Section */}
-                    <div className="bg-navy-900 p-12 text-white relative shrink-0">
-                        <div className="absolute top-0 right-0 w-[400px] h-[400px] bg-gold-500/10 rounded-full blur-[100px] -mr-40 -mt-40"></div>
-                        <div className="relative z-10 flex flex-col md:flex-row justify-between items-center gap-8">
-                            <div className="flex items-center gap-6">
-                                <div className="p-5 bg-white/10 rounded-[2rem] backdrop-blur-2xl border border-white/10 shadow-2xl">
-                                    <Calculator size={36} className="text-gold-500" />
+                    <div className="bg-navy-950 px-6 py-8 sm:px-10 sm:py-10 text-ivory-50 relative shrink-0 overflow-hidden">
+                        <div className="absolute inset-0 bg-law-lines opacity-25 pointer-events-none" />
+                        <div className="relative z-10 flex flex-col md:flex-row justify-between items-center gap-6">
+                            <div className="flex items-center gap-5">
+                                <div className="p-4 bg-gold-500/15 rounded-2xl border border-gold-400/30">
+                                    <Calculator size={30} className="text-gold-300" />
                                 </div>
                                 <div>
-                                    <h1 className="text-4xl font-black tracking-tighter leading-none mb-2 uppercase italic">{t('sim.title')}</h1>
-                                    <p className="text-slate-400 text-[10px] font-black uppercase tracking-[0.4em]">{t('sim.subtitle')}</p>
+                                    <h1 className="font-serif text-2xl sm:text-4xl font-semibold tracking-tight leading-tight mb-1">{t('sim.title')}</h1>
+                                    <p className="text-ivory-200/75 text-xs sm:text-sm">{t('sim.subtitle')}</p>
                                 </div>
                             </div>
                             {step < 3 && (
-                                <div className="flex items-center gap-3">
+                                <div className="flex items-center gap-2.5">
                                     {[1, 2].map(s => (
-                                        <div key={s} className={`h-2 rounded-full transition-all duration-700 ${step === s ? 'w-16 bg-gold-500 shadow-[0_0_15px_rgba(245,158,11,0.5)]' : 'w-4 bg-white/10'}`}></div>
+                                        <div key={s} className={`h-2 rounded-full transition-all duration-500 ${step === s ? 'w-14 bg-gold-500' : 'w-4 bg-white/20'}`}></div>
                                     ))}
                                 </div>
                             )}
@@ -86,28 +86,28 @@ const ConsultationSimulator: React.FC<SimulatorProps> = ({ onBack, onFindLawyer 
                     </div>
 
                     {/* Content Area */}
-                    <div className="flex-1 p-10 md:p-16 overflow-y-auto custom-scrollbar">
+                    <div className="flex-1 p-6 sm:p-10 md:p-12 overflow-y-auto custom-scrollbar bg-ivory-50">
 
                         {/* STEP 1: CATEGORY SELECTION */}
                         {step === 1 && (
-                            <div className="animate-fade-in-up space-y-12">
+                            <div className="animate-fade-in-up space-y-8">
                                 <div className="text-center max-w-xl mx-auto">
-                                    <h2 className="text-2xl font-black text-navy-900 tracking-tight uppercase mb-4">{t('sim.chooseDomain')}</h2>
-                                    <p className="text-slate-400 text-sm font-medium leading-relaxed">{t('sim.chooseDomainSub')}</p>
+                                    <h2 className="font-serif text-xl sm:text-2xl font-semibold text-navy-950 mb-2">{t('sim.chooseDomain')}</h2>
+                                    <p className="text-navy-700/75 text-sm leading-relaxed">{t('sim.chooseDomainSub')}</p>
                                 </div>
-                                <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                     {CATEGORIES.map(cat => (
                                         <button
                                             key={cat.id}
                                             onClick={() => setCategory(cat.id)}
-                                            className={`p-10 rounded-[3rem] border-4 text-left transition-all duration-500 group relative overflow-hidden ${category === cat.id
-                                                ? 'border-navy-900 bg-navy-900 text-white shadow-2xl scale-105'
-                                                : 'border-slate-50 bg-slate-50/50 hover:border-gold-500/20 hover:bg-white'
+                                            className={`p-6 rounded-2xl border-2 text-left transition-all duration-300 group relative overflow-hidden ${category === cat.id
+                                                ? 'border-navy-950 bg-navy-950 text-ivory-50 shadow-lg'
+                                                : 'border-navy-950/10 bg-white hover:border-gold-500/60 hover:shadow-sm'
                                                 }`}
                                         >
-                                            <div className={`w-16 h-16 rounded-[1.75rem] flex items-center justify-center mb-8 transition-all duration-500 ${category === cat.id
-                                                ? 'bg-gold-500 text-navy-900'
-                                                : 'bg-white text-slate-400 shadow-sm group-hover:bg-gold-50 group-hover:text-gold-500'
+                                            <div className={`w-12 h-12 rounded-xl flex items-center justify-center mb-5 transition-all duration-300 ${category === cat.id
+                                                ? 'bg-gold-500 text-navy-950'
+                                                : 'bg-ivory-100 text-navy-700 group-hover:bg-gold-500/15 group-hover:text-gold-700'
                                                 }`}>
                                                 {cat.icon}
                                             </div>

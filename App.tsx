@@ -946,7 +946,7 @@ const AppContent: React.FC<AppContentProps> = ({
         user={user}
         onLogout={handleLogout}
         onOpenSearch={() => setIsGlobalSearchOpen(true)}
-        darkHeader={['glossary', 'articles', 'article-detail', 'about', 'terms', 'privacy', 'pasal', 'calculator', 'ruang-tanya', 'regulasi', 'linimasa', 'guides', 'templates', 'quiz', 'category-hub', 'contact'].includes(currentPage)}
+        darkHeader={['glossary', 'articles', 'article-detail', 'about', 'terms', 'privacy', 'pasal', 'calculator', 'ruang-tanya', 'regulasi', 'linimasa', 'guides', 'templates', 'quiz', 'category-hub', 'contact', 'ai-hub'].includes(currentPage)}
       />
       <main className="flex-grow">{renderPage()}</main>
       <Footer onNavigate={handleNavigate} />
