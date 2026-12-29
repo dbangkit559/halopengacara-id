@@ -1,6 +1,7 @@
 import React from 'react';
 import { Facebook, Twitter, Instagram, Linkedin, Globe } from 'lucide-react';
 import BrandLogo from './BrandLogo';
+import SubscribeCard from './SubscribeCard';
 import { useLanguage } from '../contexts/LanguageContext';
 import { LAWYER_MARKETPLACE_ENABLED } from '../config/features';
 
@@ -30,9 +31,10 @@ const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             <button onClick={() => onNavigate('home')} className="w-fit mb-6 transition-transform duration-500 hover:scale-[1.02]">
               <BrandLogo tone="light" size={42} />
             </button>
-            <p className="text-ivory-200/80 text-[15px] leading-relaxed max-w-md mb-7">
+            <p className="text-ivory-200/80 text-[15px] leading-relaxed max-w-md mb-6">
               {t('footer.desc')}
             </p>
+            <SubscribeCard className="max-w-md mb-6" />
             <div className="flex gap-2.5">
               {socials.map(s => (
                 <a
