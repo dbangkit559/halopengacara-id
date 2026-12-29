@@ -102,7 +102,7 @@ const LegalQuizPage: React.FC<LegalQuizPageProps> = ({ onBack, onExploreArticles
       </header>
 
       <div className="max-w-5xl mx-auto px-5 sm:px-8 lg:px-10 py-10 sm:py-14">
-        <LegalDisclaimer className="mb-8" />
+        <LegalDisclaimer context="quiz" className="mb-8" />
 
         {/* Filter Kategori */}
         <div className="flex items-center gap-2 overflow-x-auto custom-scrollbar pb-3 mb-6">
@@ -334,7 +334,7 @@ const LegalQuizPage: React.FC<LegalQuizPageProps> = ({ onBack, onExploreArticles
           </div>
         )}
 
-        <LegalDisclaimer variant="full" />
+        <LegalDisclaimer variant="full" context="quiz" />
       </div>
     </div>
   );

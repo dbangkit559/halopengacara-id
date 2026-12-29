@@ -144,7 +144,7 @@ const GlossaryPage: React.FC<GlossaryPageProps> = ({ onBack, onExploreArticles }
       </header>
 
       <div className="max-w-6xl mx-auto px-5 sm:px-8 lg:px-10 py-10 sm:py-14">
-        <LegalDisclaimer className="mb-6" />
+        <LegalDisclaimer context="glossary" className="mb-6" />
 
         {/* Search + filter kategori & abjad */}
         <div className="bg-white rounded-2xl border border-navy-950/[0.07] p-4 sm:p-6 mb-6 space-y-4">

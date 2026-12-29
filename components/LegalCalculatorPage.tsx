@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react';
+import LegalDisclaimer from './LegalDisclaimer';
 import {
   Calculator,
   Briefcase,
@@ -850,20 +851,7 @@ const LegalCalculatorPage: React.FC<LegalCalculatorPageProps> = ({ onBack, onNav
         )}
 
         {/* Mandatory Educational Disclaimer */}
-        <div className="mt-10 bg-white border border-navy-950/10 rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row gap-4 items-start">
-          <AlertTriangle className="text-gold-600 shrink-0 mt-0.5" size={20} />
-          <div className="text-xs sm:text-sm text-navy-800/85 leading-relaxed">
-            <strong className="text-navy-950">Disclaimer Edukasi:</strong> Hasil perhitungan di atas adalah simulasi indikatif untuk tujuan edukasi hukum dan <strong>bukan nasihat hukum resmi</strong>. Kondisi faktual di lapangan (isi perjanjian kerja, wasiat, sengketa harta, atau keberadaan ahli waris golongan lain) dapat memengaruhi perhitungan akhir. Untuk kepastian hukum, konsultasikan dengan advokat atau pengadilan terkait.
-            {onNavigate && (
-              <button
-                onClick={() => onNavigate('pasal')}
-                className="block mt-2 text-navy-950 font-semibold underline underline-offset-4 hover:text-gold-700"
-              >
-                Cek teks lengkap peraturan di halaman Cari Pasal UU →
-              </button>
-            )}
-          </div>
-        </div>
+        <LegalDisclaimer variant="full" context="calculator" className="mt-10" />
       </main>
     </div>
   );

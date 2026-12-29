@@ -66,7 +66,7 @@ const ArticlesList: React.FC<ArticlesListProps> = ({ articles, onArticleClick, o
 
                     {/* Main */}
                     <div className="flex-1 min-w-0">
-                        <LegalDisclaimer className="mb-6" />
+                        <LegalDisclaimer context="articles" className="mb-6" />
                         <div className="bg-ivory-50 rounded-2xl border border-navy-950/[0.07] mb-8 px-5 flex items-center gap-3 focus-within:border-gold-500 transition-colors">
                             <Search className="text-navy-400 shrink-0" size={18} />
                             <input

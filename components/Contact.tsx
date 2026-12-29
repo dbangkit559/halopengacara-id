@@ -147,7 +147,7 @@ const Contact: React.FC = () => {
       </header>
 
       <div className="max-w-6xl mx-auto px-5 sm:px-8 lg:px-10 py-10 sm:py-14">
-        <LegalDisclaimer className="mb-8" />
+        <LegalDisclaimer context="contact" className="mb-8" />
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
           {/* Info Kontak */}

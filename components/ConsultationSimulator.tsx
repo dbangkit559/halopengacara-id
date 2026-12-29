@@ -190,7 +190,7 @@ const ConsultationSimulator: React.FC<SimulatorProps> = ({ onBack, onFindLawyer 
                         {/* STEP 3: RESULTS REPORT */}
                         {step === 3 && simulationResult && (
                             <div className="animate-fade-in-up space-y-12">
-                                <LegalDisclaimer />
+                                <LegalDisclaimer context="simulation" />
 
                                 <header className="flex flex-col md:flex-row justify-between items-center gap-8 bg-slate-50 p-10 rounded-[3rem] border border-slate-100 shadow-inner">
                                     <div className="flex items-center gap-8">
@@ -292,7 +292,7 @@ const ConsultationSimulator: React.FC<SimulatorProps> = ({ onBack, onFindLawyer 
                                     </div>
                                 </div>
 
-                                <LegalDisclaimer />
+                                <LegalDisclaimer context="simulation" />
 
                                 <div className="flex flex-col md:flex-row gap-6 pt-8 border-t border-slate-100">
                                     <button

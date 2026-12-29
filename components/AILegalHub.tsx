@@ -117,7 +117,7 @@ const AILegalHub: React.FC = () => {
                     <p className="text-slate-500 text-xl max-w-2xl mx-auto font-medium">{t('hub.subheading')}</p>
                 </header>
 
-                <LegalDisclaimer className="mb-10" />
+                <LegalDisclaimer context="ai" className="mb-10" />
 
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 mb-12">
 
@@ -259,7 +259,7 @@ const AILegalHub: React.FC = () => {
                                     </div>
                                 </div>
 
-                                <LegalDisclaimer />
+                                <LegalDisclaimer context="ai" />
                             </div>
                         )}
                     </div>
@@ -334,7 +334,7 @@ const AILegalHub: React.FC = () => {
                                     </div>
                                 </div>
 
-                                <LegalDisclaimer />
+                                <LegalDisclaimer context="ai" />
                             </div>
                         )}
                     </div>
@@ -455,7 +455,7 @@ const AILegalHub: React.FC = () => {
                                                 {t('hub.notGroundedNote')}
                                             </p>
                                         )}
-                                        <LegalDisclaimer className="mt-6" />
+                                        <LegalDisclaimer context="ai" className="mt-6" />
                                     </>
                                 )}
                             </div>

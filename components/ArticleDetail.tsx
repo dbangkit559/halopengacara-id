@@ -224,7 +224,7 @@ const ArticleDetail: React.FC<ArticleDetailProps> = ({ article, onBack }) => {
           )}
 
           {/* Disclaimer & Sumber */}
-          <LegalDisclaimer variant="full" className="mt-12" />
+          <LegalDisclaimer variant="full" context="articles" className="mt-12" />
 
           {/* Laporkan Koreksi / Saran Topik */}
           <div className="mt-6 flex justify-end">

@@ -73,7 +73,7 @@ const LegalTemplatesPage: React.FC<LegalTemplatesPageProps> = ({
       </header>
 
       <div className="max-w-6xl mx-auto px-5 sm:px-8 lg:px-10 py-10 sm:py-14">
-        <LegalDisclaimer className="mb-8" />
+        <LegalDisclaimer context="templates" className="mb-8" />
 
         {/* Filter Kategori */}
         <div className="flex items-center gap-2 overflow-x-auto custom-scrollbar pb-3 mb-6">
@@ -226,7 +226,7 @@ const LegalTemplatesPage: React.FC<LegalTemplatesPageProps> = ({
               </div>
             </div>
 
-            <LegalDisclaimer variant="full" />
+            <LegalDisclaimer variant="full" context="templates" />
           </main>
         </div>
       </div>
