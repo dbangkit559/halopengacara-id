@@ -30,6 +30,7 @@ import GlossaryPage from './components/GlossaryPage';
 import LegalGuidesPage from './components/LegalGuidesPage';
 import LegalTemplatesPage from './components/LegalTemplatesPage';
 import LegalArticleLookupPage from './components/LegalArticleLookupPage';
+import LegalCalculatorPage from './components/LegalCalculatorPage';
 import LegalQuizPage from './components/LegalQuizPage';
 import CategoryHubPage from './components/CategoryHubPage';
 import GlobalSearchModal from './components/GlobalSearchModal';
@@ -45,7 +46,7 @@ type Page =
   | 'services' | 'service-detail' | 'lawyer-detail' | 'articles' | 'article-detail'
   | 'publish-article' | 'consultation-list' | 'consultation-room' | 'simulation'
   | 'about' | 'contact' | 'terms' | 'privacy' | 'lawyer-portal' | 'register-client'
-  | 'glossary' | 'guides' | 'templates' | 'pasal' | 'quiz' | 'category-hub';
+  | 'glossary' | 'guides' | 'templates' | 'pasal' | 'calculator' | 'quiz' | 'category-hub';
 
 type SortOption = 'default' | 'rating-desc';
 
@@ -61,7 +62,7 @@ const App: React.FC = () => {
     const params = new URLSearchParams(window.location.search);
     const pageParam = params.get('halaman');
     const validPages: Page[] = [
-      'home', 'articles', 'glossary', 'pasal', 'quiz', 'guides',
+      'home', 'articles', 'glossary', 'pasal', 'calculator', 'quiz', 'guides',
       'templates', 'category-hub', 'ai-hub', 'simulation', 'about', 'contact', 'terms', 'privacy'
     ];
     if (pageParam && validPages.includes(pageParam as Page)) {
@@ -270,6 +271,10 @@ const App: React.FC = () => {
       pasal: {
         title: 'Cari Pasal Undang-Undang Indonesia & Contoh Kasus | Halopengacara.id',
         desc: 'Telusuri isi pasal undang-undang Indonesia lengkap dengan nama peraturan, tahun, penjelasan makna, dan contoh kasus penerapannya.',
+      },
+      calculator: {
+        title: 'Kalkulator Pesangon PHK & Simulasi Waris Indonesia | Halopengacara.id',
+        desc: 'Hitung estimasi uang pesangon dan hak PHK sesuai PP 35/2021 serta simulasi pembagian waris menurut Kompilasi Hukum Islam (KHI) dan KUHPerdata.',
       },
       quiz: {
         title: 'Kuis Mitos vs Fakta Hukum Indonesia | Halopengacara.id',
@@ -611,6 +616,14 @@ const AppContent: React.FC<AppContentProps> = ({
     }
 
     switch (currentPage) {
+      case 'calculator':
+        return (
+          <LegalCalculatorPage
+            onBack={() => setCurrentPage('home')}
+            onNavigate={(page) => setCurrentPage(page as Page)}
+          />
+        );
+
       case 'glossary':
         return (
           <GlossaryPage
@@ -853,7 +866,7 @@ const AppContent: React.FC<AppContentProps> = ({
         user={user}
         onLogout={handleLogout}
         onOpenSearch={() => setIsGlobalSearchOpen(true)}
-        darkHeader={['glossary', 'articles', 'article-detail', 'about', 'terms', 'privacy', 'pasal', 'guides', 'templates', 'quiz', 'category-hub', 'contact'].includes(currentPage)}
+        darkHeader={['glossary', 'articles', 'article-detail', 'about', 'terms', 'privacy', 'pasal', 'calculator', 'guides', 'templates', 'quiz', 'category-hub', 'contact'].includes(currentPage)}
       />
       <main className="flex-grow">{renderPage()}</main>
       <Footer onNavigate={handleNavigate} />
