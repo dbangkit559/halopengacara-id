@@ -8,7 +8,7 @@
       "destination": "/api/sitemap"
     },
     {
-      "source": "/((?!assets/|api/|robots\\.txt|sitemap\\.xml|logo-mark\\.png|hero-law\\.webp).*)",
+      "source": "/((?!assets/|api/|robots\\.txt|sitemap\\.xml|logo-mark\\.png|hero-law\\.webp|hierarki-hukum\\.jpg).*)",
       "destination": "/index.html"
     }
   ],

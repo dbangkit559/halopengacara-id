@@ -103,6 +103,23 @@ const HierarkiHukumPage: React.FC<HierarkiHukumPageProps> = ({ onBack }) => {
       </section>
 
       <main className="max-w-5xl mx-auto px-5 sm:px-8 py-10 sm:py-14">
+        {/* Educational Illustration */}
+        <figure className="mb-10 bg-white border border-navy-950/10 rounded-3xl overflow-hidden shadow-sm">
+          <img
+            src="/hierarki-hukum.jpg"
+            alt="Ilustrasi piramida 7 tingkat hierarki peraturan perundang-undangan Indonesia"
+            className="w-full h-auto object-cover max-h-[380px]"
+          />
+          <figcaption className="px-6 py-4 text-xs sm:text-sm text-navy-700/85 border-t border-navy-950/5 flex flex-wrap items-center justify-between gap-2">
+            <span>
+              Prinsip utama: <strong>Lex superior derogat legi inferiori</strong> (peraturan yang lebih tinggi mengesampingkan peraturan yang lebih rendah).
+            </span>
+            <span className="text-[11px] font-semibold text-gold-700">
+              Sumber: Pasal 7 UU No. 12 Tahun 2011 jo. UU No. 13 Tahun 2022
+            </span>
+          </figcaption>
+        </figure>
+
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Interactive Pyramid */}
           <div className="lg:col-span-7 flex flex-col items-center gap-2.5">
