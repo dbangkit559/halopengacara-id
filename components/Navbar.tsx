@@ -160,7 +160,7 @@ const Navbar: React.FC<NavbarProps> = ({ onNavigate, pendingBookings = 0, user, 
             </button>
 
             {/* Desktop nav */}
-            <nav className="hidden lg:flex items-center gap-9" aria-label="Navigasi utama">
+            <nav className="hidden lg:flex items-center gap-7 whitespace-nowrap" aria-label="Navigasi utama">
               <div
                 className="relative py-2"
                 onMouseEnter={handleMouseEnter}
@@ -207,7 +207,7 @@ const Navbar: React.FC<NavbarProps> = ({ onNavigate, pendingBookings = 0, user, 
                   className={`flex items-center gap-1.5 text-[10.5px] font-semibold uppercase tracking-[0.22em] transition-colors ${showToolsDropdown ? 'text-gold-500' : navLink}`}
                   aria-expanded={showToolsDropdown}
                 >
-                  Alat Bantu
+                  Alat
                   <ChevronDown size={13} className={`transition-transform duration-300 ${showToolsDropdown ? 'rotate-180' : ''}`} />
                 </button>
 
@@ -504,7 +504,7 @@ const Navbar: React.FC<NavbarProps> = ({ onNavigate, pendingBookings = 0, user, 
                   className="flex items-center justify-between w-full text-left py-4 font-serif text-xl text-navy-950 hover:text-gold-700 transition-colors"
                   aria-expanded={mobileToolsOpen}
                 >
-                  Alat Bantu
+                  Alat
                   <ChevronDown size={18} className={`transition-transform duration-300 text-gold-600 ${mobileToolsOpen ? 'rotate-180' : ''}`} />
                 </button>
                 <div className={`transition-all duration-400 ${mobileToolsOpen ? 'max-h-[600px] opacity-100 pb-3 overflow-visible' : 'max-h-0 opacity-0 overflow-hidden'}`}>
