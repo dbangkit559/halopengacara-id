@@ -18,12 +18,14 @@ const LegalTimelinePage: React.FC<LegalTimelinePageProps> = ({ onBack, onNavigat
       <section className="relative bg-navy-950 text-ivory-50 pt-28 pb-14 sm:pt-32 sm:pb-16 overflow-hidden">
         <div className="absolute inset-0 bg-law-lines opacity-25 pointer-events-none" />
         <div className="relative max-w-5xl mx-auto px-5 sm:px-8">
-          <button
-            onClick={onBack}
-            className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-ivory-200/75 hover:text-gold-300 transition-colors mb-6"
-          >
-            <ArrowLeft size={14} /> Kembali ke Beranda
-          </button>
+          <div className="mb-6">
+            <button
+              onClick={onBack}
+              className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-ivory-200/75 hover:text-gold-300 transition-colors"
+            >
+              <ArrowLeft size={14} /> Kembali ke Beranda
+            </button>
+          </div>
 
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gold-500/15 border border-gold-400/30 text-gold-300 text-[11px] font-semibold uppercase tracking-[0.18em] mb-5">
             <History size={13} /> Linimasa Hukum Indonesia
