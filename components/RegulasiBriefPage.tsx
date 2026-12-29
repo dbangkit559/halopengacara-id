@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
   ArrowLeft,
   Search,
@@ -12,8 +12,10 @@ import {
 import {
   REGULASI_BRIEFS,
   REGULASI_CATEGORIES,
+  RegulasiBrief,
   RegulasiStatus,
 } from '../constants/regulasiBrief';
+import { supabase } from '../services/supabase';
 import LegalDisclaimer from './LegalDisclaimer';
 
 interface RegulasiBriefPageProps {
@@ -30,10 +32,49 @@ const STATUS_STYLE: Record<RegulasiStatus, string> = {
 const RegulasiBriefPage: React.FC<RegulasiBriefPageProps> = ({ onBack, onNavigate }) => {
   const [query, setQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<string>('Semua');
+  const [liveBriefs, setLiveBriefs] = useState<RegulasiBrief[]>([]);
+
+  useEffect(() => {
+    if (!supabase) return;
+    let active = true;
+    supabase
+      .from('regulasi_briefs')
+      .select('*')
+      .order('created_at', { ascending: false })
+      .then(({ data, error }) => {
+        if (error || !Array.isArray(data) || !active) return;
+        const mapped: RegulasiBrief[] = data.map((row: any) => ({
+          id: String(row.id),
+          title: String(row.title),
+          number: String(row.number),
+          category: (row.category || 'Bisnis & Korporasi') as RegulasiBrief['category'],
+          status: (row.status || 'Masih Berlaku') as RegulasiStatus,
+          enactedDate: String(row.enacted_date || '-'),
+          effectiveDate: String(row.effective_date || '-'),
+          summary: String(row.summary || ''),
+          whoIsAffected: Array.isArray(row.who_is_affected) ? row.who_is_affected : [],
+          keyPoints: Array.isArray(row.key_points) ? row.key_points : [],
+          officialSourceUrl: String(row.official_source_url || 'https://peraturan.bpk.go.id/'),
+          officialSourceLabel: String(row.official_source_label || 'JDIH BPK RI'),
+        }));
+        setLiveBriefs(mapped);
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const allBriefs = useMemo(() => {
+    const seen = new Set(liveBriefs.map((b) => b.number.toLowerCase().trim()));
+    return [
+      ...liveBriefs,
+      ...REGULASI_BRIEFS.filter((b) => !seen.has(b.number.toLowerCase().trim())),
+    ];
+  }, [liveBriefs]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return REGULASI_BRIEFS.filter((item) => {
+    return allBriefs.filter((item) => {
       const matchCat = selectedCategory === 'Semua' || item.category === selectedCategory;
       if (!matchCat) return false;
       if (!q) return true;
@@ -44,7 +85,7 @@ const RegulasiBriefPage: React.FC<RegulasiBriefPageProps> = ({ onBack, onNavigat
         item.keyPoints.some((p) => p.toLowerCase().includes(q))
       );
     });
-  }, [query, selectedCategory]);
+  }, [query, selectedCategory, allBriefs]);
 
   return (
     <div className="min-h-screen bg-ivory-50 text-navy-950">
