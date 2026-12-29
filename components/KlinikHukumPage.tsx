@@ -8,6 +8,8 @@ import {
   BookOpenCheck,
   AlertTriangle,
   Scale,
+  Send,
+  CheckCircle2,
 } from 'lucide-react';
 import { KLINIK_CATEGORIES, KLINIK_ENTRIES, KlinikEntry } from '../constants/klinikHukum';
 
@@ -20,6 +22,50 @@ const KlinikHukumPage: React.FC<KlinikHukumPageProps> = ({ onBack, onNavigate })
   const [query, setQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<string>('Semua');
   const [openId, setOpenId] = useState<string | null>(KLINIK_ENTRIES[0]?.id || null);
+
+  // --- Form Ajukan Pertanyaan ---
+  const [askName, setAskName] = useState('');
+  const [askEmail, setAskEmail] = useState('');
+  const [askCategory, setAskCategory] = useState<string>(KLINIK_CATEGORIES[0]);
+  const [askQuestion, setAskQuestion] = useState('');
+  const [askStatus, setAskStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
+  const [askError, setAskError] = useState('');
+
+  const handleAskSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setAskError('');
+    if (!askName.trim() || !askEmail.trim() || !askQuestion.trim()) {
+      setAskError('Mohon lengkapi nama, email, dan pertanyaan Anda.');
+      return;
+    }
+    setAskStatus('submitting');
+    try {
+      const res = await fetch('https://formsubmit.co/ajax/info@halopengacara.id', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          _subject: `[Klinik Hukum] Pertanyaan Baru - ${askCategory}`,
+          _template: 'table',
+          _captcha: 'false',
+          Nama: askName.trim(),
+          Email: askEmail.trim(),
+          Kategori: askCategory,
+          Pertanyaan: askQuestion.trim(),
+        }),
+      });
+      if (!res.ok) throw new Error('Gagal mengirim');
+      setAskStatus('success');
+      setAskName('');
+      setAskEmail('');
+      setAskQuestion('');
+    } catch {
+      setAskStatus('error');
+      setAskError('Gagal mengirim otomatis. Anda bisa kirim langsung melalui tombol email di bawah.');
+    }
+  };
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -170,6 +216,122 @@ const KlinikHukumPage: React.FC<KlinikHukumPageProps> = ({ onBack, onNavigate })
             })}
           </div>
         )}
+
+        {/* Form Ajukan Pertanyaan */}
+        <section id="ajukan-pertanyaan" className="mt-12 bg-white border border-navy-950/10 rounded-3xl p-6 sm:p-8 shadow-sm">
+          <div className="mb-6">
+            <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gold-500/15 text-gold-800 text-[10px] font-semibold uppercase tracking-wider mb-3">
+              <Send size={12} /> Ajukan Pertanyaan
+            </span>
+            <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-navy-950 mb-2">
+              Punya Pertanyaan Hukum yang Belum Ada di Arsip?
+            </h2>
+            <p className="text-sm text-navy-700/80 leading-relaxed">
+              Kirim pertanyaan Anda ke tim redaksi <strong>info@halopengacara.id</strong>. Pertanyaan terpilih akan dikurasi dan ditambahkan sebagai materi edukasi di Klinik Hukum.
+            </p>
+          </div>
+
+          {askStatus === 'success' ? (
+            <div className="bg-emerald-50 border border-emerald-200 rounded-2xl p-6 text-emerald-900 flex items-start gap-3">
+              <CheckCircle2 size={22} className="shrink-0 mt-0.5 text-emerald-600" />
+              <div>
+                <p className="font-semibold mb-1">Pertanyaan berhasil dikirim!</p>
+                <p className="text-sm text-emerald-800/90">
+                  Terima kasih sudah berkontribusi. Pertanyaan Anda sudah masuk ke redaksi info@halopengacara.id untuk ditinjau dan dikurasi.
+                </p>
+                <button
+                  onClick={() => setAskStatus('idle')}
+                  className="mt-3 text-xs font-semibold underline underline-offset-4 hover:text-emerald-950"
+                >
+                  Ajukan pertanyaan lain
+                </button>
+              </div>
+            </div>
+          ) : (
+            <form onSubmit={handleAskSubmit} className="space-y-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-xs font-semibold uppercase tracking-wider text-navy-700 mb-1.5">
+                    Nama Lengkap
+                  </label>
+                  <input
+                    type="text"
+                    value={askName}
+                    onChange={(e) => setAskName(e.target.value)}
+                    placeholder="Contoh: Budi Santoso"
+                    className="w-full px-4 py-3 rounded-xl border border-navy-950/15 bg-ivory-50 text-navy-950 text-sm focus:outline-none focus:ring-2 focus:ring-gold-500/50"
+                    required
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold uppercase tracking-wider text-navy-700 mb-1.5">
+                    Email
+                  </label>
+                  <input
+                    type="email"
+                    value={askEmail}
+                    onChange={(e) => setAskEmail(e.target.value)}
+                    placeholder="nama@email.com"
+                    className="w-full px-4 py-3 rounded-xl border border-navy-950/15 bg-ivory-50 text-navy-950 text-sm focus:outline-none focus:ring-2 focus:ring-gold-500/50"
+                    required
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold uppercase tracking-wider text-navy-700 mb-1.5">
+                  Kategori Hukum
+                </label>
+                <select
+                  value={askCategory}
+                  onChange={(e) => setAskCategory(e.target.value)}
+                  className="w-full px-4 py-3 rounded-xl border border-navy-950/15 bg-ivory-50 text-navy-950 text-sm focus:outline-none focus:ring-2 focus:ring-gold-500/50"
+                >
+                  {KLINIK_CATEGORIES.map((cat) => (
+                    <option key={cat} value={cat}>
+                      {cat}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold uppercase tracking-wider text-navy-700 mb-1.5">
+                  Pertanyaan Anda
+                </label>
+                <textarea
+                  rows={4}
+                  value={askQuestion}
+                  onChange={(e) => setAskQuestion(e.target.value)}
+                  placeholder="Tuliskan kronologi singkat dan pertanyaan hukum Anda tanpa mencantumkan data pribadi rahasia (seperti NIK/nomor rekening)..."
+                  className="w-full px-4 py-3 rounded-xl border border-navy-950/15 bg-ivory-50 text-navy-950 text-sm focus:outline-none focus:ring-2 focus:ring-gold-500/50 resize-y"
+                  required
+                />
+              </div>
+
+              {askError && (
+                <div className="bg-red-50 border border-red-200 text-red-800 text-xs rounded-xl p-3">
+                  {askError}{' '}
+                  <a
+                    href={`mailto:info@halopengacara.id?subject=${encodeURIComponent(`[Klinik Hukum] ${askCategory}`)}&body=${encodeURIComponent(`Nama: ${askName}\nEmail: ${askEmail}\n\nPertanyaan:\n${askQuestion}`)}`}
+                    className="font-semibold underline underline-offset-2"
+                  >
+                    Buka Email
+                  </a>
+                </div>
+              )}
+
+              <button
+                type="submit"
+                disabled={askStatus === 'submitting'}
+                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-navy-950 text-white text-sm font-semibold hover:bg-navy-900 transition-colors disabled:opacity-60"
+              >
+                <Send size={15} />
+                {askStatus === 'submitting' ? 'Mengirim...' : 'Kirim Pertanyaan'}
+              </button>
+            </form>
+          )}
+        </section>
 
         {/* Mandatory Educational Disclaimer */}
         <div className="mt-10 bg-white border border-navy-950/10 rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row gap-4 items-start">
