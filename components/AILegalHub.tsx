@@ -381,7 +381,7 @@ const AILegalHub: React.FC = () => {
                 </div>
 
                 {/* === OFFICIAL DOCUMENT SEARCH === */}
-                <div className="bg-navy-900 rounded-[4rem] p-12 shadow-3xl overflow-hidden relative border border-navy-800">
+                <div className="bg-navy-900 rounded-3xl p-6 sm:p-10 shadow-3xl overflow-hidden relative border border-navy-800">
                     <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-blue-500/10 rounded-full blur-[100px] -mr-32 -mt-32 pointer-events-none"></div>
 
                     <div className="relative z-10">

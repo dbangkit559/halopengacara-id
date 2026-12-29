@@ -939,7 +939,7 @@ const AppContent: React.FC<AppContentProps> = ({
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 flex flex-col font-sans selection:bg-gold-500/30 selection:text-navy-900 relative">
+    <div className="min-h-screen bg-slate-50 flex flex-col font-sans selection:bg-gold-500/30 selection:text-navy-900 relative overflow-x-hidden">
       <Navbar
         onNavigate={handleNavigate}
         pendingBookings={bookings.filter(b => b.status === 'PENDING').length}

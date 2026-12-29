@@ -60,7 +60,7 @@ const ConsultationSimulator: React.FC<SimulatorProps> = ({ onBack, onFindLawyer 
     return (
         <div className="min-h-screen bg-slate-50 pt-32 pb-24 font-sans selection:bg-gold-500/30">
             <div className="max-w-5xl mx-auto px-6">
-                <div className="bg-white rounded-[4rem] shadow-3xl overflow-hidden border border-slate-100 flex flex-col min-h-[700px]">
+                <div className="bg-white rounded-3xl sm:rounded-[3rem] shadow-3xl overflow-hidden border border-slate-100 flex flex-col min-h-[600px]">
 
                     {/* Header Section */}
                     <div className="bg-navy-950 px-6 py-8 sm:px-10 sm:py-10 text-ivory-50 relative shrink-0 overflow-hidden">
@@ -140,7 +140,7 @@ const ConsultationSimulator: React.FC<SimulatorProps> = ({ onBack, onFindLawyer 
                                                 value={description}
                                                 onChange={(e) => setDescription(e.target.value)}
                                                 placeholder={t('sim.placeholder')}
-                                                className="w-full h-80 p-10 bg-slate-50 border-4 border-slate-100 rounded-[3rem] outline-none focus:bg-white focus:border-navy-900 transition-all font-medium text-lg text-slate-700 resize-none custom-scrollbar shadow-inner"
+                                                className="w-full h-56 sm:h-80 p-5 sm:p-8 bg-slate-50 border-2 border-slate-200 rounded-2xl sm:rounded-3xl outline-none focus:bg-white focus:border-navy-900 transition-all font-medium text-base sm:text-lg text-slate-700 resize-none custom-scrollbar shadow-inner"
                                             />
                                             <div className="absolute bottom-10 right-10 flex items-center gap-2 px-4 py-2 bg-white rounded-full shadow-sm border border-slate-100">
                                                 <div className={`w-1.5 h-1.5 rounded-full ${description.length > 20 ? 'bg-green-500' : 'bg-slate-300'}`}></div>
@@ -194,7 +194,7 @@ const ConsultationSimulator: React.FC<SimulatorProps> = ({ onBack, onFindLawyer 
                             <div className="animate-fade-in-up space-y-12">
                                 <LegalDisclaimer context="simulation" />
 
-                                <header className="flex flex-col md:flex-row justify-between items-center gap-8 bg-slate-50 p-10 rounded-[3rem] border border-slate-100 shadow-inner">
+                                <header className="flex flex-col md:flex-row justify-between items-center gap-6 bg-slate-50 p-6 sm:p-8 rounded-2xl sm:rounded-3xl border border-slate-100 shadow-inner">
                                     <div className="flex items-center gap-8">
                                         <div className="w-24 h-24 bg-navy-900 text-gold-500 rounded-[2rem] flex items-center justify-center shadow-2xl shadow-navy-900/20">
                                             <ClipboardCheck size={44} />
@@ -221,7 +221,7 @@ const ConsultationSimulator: React.FC<SimulatorProps> = ({ onBack, onFindLawyer 
                                 </header>
 
                                 <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-                                    <div className="bg-white p-10 rounded-[3rem] border border-slate-100 shadow-xl flex flex-col items-center text-center group hover:border-gold-500/30 transition-all">
+                                    <div className="bg-white p-6 sm:p-8 rounded-2xl sm:rounded-3xl border border-slate-100 shadow-xl flex flex-col items-center text-center group hover:border-gold-500/30 transition-all">
                                         <div className="w-14 h-14 bg-gold-50 text-gold-600 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
                                             <DollarSign size={28} />
                                         </div>
@@ -229,14 +229,14 @@ const ConsultationSimulator: React.FC<SimulatorProps> = ({ onBack, onFindLawyer 
                                         <p className="text-2xl font-black text-navy-900 tracking-tighter">Rp {(simulationResult.costMin / 1000000).toFixed(1)}jt - {(simulationResult.costMax / 1000000).toFixed(1)}jt</p>
                                         <p className="text-[10px] text-slate-400 mt-2 leading-snug">Kisaran simulasi edukatif, bukan tarif resmi.</p>
                                     </div>
-                                    <div className="bg-white p-10 rounded-[3rem] border border-slate-100 shadow-xl flex flex-col items-center text-center group hover:border-blue-500/30 transition-all">
+                                    <div className="bg-white p-6 sm:p-8 rounded-2xl sm:rounded-3xl border border-slate-100 shadow-xl flex flex-col items-center text-center group hover:border-blue-500/30 transition-all">
                                         <div className="w-14 h-14 bg-blue-50 text-blue-600 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
                                             <Clock size={28} />
                                         </div>
                                         <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-2">{t('sim.duration')}</p>
                                         <p className="text-2xl font-black text-navy-900 tracking-tighter">{simulationResult.timeframe}</p>
                                     </div>
-                                    <div className="bg-white p-10 rounded-[3rem] border border-slate-100 shadow-xl flex flex-col items-center text-center group hover:border-purple-500/30 transition-all">
+                                    <div className="bg-white p-6 sm:p-8 rounded-2xl sm:rounded-3xl border border-slate-100 shadow-xl flex flex-col items-center text-center group hover:border-purple-500/30 transition-all">
                                         <div className="w-14 h-14 bg-purple-50 text-purple-600 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
                                             <LayoutList size={28} />
                                         </div>
@@ -264,7 +264,7 @@ const ConsultationSimulator: React.FC<SimulatorProps> = ({ onBack, onFindLawyer 
                                         <h3 className="text-xl font-black text-navy-900 tracking-tight uppercase flex items-center gap-3">
                                             <div className="w-1.5 h-6 bg-blue-500 rounded-full"></div> {t('sim.strategicAnalysis')}
                                         </h3>
-                                        <div className="bg-navy-900 p-10 rounded-[3rem] text-white relative overflow-hidden shadow-2xl group">
+                                        <div className="bg-navy-900 p-5 sm:p-8 rounded-2xl sm:rounded-3xl text-white relative overflow-hidden shadow-2xl group">
                                             <div className="absolute top-0 right-0 p-8 opacity-5 group-hover:opacity-10 transition-opacity"><Zap size={100} /></div>
                                             <div className="relative z-10">
                                                 <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
@@ -350,7 +350,7 @@ const ConsultationSimulator: React.FC<SimulatorProps> = ({ onBack, onFindLawyer 
 
                     {/* Footer Navigation */}
                     {step < 3 && !isAnalyzing && (
-                        <div className="p-10 border-t bg-slate-50/30 flex justify-between shrink-0 px-16">
+                        <div className="p-5 sm:p-8 border-t bg-slate-50/30 flex justify-between gap-3 shrink-0 sm:px-12">
                             <button onClick={onBack} className="flex items-center gap-3 text-slate-400 font-black uppercase tracking-widest text-[10px] hover:text-navy-900 transition-colors">
                                 <ArrowLeft size={18} /> {t('sim.cancelExit')}
                             </button>
