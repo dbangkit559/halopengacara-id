@@ -84,9 +84,21 @@ const LegalTimelinePage: React.FC<LegalTimelinePageProps> = ({ onBack, onNavigat
                 <h3 className="font-serif text-lg sm:text-xl font-semibold text-navy-950 mb-2">
                   {m.title}
                 </h3>
-                <p className="text-sm text-navy-800/85 leading-relaxed">
+                <p className="text-sm font-medium text-navy-900 leading-relaxed mb-3">
                   {m.summary}
                 </p>
+                {m.story && m.story.length > 0 && (
+                  <div className="space-y-2.5 text-sm text-navy-800/85 leading-relaxed mb-4">
+                    {m.story.map((para, i) => (
+                      <p key={i}>{para}</p>
+                    ))}
+                  </div>
+                )}
+                {m.impact && (
+                  <div className="rounded-xl bg-ivory-50 border border-navy-950/10 px-4 py-3 text-xs sm:text-sm text-navy-800/90 leading-relaxed">
+                    <strong className="text-navy-950">Dampak Utama:</strong> {m.impact}
+                  </div>
+                )}
                 {m.sourceUrl && (
                   <a
                     href={m.sourceUrl}
