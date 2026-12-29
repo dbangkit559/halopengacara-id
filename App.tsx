@@ -47,7 +47,7 @@ type Page =
   | 'services' | 'service-detail' | 'lawyer-detail' | 'articles' | 'article-detail'
   | 'publish-article' | 'consultation-list' | 'consultation-room' | 'simulation'
   | 'about' | 'contact' | 'terms' | 'privacy' | 'lawyer-portal' | 'register-client'
-  | 'glossary' | 'guides' | 'templates' | 'pasal' | 'calculator' | 'klinik' | 'quiz' | 'category-hub';
+  | 'glossary' | 'guides' | 'templates' | 'pasal' | 'calculator' | 'ruang-tanya' | 'quiz' | 'category-hub';
 
 type SortOption = 'default' | 'rating-desc';
 
@@ -63,7 +63,7 @@ const App: React.FC = () => {
     const params = new URLSearchParams(window.location.search);
     const pageParam = params.get('halaman');
     const validPages: Page[] = [
-      'home', 'articles', 'glossary', 'pasal', 'calculator', 'klinik', 'quiz', 'guides',
+      'home', 'articles', 'glossary', 'pasal', 'calculator', 'ruang-tanya', 'quiz', 'guides',
       'templates', 'category-hub', 'ai-hub', 'simulation', 'about', 'contact', 'terms', 'privacy'
     ];
     if (pageParam && validPages.includes(pageParam as Page)) {
@@ -277,7 +277,7 @@ const App: React.FC = () => {
         title: 'Kalkulator Pesangon PHK & Simulasi Waris Indonesia | Halopengacara.id',
         desc: 'Hitung estimasi uang pesangon dan hak PHK sesuai PP 35/2021 serta simulasi pembagian waris menurut Kompilasi Hukum Islam (KHI) dan KUHPerdata.',
       },
-      klinik: {
+      'ruang-tanya': {
         title: 'Ruang Tanya Halopengacara — Tanya-Jawab Hukum Indonesia | Halopengacara.id',
         desc: 'Arsip tanya-jawab persoalan hukum sehari-hari di Indonesia lengkap dengan pembahasan ringkas dan dasar hukum resmi.',
       },
@@ -621,7 +621,7 @@ const AppContent: React.FC<AppContentProps> = ({
     }
 
     switch (currentPage) {
-      case 'klinik':
+      case 'ruang-tanya':
         return (
           <KlinikHukumPage
             onBack={() => setCurrentPage('home')}
@@ -879,7 +879,7 @@ const AppContent: React.FC<AppContentProps> = ({
         user={user}
         onLogout={handleLogout}
         onOpenSearch={() => setIsGlobalSearchOpen(true)}
-        darkHeader={['glossary', 'articles', 'article-detail', 'about', 'terms', 'privacy', 'pasal', 'calculator', 'klinik', 'guides', 'templates', 'quiz', 'category-hub', 'contact'].includes(currentPage)}
+        darkHeader={['glossary', 'articles', 'article-detail', 'about', 'terms', 'privacy', 'pasal', 'calculator', 'ruang-tanya', 'guides', 'templates', 'quiz', 'category-hub', 'contact'].includes(currentPage)}
       />
       <main className="flex-grow">{renderPage()}</main>
       <Footer onNavigate={handleNavigate} />
