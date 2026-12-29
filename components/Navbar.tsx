@@ -26,10 +26,13 @@ const Navbar: React.FC<NavbarProps> = ({ onNavigate, pendingBookings = 0, user, 
   const [isOpen, setIsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [showDropdown, setShowDropdown] = useState(false);
+  const [showToolsDropdown, setShowToolsDropdown] = useState(false);
   const [showUserDropdown, setShowUserDropdown] = useState(false);
   const [showLangDropdown, setShowLangDropdown] = useState(false);
   const [mobileLayananOpen, setMobileLayananOpen] = useState(false);
+  const [mobileToolsOpen, setMobileToolsOpen] = useState(false);
   const timeoutRef = useRef<number | null>(null);
+  const toolsTimeoutRef = useRef<number | null>(null);
   const userTimeoutRef = useRef<number | null>(null);
   const langTimeoutRef = useRef<number | null>(null);
 
@@ -58,9 +61,11 @@ const Navbar: React.FC<NavbarProps> = ({ onNavigate, pendingBookings = 0, user, 
     onNavigate(page);
     setIsOpen(false);
     setShowDropdown(false);
+    setShowToolsDropdown(false);
     setShowUserDropdown(false);
     setShowLangDropdown(false);
     setMobileLayananOpen(false);
+    setMobileToolsOpen(false);
   };
 
   const handleMouseEnter = () => {
@@ -69,6 +74,14 @@ const Navbar: React.FC<NavbarProps> = ({ onNavigate, pendingBookings = 0, user, 
   };
   const handleMouseLeave = () => {
     timeoutRef.current = window.setTimeout(() => setShowDropdown(false), 180);
+  };
+
+  const handleToolsEnter = () => {
+    if (toolsTimeoutRef.current) window.clearTimeout(toolsTimeoutRef.current);
+    setShowToolsDropdown(true);
+  };
+  const handleToolsLeave = () => {
+    toolsTimeoutRef.current = window.setTimeout(() => setShowToolsDropdown(false), 180);
   };
 
   const handleUserMouseEnter = () => {
@@ -87,16 +100,19 @@ const Navbar: React.FC<NavbarProps> = ({ onNavigate, pendingBookings = 0, user, 
     langTimeoutRef.current = window.setTimeout(() => setShowLangDropdown(false), 180);
   };
 
-  const services = [
+  const eduItems = [
     ...(LAWYER_MARKETPLACE_ENABLED ? [{ id: 'services', label: t('nav.paketLegalitas'), desc: t('nav.paketLegalitasDesc'), icon: <Scale size={16} /> }] : []),
     { id: 'category-hub', label: t('nav.hubKategori'), desc: t('nav.hubKategoriDesc'), icon: <Layers size={16} /> },
     { id: 'pasal', label: t('nav.cariPasal'), desc: t('nav.cariPasalDesc'), icon: <FileSearch size={16} /> },
-    { id: 'calculator', label: t('nav.kalkulatorHukum'), desc: t('nav.kalkulatorHukumDesc'), icon: <Calculator size={16} /> },
-    { id: 'ruang-tanya', label: t('nav.klinikHukum'), desc: t('nav.klinikHukumDesc'), icon: <MessageCircleQuestion size={16} /> },
     { id: 'regulasi', label: t('nav.ringkasanRegulasi'), desc: t('nav.ringkasanRegulasiDesc'), icon: <ScrollText size={16} /> },
-    { id: 'quiz', label: t('nav.kuisHukum'), desc: t('nav.kuisHukumDesc'), icon: <HelpCircle size={16} /> },
+    { id: 'ruang-tanya', label: t('nav.klinikHukum'), desc: t('nav.klinikHukumDesc'), icon: <MessageCircleQuestion size={16} /> },
     { id: 'guides', label: t('nav.panduanAlur'), desc: t('nav.panduanAlurDesc'), icon: <ListChecks size={16} /> },
     { id: 'templates', label: t('nav.contohSurat'), desc: t('nav.contohSuratDesc'), icon: <FileText size={16} /> },
+    { id: 'quiz', label: t('nav.kuisHukum'), desc: t('nav.kuisHukumDesc'), icon: <HelpCircle size={16} /> },
+  ];
+
+  const toolItems = [
+    { id: 'calculator', label: t('nav.kalkulatorHukum'), desc: t('nav.kalkulatorHukumDesc'), icon: <Calculator size={16} /> },
     { id: 'ai-hub', label: t('nav.aiLegalHub'), desc: t('nav.aiLegalHubDesc'), icon: <Sparkles size={16} /> },
     { id: 'simulation', label: t('nav.simulasiKasus'), desc: t('nav.simulasiKasusDesc'), icon: <Sparkle size={16} /> },
   ];
@@ -154,14 +170,51 @@ const Navbar: React.FC<NavbarProps> = ({ onNavigate, pendingBookings = 0, user, 
                   className={`flex items-center gap-1.5 text-[10.5px] font-semibold uppercase tracking-[0.22em] transition-colors ${showDropdown ? 'text-gold-500' : navLink}`}
                   aria-expanded={showDropdown}
                 >
-                  {t('nav.layanan')}
+                  Edukasi
                   <ChevronDown size={13} className={`transition-transform duration-300 ${showDropdown ? 'rotate-180' : ''}`} />
                 </button>
 
                 {showDropdown && (
                   <div className="absolute top-full left-1/2 -translate-x-1/2 pt-3 w-80 animate-fade-in-up">
+                    <div className="bg-ivory-50 border border-navy-950/[0.07] shadow-premium rounded-2xl p-2 max-h-[75vh] overflow-y-auto">
+                      {eduItems.map(item => (
+                        <button
+                          key={item.id}
+                          onClick={() => handleNavClick(item.id)}
+                          className="w-full text-left p-3.5 rounded-xl hover:bg-ivory-100 transition-colors flex items-start gap-3.5 group/item"
+                        >
+                          <span className="mt-0.5 w-9 h-9 rounded-full bg-navy-950 text-gold-400 flex items-center justify-center shrink-0 group-hover/item:bg-gold-500 group-hover/item:text-navy-950 transition-colors">
+                            {item.icon}
+                          </span>
+                          <span className="flex-1">
+                            <span className="block font-serif text-[15px] text-navy-950 leading-snug">{item.label}</span>
+                            <span className="block text-[11px] text-navy-500 mt-0.5 leading-snug">{item.desc}</span>
+                          </span>
+                          <ChevronRight size={14} className="text-navy-300 mt-2 opacity-0 group-hover/item:opacity-100 group-hover/item:translate-x-0.5 transition-all" />
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
+
+              <div
+                className="relative py-2"
+                onMouseEnter={handleToolsEnter}
+                onMouseLeave={handleToolsLeave}
+              >
+                <button
+                  className={`flex items-center gap-1.5 text-[10.5px] font-semibold uppercase tracking-[0.22em] transition-colors ${showToolsDropdown ? 'text-gold-500' : navLink}`}
+                  aria-expanded={showToolsDropdown}
+                >
+                  Alat Bantu
+                  <ChevronDown size={13} className={`transition-transform duration-300 ${showToolsDropdown ? 'rotate-180' : ''}`} />
+                </button>
+
+                {showToolsDropdown && (
+                  <div className="absolute top-full left-1/2 -translate-x-1/2 pt-3 w-80 animate-fade-in-up">
                     <div className="bg-ivory-50 border border-navy-950/[0.07] shadow-premium rounded-2xl p-2">
-                      {services.map(item => (
+                      {toolItems.map(item => (
                         <button
                           key={item.id}
                           onClick={() => handleNavClick(item.id)}
@@ -422,12 +475,12 @@ const Navbar: React.FC<NavbarProps> = ({ onNavigate, pendingBookings = 0, user, 
                   className="flex items-center justify-between w-full text-left py-4 font-serif text-xl text-navy-950 hover:text-gold-700 transition-colors"
                   aria-expanded={mobileLayananOpen}
                 >
-                  {t('nav.layanan')}
+                  Edukasi
                   <ChevronDown size={18} className={`transition-transform duration-300 text-gold-600 ${mobileLayananOpen ? 'rotate-180' : ''}`} />
                 </button>
                 <div className={`transition-all duration-400 ${mobileLayananOpen ? 'max-h-[1400px] opacity-100 pb-3 overflow-visible' : 'max-h-0 opacity-0 overflow-hidden'}`}>
                   <div className="flex flex-col gap-1.5">
-                    {services.map(item => (
+                    {eduItems.map(item => (
                       <button
                         key={item.id}
                         onClick={() => handleNavClick(item.id)}
@@ -439,6 +492,36 @@ const Navbar: React.FC<NavbarProps> = ({ onNavigate, pendingBookings = 0, user, 
                           <span className="block text-[11px] text-navy-500 mt-0.5">{item.desc}</span>
                         </span>
                         <ChevronRight size={14} className="text-navy-300" />
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              <div className="border-b border-navy-950/[0.06]">
+                <button
+                  onClick={() => setMobileToolsOpen(!mobileToolsOpen)}
+                  className="flex items-center justify-between w-full text-left py-4 font-serif text-xl text-navy-950 hover:text-gold-700 transition-colors"
+                  aria-expanded={mobileToolsOpen}
+                >
+                  Alat Bantu
+                  <ChevronDown size={18} className={`transition-transform duration-300 text-gold-600 ${mobileToolsOpen ? 'rotate-180' : ''}`} />
+                </button>
+                <div className={`transition-all duration-400 ${mobileToolsOpen ? 'max-h-[600px] opacity-100 pb-3 overflow-visible' : 'max-h-0 opacity-0 overflow-hidden'}`}>
+                  <div className="flex flex-col gap-1.5">
+                    {toolItems.map(item => (
+                      <button
+                        key={item.id}
+                        onClick={() => handleNavClick(item.id)}
+                        className="text-left p-3 rounded-xl bg-ivory-100/70 hover:bg-ivory-200/70 transition-colors flex items-center gap-3"
+                      >
+                        <span className="w-8 h-8 rounded-full bg-navy-950 text-gold-400 flex items-center justify-center shrink-0">
+                          {item.icon}
+                        </span>
+                        <span className="flex-1 min-w-0">
+                          <span className="block font-serif text-sm text-navy-950">{item.label}</span>
+                          <span className="block text-[10px] text-navy-500 truncate">{item.desc}</span>
+                        </span>
                       </button>
                     ))}
                   </div>
