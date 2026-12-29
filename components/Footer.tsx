@@ -60,6 +60,8 @@ const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                 <li><button onClick={() => onNavigate('pasal')} className="hover:text-gold-300 transition-colors text-left">{t('nav.cariPasal')}</button></li>
                 <li><button onClick={() => onNavigate('regulasi')} className="hover:text-gold-300 transition-colors text-left">{t('nav.ringkasanRegulasi')}</button></li>
                 <li><button onClick={() => onNavigate('linimasa')} className="hover:text-gold-300 transition-colors text-left">Linimasa Hukum</button></li>
+                <li><button onClick={() => onNavigate('yurisprudensi')} className="hover:text-gold-300 transition-colors text-left">Putusan &amp; Yurisprudensi</button></li>
+                <li><button onClick={() => onNavigate('flashcard')} className="hover:text-gold-300 transition-colors text-left">Flashcard Istilah</button></li>
                 <li><button onClick={() => onNavigate('ruang-tanya')} className="hover:text-gold-300 transition-colors text-left">{t('nav.klinikHukum')}</button></li>
                 <li><button onClick={() => onNavigate('guides')} className="hover:text-gold-300 transition-colors text-left">{t('nav.panduanAlur')}</button></li>
                 <li><button onClick={() => onNavigate('templates')} className="hover:text-gold-300 transition-colors text-left">{t('nav.contohSurat')}</button></li>

@@ -34,6 +34,8 @@ import LegalCalculatorPage from './components/LegalCalculatorPage';
 import KlinikHukumPage from './components/KlinikHukumPage';
 import RegulasiBriefPage from './components/RegulasiBriefPage';
 import LegalTimelinePage from './components/LegalTimelinePage';
+import YurisprudensiPage from './components/YurisprudensiPage';
+import FlashcardPage from './components/FlashcardPage';
 import LegalQuizPage from './components/LegalQuizPage';
 import CategoryHubPage from './components/CategoryHubPage';
 import GlobalSearchModal from './components/GlobalSearchModal';
@@ -49,7 +51,7 @@ type Page =
   | 'services' | 'service-detail' | 'lawyer-detail' | 'articles' | 'article-detail'
   | 'publish-article' | 'consultation-list' | 'consultation-room' | 'simulation'
   | 'about' | 'contact' | 'terms' | 'privacy' | 'lawyer-portal' | 'register-client'
-  | 'glossary' | 'guides' | 'templates' | 'pasal' | 'calculator' | 'ruang-tanya' | 'regulasi' | 'linimasa' | 'quiz' | 'category-hub';
+  | 'glossary' | 'guides' | 'templates' | 'pasal' | 'calculator' | 'ruang-tanya' | 'regulasi' | 'linimasa' | 'yurisprudensi' | 'flashcard' | 'quiz' | 'category-hub';
 
 type SortOption = 'default' | 'rating-desc';
 
@@ -63,6 +65,8 @@ const PAGE_TO_PATH: Partial<Record<Page, string>> = {
   'ruang-tanya': '/ruang-tanya',
   regulasi: '/regulasi',
   linimasa: '/linimasa',
+  yurisprudensi: '/yurisprudensi',
+  flashcard: '/flashcard',
   quiz: '/kuis',
   guides: '/panduan',
   templates: '/contoh-surat',
@@ -98,7 +102,7 @@ const App: React.FC = () => {
     const params = new URLSearchParams(window.location.search);
     const pageParam = params.get('halaman');
     const validPages: Page[] = [
-      'home', 'articles', 'glossary', 'pasal', 'calculator', 'ruang-tanya', 'regulasi', 'linimasa', 'quiz', 'guides',
+      'home', 'articles', 'glossary', 'pasal', 'calculator', 'ruang-tanya', 'regulasi', 'linimasa', 'yurisprudensi', 'flashcard', 'quiz', 'guides',
       'templates', 'category-hub', 'ai-hub', 'simulation', 'about', 'contact', 'terms', 'privacy'
     ];
     if (pageParam && validPages.includes(pageParam as Page)) {
@@ -337,6 +341,14 @@ const App: React.FC = () => {
       linimasa: {
         title: 'Peta & Timeline Perubahan Hukum Indonesia | Halopengacara.id',
         desc: 'Garis waktu perubahan regulasi besar Indonesia: perjalanan KUHP, evolusi UU ITE & UU PDP, serta hukum ketenagakerjaan.',
+      },
+      yurisprudensi: {
+        title: 'Ringkasan Putusan & Yurisprudensi Penting | Halopengacara.id',
+        desc: 'Kurasi putusan Mahkamah Konstitusi (MK) dan prinsip yurisprudensi Mahkamah Agung (MA) lengkap dengan kaidah hukumnya.',
+      },
+      flashcard: {
+        title: 'Flashcard Istilah Hukum (Latin & Belanda) | Halopengacara.id',
+        desc: 'Belajar istilah hukum populer secara interaktif dengan kartu bolak-balik (flashcard) dari Pustaka Istilah Halopengacara.id.',
       },
       quiz: {
         title: 'Kuis Mitos vs Fakta Hukum Indonesia | Halopengacara.id',
@@ -672,6 +684,12 @@ const AppContent: React.FC<AppContentProps> = ({
     }
 
     switch (currentPage) {
+      case 'yurisprudensi':
+        return <YurisprudensiPage onBack={() => setCurrentPage('home')} />;
+
+      case 'flashcard':
+        return <FlashcardPage onBack={() => setCurrentPage('home')} />;
+
       case 'linimasa':
         return (
           <LegalTimelinePage
@@ -946,7 +964,7 @@ const AppContent: React.FC<AppContentProps> = ({
         user={user}
         onLogout={handleLogout}
         onOpenSearch={() => setIsGlobalSearchOpen(true)}
-        darkHeader={['glossary', 'articles', 'article-detail', 'about', 'terms', 'privacy', 'pasal', 'calculator', 'ruang-tanya', 'regulasi', 'linimasa', 'guides', 'templates', 'quiz', 'category-hub', 'contact', 'ai-hub'].includes(currentPage)}
+        darkHeader={['glossary', 'articles', 'article-detail', 'about', 'terms', 'privacy', 'pasal', 'calculator', 'ruang-tanya', 'regulasi', 'linimasa', 'yurisprudensi', 'flashcard', 'guides', 'templates', 'quiz', 'category-hub', 'contact', 'ai-hub'].includes(currentPage)}
       />
       <main className="flex-grow">{renderPage()}</main>
       <Footer onNavigate={handleNavigate} />
