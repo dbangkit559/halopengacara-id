@@ -278,7 +278,7 @@ const App: React.FC = () => {
         desc: 'Hitung estimasi uang pesangon dan hak PHK sesuai PP 35/2021 serta simulasi pembagian waris menurut Kompilasi Hukum Islam (KHI) dan KUHPerdata.',
       },
       klinik: {
-        title: 'Klinik Hukum — Tanya-Jawab Hukum Indonesia | Halopengacara.id',
+        title: 'Ruang Tanya Halopengacara — Tanya-Jawab Hukum Indonesia | Halopengacara.id',
         desc: 'Arsip tanya-jawab persoalan hukum sehari-hari di Indonesia lengkap dengan pembahasan ringkas dan dasar hukum resmi.',
       },
       quiz: {

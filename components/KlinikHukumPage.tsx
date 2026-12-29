@@ -47,7 +47,7 @@ const KlinikHukumPage: React.FC<KlinikHukumPageProps> = ({ onBack, onNavigate })
           Accept: 'application/json',
         },
         body: JSON.stringify({
-          _subject: `[Klinik Hukum] Pertanyaan Baru - ${askCategory}`,
+          _subject: `[Ruang Tanya Halopengacara] Pertanyaan Baru - ${askCategory}`,
           _template: 'table',
           _captcha: 'false',
           Nama: askName.trim(),
@@ -105,7 +105,7 @@ const KlinikHukumPage: React.FC<KlinikHukumPageProps> = ({ onBack, onNavigate })
           </div>
 
           <h1 className="font-serif text-3xl sm:text-5xl font-semibold tracking-tight leading-tight mb-4">
-            Klinik Hukum Halopengacara
+            Ruang Tanya Halopengacara
           </h1>
           <p className="text-ivory-200/80 text-base sm:text-lg max-w-2xl leading-relaxed mb-8">
             Arsip tanya-jawab persoalan hukum sehari-hari di Indonesia yang disusun ringkas, mudah dipahami, dan dilengkapi dasar hukum resmi.
@@ -227,7 +227,7 @@ const KlinikHukumPage: React.FC<KlinikHukumPageProps> = ({ onBack, onNavigate })
               Punya Pertanyaan Hukum yang Belum Ada di Arsip?
             </h2>
             <p className="text-sm text-navy-700/80 leading-relaxed">
-              Kirim pertanyaan Anda ke tim redaksi <strong>info@halopengacara.id</strong>. Pertanyaan terpilih akan dikurasi dan ditambahkan sebagai materi edukasi di Klinik Hukum.
+              Kirim pertanyaan Anda ke tim redaksi <strong>info@halopengacara.id</strong>. Pertanyaan terpilih akan dikurasi dan ditambahkan sebagai materi edukasi di Ruang Tanya Halopengacara.
             </p>
           </div>
 
@@ -313,7 +313,7 @@ const KlinikHukumPage: React.FC<KlinikHukumPageProps> = ({ onBack, onNavigate })
                 <div className="bg-red-50 border border-red-200 text-red-800 text-xs rounded-xl p-3">
                   {askError}{' '}
                   <a
-                    href={`mailto:info@halopengacara.id?subject=${encodeURIComponent(`[Klinik Hukum] ${askCategory}`)}&body=${encodeURIComponent(`Nama: ${askName}\nEmail: ${askEmail}\n\nPertanyaan:\n${askQuestion}`)}`}
+                    href={`mailto:info@halopengacara.id?subject=${encodeURIComponent(`[Ruang Tanya Halopengacara] ${askCategory}`)}&body=${encodeURIComponent(`Nama: ${askName}\nEmail: ${askEmail}\n\nPertanyaan:\n${askQuestion}`)}`}
                     className="font-semibold underline underline-offset-2"
                   >
                     Buka Email
@@ -337,7 +337,7 @@ const KlinikHukumPage: React.FC<KlinikHukumPageProps> = ({ onBack, onNavigate })
         <div className="mt-10 bg-white border border-navy-950/10 rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row gap-4 items-start">
           <AlertTriangle className="text-gold-600 shrink-0 mt-0.5" size={20} />
           <div className="text-xs sm:text-sm text-navy-800/85 leading-relaxed">
-            <strong className="text-navy-950">Disclaimer Edukasi:</strong> Seluruh ulasan di Klinik Hukum ini disusun untuk tujuan literasi dan edukasi hukum umum, serta <strong>bukan nasihat hukum resmi</strong>. Untuk kasus spesifik, selalu konsultasikan dengan advokat berlisensi.
+            <strong className="text-navy-950">Disclaimer Edukasi:</strong> Seluruh ulasan di Ruang Tanya Halopengacara ini disusun untuk tujuan literasi dan edukasi hukum umum, serta <strong>bukan nasihat hukum resmi</strong>. Untuk kasus spesifik, selalu konsultasikan dengan advokat berlisensi.
             {onNavigate && (
               <button
                 onClick={() => onNavigate('calculator')}
