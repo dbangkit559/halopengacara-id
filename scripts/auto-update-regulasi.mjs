@@ -40,7 +40,7 @@ async function fetchExistingNumbers() {
 
 async function fetchRecentRegulationNews() {
   const query = encodeURIComponent(
-    '("Undang-Undang" OR "Peraturan Pemerintah" OR "Perpres" OR "Permen") baru berlaku Indonesia'
+    '(site:peraturan.bpk.go.id OR site:jdih.setneg.go.id OR site:mkri.id OR "resmi diundangkan" OR "resmi berlaku") ("Undang-Undang" OR "Peraturan Pemerintah" OR "Perpres") Indonesia'
   );
   const rssUrl = `https://news.google.com/rss/search?q=${query}&hl=id&gl=ID&ceid=ID:id`;
   const res = await fetch(rssUrl);
@@ -53,6 +53,18 @@ async function fetchRecentRegulationNews() {
     items.push({ title: m[1], link: m[2], pubDate: m[3] });
   }
   return items;
+}
+
+const STATUTE_NUMBER_RE = /\b(UU|PP|Perpres|Perppu|Permen|Perma|POJK|SEMA|Inpres|Tap\s+MPR)\b.*\bNo\.?\s*\d+.*\bTahun\s*(19|20)\d{2}\b/i;
+const OFFICIAL_DOMAIN_RE = /^https:\/\/([a-z0-9-]+\.)*(bpk\.go\.id|setneg\.go\.id|kemenkum\.go\.id|kemenkumham\.go\.id|dpr\.go\.id|mkri\.id|mahkamahagung\.go\.id|ojk\.go\.id|pajak\.go\.id|go\.id)(\/|$)/i;
+
+function isValidBrief(item) {
+  const num = String(item.number || '').trim();
+  const url = String(item.official_source_url || '').trim();
+  if (!item.title || !item.summary || String(item.summary).trim().length < 40) return false;
+  if (!STATUTE_NUMBER_RE.test(num)) return false;
+  if (!OFFICIAL_DOMAIN_RE.test(url)) return false;
+  return true;
 }
 
 async function generateBriefs(newsItems, existingNumbers) {
@@ -124,7 +136,11 @@ async function main() {
 
   for (const item of candidates) {
     const numKey = String(item.number || '').toLowerCase().trim();
-    if (!item.title || !numKey || existingNumbers.has(numKey)) continue;
+    if (!numKey || existingNumbers.has(numKey)) continue;
+    if (!isValidBrief(item)) {
+      console.warn(`[regulasi] Skipped invalid/unverified brief: ${item.number || item.title}`);
+      continue;
+    }
     const slug = numKey.replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
     toInsert.push({
       id: `reg-${slug}`,
