@@ -156,15 +156,15 @@ export const LEGAL_TIMELINES: TimelineTrack[] = [
       },
       {
         year: '2020',
-        title: 'UU Cipta Kerja',
-        regulation: 'UU No. 11 Tahun 2020',
+        title: 'UU Cipta Kerja (Kemudian Diganti UU No. 6 Tahun 2023)',
+        regulation: 'UU No. 11 Tahun 2020 (Dicabut & Diganti)',
         summary:
-          'Merevisi sejumlah pasal klaster ketenagakerjaan termasuk masa kontrak PKWT, uang kompensasi kontrak, dan rumus pesangon.',
+          'Merevisi sejumlah pasal klaster ketenagakerjaan termasuk masa kontrak PKWT, uang kompensasi kontrak, dan rumus pesangon. Undang-undang ini kemudian dicabut dan diganti oleh Perppu No. 2 Tahun 2022 jo. UU No. 6 Tahun 2023.',
         story: [
           'Dengan metode omnibus law, pemerintah dan DPR merevisi puluhan undang-undang sekaligus dalam UU No. 11 Tahun 2020 untuk menyederhanakan perizinan usaha dan mendorong investasi.',
-          'Pada klaster ketenagakerjaan, beberapa ketentuan dalam UU 13/2003 diubah signifikan, mulai dari mekanisme perpanjangan PKWT, kewajiban uang kompensasi bagi pekerja kontrak yang selesai masa kerjanya, hingga penyesuaian skema pengali pesangon.',
+          'Pada klaster ketenagakerjaan, beberapa ketentuan dalam UU 13/2003 diubah signifikan, mulai dari mekanisme perpanjangan PKWT, kewajiban uang kompensasi bagi pekerja kontrak yang selesai masa kerjanya, hingga penyesuaian skema pengali pesangon. Setelah putusan uji formil Mahkamah Konstitusi, UU ini kemudian dicabut dan diganti melalui Perppu No. 2 Tahun 2022 yang ditetapkan menjadi UU No. 6 Tahun 2023.',
         ],
-        impact: 'Memicu perdebatan luas dan penyesuaian aturan turunan di bidang ketenagakerjaan.',
+        impact: 'Memicu perdebatan luas dan berujung pada penggantian menjadi UU No. 6 Tahun 2023.',
       },
       {
         year: '2021',
