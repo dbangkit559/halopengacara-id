@@ -175,7 +175,7 @@ const Navbar: React.FC<NavbarProps> = ({ onNavigate, pendingBookings = 0, user, 
                 </button>
 
                 {showDropdown && (
-                  <div className="absolute top-full left-1/2 -translate-x-1/2 pt-3 w-80 animate-fade-in-up">
+                  <div className="absolute top-full left-1/2 -translate-x-1/2 pt-3 w-80 whitespace-normal animate-fade-in-up">
                     <div className="bg-ivory-50 border border-navy-950/[0.07] shadow-premium rounded-2xl p-2 max-h-[75vh] overflow-y-auto">
                       {eduItems.map(item => (
                         <button
@@ -212,7 +212,7 @@ const Navbar: React.FC<NavbarProps> = ({ onNavigate, pendingBookings = 0, user, 
                 </button>
 
                 {showToolsDropdown && (
-                  <div className="absolute top-full left-1/2 -translate-x-1/2 pt-3 w-80 animate-fade-in-up">
+                  <div className="absolute top-full left-1/2 -translate-x-1/2 pt-3 w-80 whitespace-normal animate-fade-in-up">
                     <div className="bg-ivory-50 border border-navy-950/[0.07] shadow-premium rounded-2xl p-2">
                       {toolItems.map(item => (
                         <button
