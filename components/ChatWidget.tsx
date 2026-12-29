@@ -159,7 +159,37 @@ const ChatWidget: React.FC<ChatWidgetProps> = ({
         handleSend(language === 'zh' ? '我想找到适合我需求的律师' : language === 'en' ? 'I want to find a lawyer suited to my needs' : 'Saya ingin mencari pengacara yang sesuai dengan kebutuhan saya');
         break;
       case 'read_articles':
-        window.location.href = '/articles';
+        window.location.href = '/artikel';
+        break;
+      case 'calculator':
+        window.location.href = '/kalkulator-hukum';
+        break;
+      case 'ruang_tanya':
+        window.location.href = '/ruang-tanya';
+        break;
+      case 'regulasi':
+        window.location.href = '/regulasi';
+        break;
+      case 'pasal':
+        window.location.href = '/cari-pasal';
+        break;
+      case 'ai_tools':
+        window.location.href = '/ai-tools';
+        break;
+      case 'glossary':
+        window.location.href = '/pustaka-istilah';
+        break;
+      case 'yurisprudensi':
+        window.location.href = '/yurisprudensi';
+        break;
+      case 'flashcard':
+        window.location.href = '/flashcard';
+        break;
+      case 'hierarki':
+        window.location.href = '/hierarki-hukum';
+        break;
+      case 'peradilan':
+        window.location.href = '/alur-peradilan';
         break;
       case 'how_to_use':
         handleSend(language === 'zh' ? '如何使用Halopengacara.id的服务？' : language === 'en' ? 'How do I use Halopengacara.id services?' : 'Bagaimana cara menggunakan layanan Halopengacara.id?');
@@ -322,12 +352,40 @@ const ChatWidget: React.FC<ChatWidgetProps> = ({
                           <HelpCircle size={20} className="text-white" />
                         </div>
                         <div className="text-left">
-                          <p className="font-semibold text-navy-900">{t('chat.bantuan')} & Navigasi</p>
+                          <p className="font-semibold text-navy-900">{t('chat.bantuan')} &amp; Navigasi</p>
                           <p className="text-xs text-slate-600">{t('chat.aksescepat')}</p>
                         </div>
                       </div>
                       <ChevronRight size={18} className="text-slate-400 group-hover:text-gold-700 transition-colors" />
                     </button>
+
+                    <div className="pt-2 border-t border-slate-100">
+                      <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-2.5 px-1">
+                        Pintasan Fitur Website
+                      </p>
+                      <div className="grid grid-cols-2 gap-2">
+                        {[
+                          { action: 'calculator', label: 'Kalkulator Hukum' },
+                          { action: 'ruang_tanya', label: 'Ruang Tanya' },
+                          { action: 'pasal', label: 'Cari Pasal UU' },
+                          { action: 'regulasi', label: 'Ringkasan Regulasi' },
+                          { action: 'ai_tools', label: 'Bahasa Awam AI' },
+                          { action: 'glossary', label: 'Pustaka Istilah' },
+                          { action: 'yurisprudensi', label: 'Yurisprudensi' },
+                          { action: 'flashcard', label: 'Flashcard Istilah' },
+                          { action: 'hierarki', label: 'Hierarki Hukum' },
+                          { action: 'peradilan', label: 'Alur Peradilan' },
+                        ].map((s) => (
+                          <button
+                            key={s.action}
+                            onClick={() => handleMenuAction(s.action)}
+                            className="text-left px-3 py-2.5 rounded-xl bg-slate-50 hover:bg-navy-900 hover:text-gold-300 text-navy-900 text-[11px] font-semibold border border-slate-200 transition-colors truncate"
+                          >
+                            {s.label}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
                   </div>
                 )}
 
