@@ -231,4 +231,180 @@ export const KLINIK_ENTRIES: KlinikEntry[] = [
     ],
     tags: ['NPWP', 'SPT Tahunan', 'PTKP'],
   },
+  // --- TAMBAHAN POPULER ---
+  {
+    id: 'kh-pidana-3',
+    category: 'Pidana',
+    question: 'Apa perbedaan delik biasa dan delik aduan dalam hukum pidana?',
+    summary: 'Delik biasa dapat diproses tanpa laporan korban, sedangkan delik aduan hanya diproses jika ada pengaduan dari pihak yang berhak.',
+    answer: [
+      'Pada delik biasa (misalnya pencurian atau pembunuhan), aparat penegak hukum wajib memproses perkara meskipun korban tidak melapor atau mencabut laporan.',
+      'Pada delik aduan (misalnya pencemaran nama baik elektronik atau perzinaan), perkara hanya dapat diproses apabila ada pengaduan dari korban atau pihak yang berhak menurut undang-undang, dan pengaduan dapat dicabut dalam batas waktu yang ditentukan hukum.',
+    ],
+    basis: [
+      'UU No. 1 Tahun 2023 tentang KUHP Nasional',
+      'UU No. 11 Tahun 2008 jo. UU No. 1 Tahun 2024 tentang ITE',
+    ],
+    tags: ['delik aduan', 'delik biasa', 'laporan polisi'],
+  },
+  {
+    id: 'kh-pidana-4',
+    category: 'Pidana',
+    question: 'Apakah seseorang yang ditetapkan sebagai tersangka bisa menggugat penetapannya?',
+    summary: 'Ya, keabsahan penetapan tersangka dapat diuji melalui lembaga praperadilan di Pengadilan Negeri.',
+    answer: [
+      'Berdasarkan Putusan MK No. 21/PUU-XII/2014, penetapan tersangka, penggeledahan, dan penyitaan termasuk objek praperadilan.',
+      'Hakim praperadilan akan menilai apakah penyidik telah memenuhi prosedur dan mengantongi minimal dua alat bukti yang sah sesuai KUHAP.',
+    ],
+    basis: [
+      'Pasal 77 huruf a KUHAP',
+      'Putusan Mahkamah Konstitusi No. 21/PUU-XII/2014',
+    ],
+    tags: ['praperadilan', 'tersangka', 'alat bukti'],
+  },
+  {
+    id: 'kh-perdata-3',
+    category: 'Perdata',
+    question: 'Apa perbedaan wanprestasi dan perbuatan melawan hukum (PMH)?',
+    summary: 'Wanprestasi timbul dari pelanggaran perjanjian/kontrak, sedangkan PMH timbul dari pelanggaran hukum tanpa perlu ada kontrak sebelumnya.',
+    answer: [
+      'Wanprestasi terjadi apabila ada hubungan kontraktual dan salah satu pihak tidak memenuhi kewajiban yang telah disepakati (Pasal 1243 KUHPerdata).',
+      'Perbuatan Melawan Hukum (PMH) diatur dalam Pasal 1365 KUHPerdata dan tidak mensyaratkan adanya perjanjian; cukup ada perbuatan yang melanggar hukum, kesalahan, kerugian, dan hubungan sebab akibat.',
+    ],
+    basis: [
+      'Pasal 1243 KUHPerdata (Wanprestasi)',
+      'Pasal 1365 KUHPerdata (Perbuatan Melawan Hukum)',
+    ],
+    tags: ['wanprestasi', 'PMH', 'gugatan perdata'],
+  },
+  {
+    id: 'kh-perdata-4',
+    category: 'Perdata',
+    question: 'Apakah perusahaan leasing boleh menarik paksa kendaraan di jalan saat menunggak cicilan?',
+    summary: 'Tidak boleh apabila debitur menolak dan tidak menyerahkan secara sukarela; eksekusi harus melalui mekanisme pengadilan.',
+    answer: [
+      'Berdasarkan Putusan MK No. 18/PUU-XVII/2019, kreditur tidak boleh melakukan eksekusi sepihak atas objek jaminan fidusia bila debitur tidak mengakui wanprestasi dan tidak menyerahkan barang secara sukarela.',
+      'Penagih lapangan juga wajib mematuhi etika penagihan, membawa sertifikat jaminan fidusia, surat tugas resmi, dan tidak boleh melakukan kekerasan atau intimidasi.',
+    ],
+    basis: [
+      'UU No. 42 Tahun 1999 tentang Jaminan Fidusia',
+      'Putusan Mahkamah Konstitusi No. 18/PUU-XVII/2019',
+    ],
+    tags: ['fidusia', 'leasing', 'debt collector', 'tarik paksa'],
+  },
+  {
+    id: 'kh-keluarga-3',
+    category: 'Hukum Keluarga',
+    question: 'Apakah perjanjian pisah harta boleh dibuat setelah menikah?',
+    summary: 'Boleh. Sejak Putusan MK No. 69/PUU-XIII/2015, perjanjian perkawinan dapat dibuat sebelum maupun selama ikatan perkawinan.',
+    answer: [
+      'Perjanjian perkawinan (postnuptial agreement) dapat dibuat selama dalam ikatan perkawinan berdasarkan kesepakatan bersama suami dan istri.',
+      'Perjanjian dibuat dalam bentuk akta notaris dan dicatatkan pada instansi berwenang (Dukcapil atau KUA) agar mengikat dan berlaku pula terhadap pihak ketiga.',
+    ],
+    basis: [
+      'Pasal 29 UU No. 1 Tahun 1974 tentang Perkawinan',
+      'Putusan Mahkamah Konstitusi No. 69/PUU-XIII/2015',
+    ],
+    tags: ['perjanjian kawin', 'pisah harta', 'postnuptial'],
+  },
+  {
+    id: 'kh-keluarga-4',
+    category: 'Hukum Keluarga',
+    question: 'Berapa batas usia minimal menikah yang sah menurut undang-undang di Indonesia?',
+    summary: 'Minimal 19 tahun baik bagi laki-laki maupun perempuan.',
+    answer: [
+      'Melalui UU No. 16 Tahun 2019 yang mengubah UU Perkawinan, batas usia minimal perkawinan disetarakan menjadi 19 (sembilan belas) tahun bagi pria maupun wanita.',
+      'Penyimpangan terhadap batas usia tersebut hanya dapat dilakukan melalui permohonan dispensasi kawin ke pengadilan dengan alasan sangat mendesak beserta bukti pendukung.',
+    ],
+    basis: [
+      'Pasal 7 ayat (1) UU No. 1 Tahun 1974 jo. UU No. 16 Tahun 2019',
+    ],
+    tags: ['usia menikah', 'dispensasi kawin', 'perkawinan'],
+  },
+  {
+    id: 'kh-bisnis-2',
+    category: 'Bisnis & Korporasi',
+    question: 'Apa perbedaan CV dan PT dari segi tanggung jawab pemilik?',
+    summary: 'Pada PT, tanggung jawab pemegang saham terbatas pada modal yang disetor; pada CV, sekutu komplementer bertanggung jawab sampai harta pribadi.',
+    answer: [
+      'Perseroan Terbatas (PT) adalah badan hukum sehingga terdapat pemisahan tegas antara kekayaan perusahaan dan kekayaan pribadi pemegang saham.',
+      'Commanditaire Vennootschap (CV) bukan badan hukum. Sekutu aktif/komplementer yang menjalankan usaha bertanggung jawab penuh termasuk dengan harta pribadi bila terjadi kerugian atau utang perusahaan.',
+    ],
+    basis: [
+      'UU No. 40 Tahun 2007 tentang Perseroan Terbatas',
+      'Pasal 19 sampai Pasal 21 KUHD tentang CV',
+    ],
+    tags: ['CV', 'PT', 'tanggung jawab pribadi', 'bisnis'],
+  },
+  {
+    id: 'kh-naker-3',
+    category: 'Ketenagakerjaan',
+    question: 'Apakah perusahaan boleh melarang karyawan menikah dengan rekan sekantor?',
+    summary: 'Tidak boleh. Putusan MK No. 13/PUU-XV/2017 membatalkan larangan pernikahan antarpekerja dalam satu perusahaan.',
+    answer: [
+      'Pengusaha dilarang melakukan PHK terhadap pekerja dengan alasan mempunyai pertalian darah dan/atau ikatan perkawinan dengan pekerja lainnya di dalam satu perusahaan.',
+      'Ketentuan serupa dalam Perjanjian Kerja, Peraturan Perusahaan, atau PKB yang melarang pernikahan sekantor tidak memiliki kekuatan hukum mengikat.',
+    ],
+    basis: [
+      'Pasal 153 ayat (1) huruf f UU No. 13 Tahun 2003',
+      'Putusan Mahkamah Konstitusi No. 13/PUU-XV/2017',
+    ],
+    tags: ['menikah sekantor', 'PHK', 'hak pekerja'],
+  },
+  {
+    id: 'kh-naker-4',
+    category: 'Ketenagakerjaan',
+    question: 'Apakah karyawan kontrak (PKWT) berhak atas uang kompensasi saat kontrak berakhir?',
+    summary: 'Ya, bagi pekerja PKWT yang telah bekerja paling sedikit 1 bulan secara terus-menerus.',
+    answer: [
+      'Berdasarkan Pasal 15 PP No. 35 Tahun 2021, pengusaha wajib memberikan uang kompensasi kepada pekerja PKWT yang hubungan kerjanya berakhir karena jangka waktu selesai atau selesainya pekerjaan tertentu.',
+      'Besaran uang kompensasi untuk masa kerja 12 bulan berturut-turut adalah 1 bulan upah, dan untuk masa kerja kurang atau lebih dari 12 bulan dihitung secara proporsional: (masa kerja dalam bulan / 12) × 1 bulan upah.',
+    ],
+    basis: [
+      'Pasal 15 dan Pasal 16 PP No. 35 Tahun 2021',
+    ],
+    tags: ['PKWT', 'uang kompensasi', 'kontrak kerja'],
+  },
+  {
+    id: 'kh-properti-2',
+    category: 'Properti',
+    question: 'Apa perbedaan Sertifikat Hak Milik (SHM) dan Hak Guna Bangunan (HGB)?',
+    summary: 'SHM adalah hak kepemilikan terkuat tanpa batas waktu (khusus WNI); HGB memiliki jangka waktu tertentu dan dapat diperpanjang.',
+    answer: [
+      'SHM (Sertifikat Hak Milik) merupakan hak turun-temurun, terkuat, dan terpenuh atas tanah yang hanya dapat dimiliki oleh Warga Negara Indonesia (WNI) perorangan.',
+      'HGB (Hak Guna Bangunan) adalah hak untuk mendirikan dan mempunyai bangunan di atas tanah yang bukan miliknya sendiri, dengan jangka waktu paling lama 30 tahun dan dapat diperpanjang paling lama 20 tahun serta diperbarui.',
+    ],
+    basis: [
+      'Pasal 20 dan Pasal 35 UU No. 5 Tahun 1960 tentang UUPA',
+    ],
+    tags: ['SHM', 'HGB', 'sertifikat tanah', 'properti'],
+  },
+  {
+    id: 'kh-hki-2',
+    category: 'Hak Kekayaan Intelektual',
+    question: 'Berapa lama masa perlindungan hukum sebuah merek dagang terdaftar?',
+    summary: '10 tahun sejak tanggal penerimaan permohonan dan dapat diperpanjang untuk jangka waktu yang sama.',
+    answer: [
+      'Menurut Pasal 35 UU Merek dan Indikasi Geografis, merek terdaftar mendapat perlindungan hukum selama 10 (sepuluh) tahun sejak tanggal penerimaan.',
+      'Perlindungan dapat diperpanjang setiap 10 tahun sekali secara terus-menerus selama merek tersebut masih digunakan dan biaya perpanjangan dibayar tepat waktu.',
+    ],
+    basis: [
+      'Pasal 35 UU No. 20 Tahun 2016 tentang Merek dan Indikasi Geografis',
+    ],
+    tags: ['merek dagang', 'masa berlaku merek', 'DJKI'],
+  },
+  {
+    id: 'kh-pajak-2',
+    category: 'Hukum Pajak',
+    question: 'Apakah UMKM orang pribadi dengan omzet di bawah Rp500 juta per tahun wajib bayar PPh Final?',
+    summary: 'Tidak. Berdasarkan UU HPP, omzet sampai dengan Rp500 juta dalam satu tahun pajak tidak dikenai PPh Final 0,5%.',
+    answer: [
+      'UU Harmonisasi Peraturan Perpajakan (UU HPP) memberikan fasilitas bagi Wajib Pajak Orang Pribadi UMKM sehingga peredaran bruto (omzet) sampai dengan Rp500 juta dalam satu tahun pajak tidak dikenai Pajak Penghasilan.',
+      'Apabila omzet melebihi Rp500 juta, PPh Final 0,5% hanya dihitung dari bagian omzet yang melebihi Rp500 juta tersebut. Wajib Pajak tetap wajib melaporkan SPT Tahunan.',
+    ],
+    basis: [
+      'UU No. 7 Tahun 2021 tentang Harmonisasi Peraturan Perpajakan (UU HPP)',
+    ],
+    tags: ['UMKM', 'PPh Final', 'omzet 500 juta', 'pajak'],
+  },
 ];
