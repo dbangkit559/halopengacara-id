@@ -16,6 +16,7 @@ import {
   RegulasiStatus,
 } from '../constants/regulasiBrief';
 import { supabase } from '../services/supabase';
+import BookmarkButton from './BookmarkButton';
 import LegalDisclaimer from './LegalDisclaimer';
 
 interface RegulasiBriefPageProps {
@@ -162,16 +163,25 @@ const RegulasiBriefPage: React.FC<RegulasiBriefPageProps> = ({ onBack, onNavigat
                 key={reg.id}
                 className="bg-white border border-navy-950/10 rounded-3xl p-6 sm:p-8 shadow-sm hover:shadow-md transition-shadow"
               >
-                <div className="flex flex-wrap items-center gap-2.5 mb-3">
-                  <span className="px-3 py-1 rounded-full bg-navy-950 text-gold-300 text-[11px] font-semibold">
-                    {reg.number}
-                  </span>
-                  <span className="px-3 py-1 rounded-full bg-ivory-100 text-navy-800 border border-navy-950/10 text-[11px] font-semibold">
-                    {reg.category}
-                  </span>
-                  <span className={`px-3 py-1 rounded-full border text-[11px] font-semibold ${STATUS_STYLE[reg.status]}`}>
-                    {reg.status}
-                  </span>
+                <div className="flex flex-wrap items-center justify-between gap-2.5 mb-3">
+                  <div className="flex flex-wrap items-center gap-2.5">
+                    <span className="px-3 py-1 rounded-full bg-navy-950 text-gold-300 text-[11px] font-semibold">
+                      {reg.number}
+                    </span>
+                    <span className="px-3 py-1 rounded-full bg-ivory-100 text-navy-800 border border-navy-950/10 text-[11px] font-semibold">
+                      {reg.category}
+                    </span>
+                    <span className={`px-3 py-1 rounded-full border text-[11px] font-semibold ${STATUS_STYLE[reg.status]}`}>
+                      {reg.status}
+                    </span>
+                  </div>
+                  <BookmarkButton
+                    id={`regulasi-${reg.id}`}
+                    type="regulasi"
+                    title={`${reg.number} - ${reg.title}`}
+                    subtitle={reg.category}
+                    url="/?halaman=regulasi"
+                  />
                 </div>
 
                 <h2 className="font-serif text-xl sm:text-2xl font-semibold text-navy-950 leading-snug mb-2">

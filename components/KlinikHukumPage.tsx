@@ -12,6 +12,7 @@ import {
   CheckCircle2,
 } from 'lucide-react';
 import { KLINIK_CATEGORIES, KLINIK_ENTRIES, KlinikEntry } from '../constants/klinikHukum';
+import BookmarkButton from './BookmarkButton';
 
 interface KlinikHukumPageProps {
   onBack: () => void;
@@ -208,6 +209,15 @@ const KlinikHukumPage: React.FC<KlinikHukumPageProps> = ({ onBack, onNavigate })
                             <li key={i}>• {b}</li>
                           ))}
                         </ul>
+                      </div>
+                      <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+                        <BookmarkButton
+                          id={`tanya-${item.id}`}
+                          type="tanya"
+                          title={item.question}
+                          subtitle={item.category}
+                          url="/?halaman=ruang-tanya"
+                        />
                       </div>
                     </div>
                   )}
