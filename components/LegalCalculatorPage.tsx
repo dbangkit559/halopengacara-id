@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import LegalDisclaimer from './LegalDisclaimer';
-import PrintButton from './PrintButton';
+import { Printer } from 'lucide-react';
 import {
   Calculator,
   Briefcase,
@@ -405,6 +405,198 @@ const LegalCalculatorPage: React.FC<LegalCalculatorPageProps> = ({ onBack, onNav
     setHasMother(false);
   };
 
+  const openPdfReport = (params: {
+    title: string;
+    subtitle: string;
+    totalLabel: string;
+    totalValue: string;
+    inputs: { label: string; value: string }[];
+    rows: { label: string; detail: string; value: string }[];
+    basis: string;
+    notes?: string[];
+  }) => {
+    const win = window.open('', '_blank', 'width=900,height=700');
+    if (!win) {
+      window.print();
+      return;
+    }
+    const today = new Date().toLocaleDateString('id-ID', {
+      day: 'numeric',
+      month: 'long',
+      year: 'numeric',
+    });
+    const esc = (s: string) =>
+      String(s)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    const html = `<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <title>${esc(params.title)} - Halopengacara.id</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; color: #0f172a; margin: 0; padding: 36px 42px; line-height: 1.5; background: #fff; }
+    .header { border-bottom: 3px solid #0b1f3a; padding-bottom: 16px; margin-bottom: 24px; display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; }
+    .brand { font-size: 20px; font-weight: 800; color: #0b1f3a; letter-spacing: -0.02em; }
+    .brand span { color: #b48a3e; }
+    .meta { text-align: right; font-size: 11px; color: #475569; }
+    h1 { font-size: 22px; margin: 0 0 6px; color: #0b1f3a; }
+    .subtitle { font-size: 13px; color: #475569; margin: 0 0 22px; }
+    .total-box { background: #0b1f3a; color: #fff; border-radius: 10px; padding: 18px 22px; margin-bottom: 24px; display: flex; justify-content: space-between; align-items: center; }
+    .total-box .label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.12em; color: #e2c27f; font-weight: 700; }
+    .total-box .amount { font-size: 26px; font-weight: 800; }
+    h2 { font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em; color: #b48a3e; margin: 22px 0 10px; border-bottom: 1px solid #e2e8f0; padding-bottom: 4px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 9px 10px; border-bottom: 1px solid #e2e8f0; text-align: left; vertical-align: top; }
+    th { background: #f8fafc; font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: #475569; }
+    .num { text-align: right; white-space: nowrap; font-weight: 600; }
+    .detail { font-size: 11px; color: #64748b; display: block; margin-top: 2px; }
+    .basis { background: #fffbeb; border: 1px solid #fde68a; border-radius: 8px; padding: 12px 14px; font-size: 12px; color: #78350f; margin-top: 20px; }
+    .notes { margin: 12px 0 0; padding-left: 18px; font-size: 12px; color: #334155; }
+    .disclaimer { margin-top: 24px; padding-top: 14px; border-top: 1px dashed #cbd5e1; font-size: 11px; color: #64748b; }
+    .footer { margin-top: 28px; font-size: 11px; color: #94a3b8; display: flex; justify-content: space-between; }
+    @media print { body { padding: 18px 22px; } }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div>
+      <div class="brand">Halopengacara<span>.id</span></div>
+      <div style="font-size:11px;color:#64748b;">Pusat Literasi &amp; Edukasi Hukum Indonesia</div>
+    </div>
+    <div class="meta">
+      <div><strong>Dokumen Simulasi</strong></div>
+      <div>Dicetak: ${esc(today)}</div>
+    </div>
+  </div>
+
+  <h1>${esc(params.title)}</h1>
+  <p class="subtitle">${esc(params.subtitle)}</p>
+
+  <div class="total-box">
+    <span class="label">${esc(params.totalLabel)}</span>
+    <span class="amount">${esc(params.totalValue)}</span>
+  </div>
+
+  <h2>Data Input Simulasi</h2>
+  <table>
+    <tbody>
+      ${params.inputs.map((i) => `<tr><td style="width:45%;color:#475569;">${esc(i.label)}</td><td><strong>${esc(i.value)}</strong></td></tr>`).join('')}
+    </tbody>
+  </table>
+
+  <h2>Rincian Perhitungan</h2>
+  <table>
+    <thead>
+      <tr><th>Komponen</th><th style="text-align:right;">Nominal</th></tr>
+    </thead>
+    <tbody>
+      ${params.rows.map((r) => `<tr><td>${esc(r.label)}<span class="detail">${esc(r.detail)}</span></td><td class="num">${esc(r.value)}</td></tr>`).join('')}
+    </tbody>
+  </table>
+
+  <div class="basis">
+    <strong>Dasar Hukum:</strong> ${esc(params.basis)}
+  </div>
+
+  ${params.notes && params.notes.length > 0 ? `<ul class="notes">${params.notes.map((n) => `<li>${esc(n)}</li>`).join('')}</ul>` : ''}
+
+  <div class="disclaimer">
+    <strong>Disclaimer:</strong> Dokumen ini adalah hasil simulasi indikatif untuk tujuan edukasi hukum dan <strong>bukan nasihat hukum resmi</strong> serta tidak dapat dijadikan alat bukti dalam proses peradilan, arbitrase, maupun perselisihan hubungan industrial. Selalu verifikasi kembali peraturan terbaru dan konsultasikan dengan advokat berlisensi untuk kepastian hukum.
+  </div>
+
+  <div class="footer">
+    <span>https://www.halopengacara.id/kalkulator-hukum</span>
+    <span>© ${new Date().getFullYear()} Halopengacara.id</span>
+  </div>
+
+  <script>window.onload = function(){ window.focus(); window.print(); };</script>
+</body>
+</html>`;
+    win.document.open();
+    win.document.write(html);
+    win.document.close();
+  };
+
+  const handlePrintPesangon = () => {
+    openPdfReport({
+      title: 'Laporan Simulasi Pesangon & Hak PHK',
+      subtitle: 'Estimasi berdasarkan rumus PP No. 35 Tahun 2021 jo. UU No. 6 Tahun 2023 (Cipta Kerja)',
+      totalLabel: 'Estimasi Total Hak PHK',
+      totalValue: formatRupiah(pesangonResult.total),
+      inputs: [
+        { label: 'Gaji Pokok / Bulan', value: formatRupiah(parseNumberInput(gajiPokokRaw)) },
+        { label: 'Tunjangan Tetap / Bulan', value: formatRupiah(parseNumberInput(tunjanganTetapRaw)) },
+        { label: 'Total Upah Dasar / Bulan', value: formatRupiah(pesangonResult.upahBulanan) },
+        { label: 'Masa Kerja', value: `${masaKerjaTahun} tahun` },
+        { label: 'Alasan PHK', value: `${selectedReason.label} (${selectedReason.pasal})` },
+        { label: 'Sisa Cuti Tahunan', value: `${sisaCutiHari} hari` },
+        { label: 'Biaya / Ongkos Pulang', value: formatRupiah(pesangonResult.biayaPulang) },
+      ],
+      rows: [
+        {
+          label: 'Uang Pesangon (UP)',
+          detail: `${pesangonResult.upMonthsBase} bulan upah × faktor pengali ${selectedReason.upMult}`,
+          value: formatRupiah(pesangonResult.up),
+        },
+        {
+          label: 'Uang Penghargaan Masa Kerja (UPMK)',
+          detail: `${pesangonResult.upmkMonthsBase} bulan upah × faktor pengali ${selectedReason.upmkMult}`,
+          value: formatRupiah(pesangonResult.upmk),
+        },
+        {
+          label: 'Uang Penggantian Hak (UPH)',
+          detail: `Cuti tahunan (${formatRupiah(pesangonResult.uangCuti)}) + Biaya pulang (${formatRupiah(pesangonResult.biayaPulang)})`,
+          value: formatRupiah(pesangonResult.uph),
+        },
+      ],
+      basis: 'PP No. 35 Tahun 2021 Pasal 40–57 tentang PKWT, Alih Daya, Waktu Kerja dan Waktu Istirahat, dan PHK.',
+      notes: [
+        selectedReason.note,
+        'Belum mencakup Uang Pisah yang besarannya diatur dalam Perjanjian Kerja (PK), Peraturan Perusahaan (PP), atau PKB.',
+      ],
+    });
+  };
+
+  const handlePrintWaris = () => {
+    openPdfReport({
+      title: `Laporan Simulasi Pembagian Waris (${warisSystem === 'islam' ? 'KHI' : 'KUHPerdata'})`,
+      subtitle:
+        warisSystem === 'islam'
+          ? 'Simulasi berdasarkan Kompilasi Hukum Islam (Inpres No. 1 Tahun 1991)'
+          : 'Simulasi berdasarkan KUHPerdata / BW (Ahli Waris Golongan I)',
+      totalLabel: 'Total Harta Warisan Bersih',
+      totalValue: formatRupiah(warisResult.harta),
+      inputs: [
+        { label: 'Sistem Hukum Waris', value: warisSystem === 'islam' ? 'Islam (KHI)' : 'Perdata (KUHPerdata)' },
+        ...(warisSystem === 'islam'
+          ? [{ label: 'Jenis Kelamin Pewaris', value: pewarisGender === 'pria' ? 'Laki-laki' : 'Perempuan' }]
+          : []),
+        { label: 'Pasangan Masih Hidup', value: hasSpouse ? 'Ya' : 'Tidak' },
+        { label: 'Jumlah Anak Laki-laki', value: `${sons} orang` },
+        { label: 'Jumlah Anak Perempuan', value: `${daughters} orang` },
+        ...(warisSystem === 'islam'
+          ? [
+              { label: 'Ayah Kandung Hidup', value: hasFather ? 'Ya' : 'Tidak' },
+              { label: 'Ibu Kandung Hidup', value: hasMother ? 'Ya' : 'Tidak' },
+            ]
+          : []),
+      ],
+      rows: warisResult.rows.map((row) => ({
+        label: `${row.label}${row.count > 1 ? ` (${row.count} orang)` : ''}`,
+        detail: `${row.fractionLabel} · ${row.basis}${row.count > 1 ? ` · Per orang: ${formatRupiah(row.shareEach)}` : ''}`,
+        value: formatRupiah(row.shareTotal),
+      })),
+      basis:
+        warisSystem === 'islam'
+          ? 'Kompilasi Hukum Islam (Inpres No. 1 Tahun 1991), Buku II Pasal 176–180 dan Pasal 192.'
+          : 'Kitab Undang-Undang Hukum Perdata (KUHPerdata / BW), Pasal 832 dan Pasal 852.',
+      notes: warisResult.notes,
+    });
+  };
+
   return (
     <div className="min-h-screen bg-ivory-50 text-navy-950">
       {/* Dark Header */}
@@ -575,7 +767,13 @@ const LegalCalculatorPage: React.FC<LegalCalculatorPageProps> = ({ onBack, onNav
                   Estimasi Total Hak PHK
                 </p>
                 <div className="mb-4">
-                  <PrintButton tone="dark" label="Cetak / Simpan PDF" />
+                  <button
+                    type="button"
+                    onClick={handlePrintPesangon}
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-white/20 bg-white/10 text-ivory-100 hover:bg-white/20 text-xs font-semibold transition-colors"
+                  >
+                    <Printer size={13} /> Unduh / Cetak PDF Rapi
+                  </button>
                 </div>
                 <div className="font-serif text-3xl sm:text-4xl font-semibold text-white mb-6">
                   {formatRupiah(pesangonResult.total)}
@@ -793,7 +991,13 @@ const LegalCalculatorPage: React.FC<LegalCalculatorPageProps> = ({ onBack, onNav
                   Simulasi Bagian Waris ({warisSystem === 'islam' ? 'KHI' : 'KUHPerdata'})
                 </p>
                 <div className="mb-4">
-                  <PrintButton tone="dark" label="Cetak / Simpan PDF" />
+                  <button
+                    type="button"
+                    onClick={handlePrintWaris}
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-white/20 bg-white/10 text-ivory-100 hover:bg-white/20 text-xs font-semibold transition-colors"
+                  >
+                    <Printer size={13} /> Unduh / Cetak PDF Rapi
+                  </button>
                 </div>
                 <div className="font-serif text-2xl sm:text-3xl font-semibold text-white mb-6">
                   {formatRupiah(warisResult.harta)}
