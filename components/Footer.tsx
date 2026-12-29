@@ -48,20 +48,26 @@ const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
           </div>
 
           {/* Links */}
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:col-span-12 lg:col-span-7 gap-8 lg:gap-6">
+          <div className="grid grid-cols-2 sm:grid-cols-4 md:col-span-12 lg:col-span-7 gap-8 lg:gap-6">
             <div>
-              <h4 className="kicker text-gold-400 mb-5">{t('nav.layanan')}</h4>
+              <h4 className="kicker text-gold-400 mb-5">Edukasi</h4>
               <ul className="space-y-3 text-[13px] text-ivory-200/80">
                 <li><button onClick={() => onNavigate('articles')} className="hover:text-gold-300 transition-colors text-left">{t('nav.literasi')}</button></li>
                 <li><button onClick={() => onNavigate('category-hub')} className="hover:text-gold-300 transition-colors text-left">{t('nav.hubKategori')}</button></li>
                 <li><button onClick={() => onNavigate('glossary')} className="hover:text-gold-300 transition-colors text-left">{t('nav.pustaka')}</button></li>
                 <li><button onClick={() => onNavigate('pasal')} className="hover:text-gold-300 transition-colors text-left">{t('nav.cariPasal')}</button></li>
-                <li><button onClick={() => onNavigate('calculator')} className="hover:text-gold-300 transition-colors text-left">{t('nav.kalkulatorHukum')}</button></li>
-                <li><button onClick={() => onNavigate('ruang-tanya')} className="hover:text-gold-300 transition-colors text-left">{t('nav.klinikHukum')}</button></li>
                 <li><button onClick={() => onNavigate('regulasi')} className="hover:text-gold-300 transition-colors text-left">{t('nav.ringkasanRegulasi')}</button></li>
-                <li><button onClick={() => onNavigate('quiz')} className="hover:text-gold-300 transition-colors text-left">{t('nav.kuisHukum')}</button></li>
+                <li><button onClick={() => onNavigate('ruang-tanya')} className="hover:text-gold-300 transition-colors text-left">{t('nav.klinikHukum')}</button></li>
                 <li><button onClick={() => onNavigate('guides')} className="hover:text-gold-300 transition-colors text-left">{t('nav.panduanAlur')}</button></li>
                 <li><button onClick={() => onNavigate('templates')} className="hover:text-gold-300 transition-colors text-left">{t('nav.contohSurat')}</button></li>
+                <li><button onClick={() => onNavigate('quiz')} className="hover:text-gold-300 transition-colors text-left">{t('nav.kuisHukum')}</button></li>
+              </ul>
+            </div>
+
+            <div>
+              <h4 className="kicker text-gold-400 mb-5">Alat</h4>
+              <ul className="space-y-3 text-[13px] text-ivory-200/80">
+                <li><button onClick={() => onNavigate('calculator')} className="hover:text-gold-300 transition-colors text-left">{t('nav.kalkulatorHukum')}</button></li>
                 <li><button onClick={() => onNavigate('ai-hub')} className="hover:text-gold-300 transition-colors text-left">{t('nav.aiLegalHub')}</button></li>
                 <li><button onClick={() => onNavigate('simulation')} className="hover:text-gold-300 transition-colors text-left">{t('nav.simulasiKasus')}</button></li>
                 {LAWYER_MARKETPLACE_ENABLED && (
@@ -78,7 +84,7 @@ const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
               </ul>
             </div>
 
-            <div className="col-span-2 sm:col-span-1">
+            <div>
               <h4 className="kicker text-gold-400 mb-5">{t('footer.dukungan')}</h4>
               <ul className="space-y-3 text-[13px] text-ivory-200/80">
                 <li><button onClick={() => onNavigate('contact')} className="hover:text-gold-300 transition-colors text-left">{t('footer.hubungi')}</button></li>
