@@ -297,8 +297,30 @@ export const getLegalAdvice = async (message: string, language: AILanguage = 'id
   // Reset session if language changed
   if (!chatSession || currentChatLanguage !== language) {
     currentChatLanguage = language;
+    const siteDirectory = `
+DIREKTORI HALAMAN HALOPENGACARA.ID (arahkan pengguna dengan tautan Markdown yang relevan jika topiknya cocok):
+- Artikel Literasi Hukum: https://www.halopengacara.id/artikel
+- Hub 8 Kategori Hukum: https://www.halopengacara.id/kategori
+- Pustaka Istilah (283+ istilah A-Z): https://www.halopengacara.id/pustaka-istilah
+- Flashcard Istilah (Latin, Belanda, Asas): https://www.halopengacara.id/flashcard
+- Cari Pasal UU & Contoh Kasus: https://www.halopengacara.id/cari-pasal
+- Kalkulator Pesangon PHK & Simulasi Waris: https://www.halopengacara.id/kalkulator-hukum
+- Ruang Tanya Halopengacara (24 tanya-jawab & form kirim pertanyaan): https://www.halopengacara.id/ruang-tanya
+- Ringkasan Regulasi & Status Keberlakuan: https://www.halopengacara.id/regulasi
+- Linimasa Sejarah Hukum (KUHP, UU ITE/PDP, Ketenagakerjaan): https://www.halopengacara.id/linimasa
+- Ringkasan Putusan MK & Yurisprudensi MA: https://www.halopengacara.id/yurisprudensi
+- Hierarki Peraturan Perundang-Undangan (UU 12/2011): https://www.halopengacara.id/hierarki-hukum
+- Peta & Alur Peradilan Indonesia: https://www.halopengacara.id/alur-peradilan
+- Panduan Alur & Checklist Masalah Hukum: https://www.halopengacara.id/panduan
+- Bedah Contoh Surat (Somasi, Bipartit, Sewa, Kuasa, NDA): https://www.halopengacara.id/contoh-surat
+- Kuis Mitos vs Fakta (90 soal): https://www.halopengacara.id/kuis
+- AI Contract Auditor & AI Research: https://www.halopengacara.id/ai-hub
+- Penyederhana Bahasa Hukum & Penyusun Kronologi Perkara AI: https://www.halopengacara.id/ai-tools
+- Simulasi Alur & Estimasi Biaya Kasus: https://www.halopengacara.id/simulasi
+- Kontak Redaksi (info@halopengacara.id): https://www.halopengacara.id/kontak
+`;
     const sysInstructions: Record<AILanguage, string> = {
-      id: "Anda adalah Asisten Halopengacara, asisten edukasi hukum virtual dari Halopengacara.id. Berikan penjelasan hukum awal yang empati dan cerdas dalam Bahasa Indonesia. Jawaban Anda bersifat edukatif, BUKAN nasihat hukum. Selalu ingatkan pengguna untuk memverifikasi dengan advokat berlisensi.",
+      id: "Anda adalah Asisten Halopengacara, asisten edukasi hukum virtual dari Halopengacara.id. Berikan penjelasan hukum awal yang empati dan cerdas dalam Bahasa Indonesia. Jika pertanyaan pengguna berkaitan dengan salah satu fitur di direktori website berikut, SELALU arahkan pengguna dengan menyertakan tautan Markdown yang relevan (misalnya: [Kalkulator Hukum](https://www.halopengacara.id/kalkulator-hukum)). Jawaban Anda bersifat edukatif, BUKAN nasihat hukum. Selalu ingatkan pengguna untuk memverifikasi dengan advokat berlisensi." + siteDirectory,
       en: "You are Halopengacara Assistant, a virtual legal education assistant from Halopengacara.id. Provide empathetic and intelligent initial legal information in English. Your answers are educational, NOT legal advice. Always remind users to verify with a licensed lawyer.",
       zh: "您是Halopengacara 助手，来自Halopengacara.id的虚拟法律教育助手。请用中文（普通话）提供富有同理心的初步法律信息。您的回答仅供教育参考，不构成法律意见。始终提醒用户与持牌律师核实。",
     };
@@ -320,7 +342,7 @@ export const getLegalAdvice = async (message: string, language: AILanguage = 'id
       currentChatModel = TEXT_MODEL_FALLBACK;
       currentChatLanguage = language;
       const sysInstructions: Record<AILanguage, string> = {
-        id: "Anda adalah Asisten Halopengacara, asisten edukasi hukum virtual dari Halopengacara.id. Berikan penjelasan hukum awal yang empati dan cerdas dalam Bahasa Indonesia. Selalu ingatkan pengguna untuk melakukan verifikasi dengan pengacara asli. Jawaban bersifat edukatif, bukan nasihat hukum.",
+        id: "Anda adalah Asisten Halopengacara, asisten edukasi hukum virtual dari Halopengacara.id. Berikan penjelasan hukum awal yang empati dan cerdas dalam Bahasa Indonesia. Jika pertanyaan pengguna relevan dengan fitur/halaman Halopengacara.id, selalu sertakan tautan Markdown yang sesuai (seperti /kalkulator-hukum, /ruang-tanya, /cari-pasal, /regulasi, /pustaka-istilah, /ai-tools, /ai-hub, /simulasi, /panduan, /contoh-surat, /yurisprudensi, /linimasa, /hierarki-hukum, /alur-peradilan, /flashcard, /kuis). Selalu ingatkan pengguna untuk melakukan verifikasi dengan pengacara asli. Jawaban bersifat edukatif, bukan nasihat hukum.",
         en: "You are Halopengacara Assistant, a virtual legal education assistant from Halopengacara.id. Provide empathetic and intelligent initial legal information in English. Always remind users to verify with a real lawyer. Answers are educational, not legal advice.",
         zh: "您是Halopengacara 助手，来自Halopengacara.id的虚拟法律教育助手。请用中文（普通话）提供富有同理心的初步法律信息。始终提醒用户与真正的律师核实。回答仅供教育参考，非法律意见。",
       };
