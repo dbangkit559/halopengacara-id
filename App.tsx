@@ -249,6 +249,86 @@ const App: React.FC = () => {
     localStorage.setItem('halopengacara_current_page', currentPage);
     window.scrollTo(0, 0);
     console.log(`[Navigation] Transitioned from ${prevPage} to ${currentPage}`);
+
+    // Dynamic SEO title, meta description & canonical per halaman publik
+    // (halaman article-detail mengatur meta/canonical-nya sendiri di ArticleDetail.tsx)
+    if (currentPage === 'article-detail') return;
+
+    const seoByPage: Record<string, { title: string; desc: string }> = {
+      home: {
+        title: 'Halopengacara.id | Pusat Literasi & Edukasi Hukum Indonesia',
+        desc: 'Halopengacara.id adalah pusat literasi dan edukasi hukum Indonesia: artikel hukum, pustaka istilah, cari pasal UU, panduan alur, dan alat bantu AI.',
+      },
+      articles: {
+        title: 'Artikel Literasi Hukum Indonesia | Halopengacara.id',
+        desc: 'Kumpulan artikel edukasi hukum Indonesia terbaru yang berbobot dan bersumber resmi di 8 kategori hukum utama.',
+      },
+      glossary: {
+        title: 'Pustaka Istilah Hukum Indonesia (A-Z) | Halopengacara.id',
+        desc: 'Kamus lengkap istilah hukum Indonesia (pidana, perdata, keluarga, bisnis, ketenagakerjaan, properti, HKI, pajak, Latin & Belanda) beserta dasar hukumnya.',
+      },
+      pasal: {
+        title: 'Cari Pasal Undang-Undang Indonesia & Contoh Kasus | Halopengacara.id',
+        desc: 'Telusuri isi pasal undang-undang Indonesia lengkap dengan nama peraturan, tahun, penjelasan makna, dan contoh kasus penerapannya.',
+      },
+      quiz: {
+        title: 'Kuis Mitos vs Fakta Hukum Indonesia | Halopengacara.id',
+        desc: 'Uji pemahaman hukum Indonesia lewat kuis interaktif Mitos vs Fakta lengkap dengan pembahasan dan dasar hukum resmi.',
+      },
+      guides: {
+        title: 'Panduan Alur & Checklist Masalah Hukum Indonesia | Halopengacara.id',
+        desc: 'Panduan langkah demi langkah, checklist dokumen bukti, dan lembaga tujuan resmi untuk kasus PHK, wanprestasi, penipuan online, properti, perceraian, dan laporan polisi.',
+      },
+      templates: {
+        title: 'Bedah Contoh Surat & Klausul Hukum Indonesia | Halopengacara.id',
+        desc: 'Contoh edukatif dan bedah klausul Surat Somasi, Permohonan Bipartit, Perjanjian Sewa, Surat Kuasa Khusus, dan NDA.',
+      },
+      'category-hub': {
+        title: 'Hub Kategori Hukum Indonesia | Halopengacara.id',
+        desc: 'Pusat rujukan terpadu artikel, istilah, pasal UU, panduan alur, contoh surat, dan kuis per kategori hukum Indonesia.',
+      },
+      'ai-hub': {
+        title: 'AI Legal Hub — Audit Dokumen & Riset Hukum | Halopengacara.id',
+        desc: 'Alat bantu edukasi berbasis AI untuk memahami klausul kontrak dan melakukan riset dasar hukum Indonesia.',
+      },
+      simulation: {
+        title: 'Simulasi Alur & Langkah Hukum Indonesia | Halopengacara.id',
+        desc: 'Simulasi edukatif untuk memetakan langkah awal, estimasi waktu, dan kompleksitas persoalan hukum di Indonesia.',
+      },
+      about: {
+        title: 'Tentang Kami | Halopengacara.id',
+        desc: 'Mengenal visi dan misi Halopengacara.id sebagai pusat literasi dan edukasi hukum Indonesia.',
+      },
+      contact: {
+        title: 'Hubungi Kami | Halopengacara.id',
+        desc: 'Hubungi tim redaksi Halopengacara.id untuk koreksi materi, saran topik, atau pertanyaan seputar platform.',
+      },
+      terms: {
+        title: 'Syarat & Ketentuan | Halopengacara.id',
+        desc: 'Syarat dan ketentuan penggunaan platform literasi dan edukasi hukum Halopengacara.id.',
+      },
+      privacy: {
+        title: 'Kebijakan Privasi | Halopengacara.id',
+        desc: 'Kebijakan privasi dan pengelolaan data pengguna di Halopengacara.id.',
+      },
+    };
+
+    const info = seoByPage[currentPage] || seoByPage.home;
+    document.title = info.title;
+    const metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc) metaDesc.setAttribute('content', info.desc);
+
+    const canonicalUrl =
+      currentPage === 'home'
+        ? 'https://www.halopengacara.id/'
+        : `https://www.halopengacara.id/?halaman=${encodeURIComponent(currentPage)}`;
+    let canonical = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
+    if (!canonical) {
+      canonical = document.createElement('link');
+      canonical.setAttribute('rel', 'canonical');
+      document.head.appendChild(canonical);
+    }
+    canonical.setAttribute('href', canonicalUrl);
   }, [currentPage, prevPage]);
 
   const handleNavigate = (page: string) => {
