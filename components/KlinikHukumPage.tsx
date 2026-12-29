@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
   ArrowLeft,
   Search,
@@ -23,6 +23,31 @@ const KlinikHukumPage: React.FC<KlinikHukumPageProps> = ({ onBack, onNavigate })
   const [query, setQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<string>('Semua');
   const [openId, setOpenId] = useState<string | null>(KLINIK_ENTRIES[0]?.id || null);
+
+  // SEO: FAQPage JSON-LD agar pertanyaan Ruang Tanya berpeluang tampil sebagai rich snippet di Google
+  useEffect(() => {
+    const id = 'hp-faqpage-jsonld';
+    document.getElementById(id)?.remove();
+    const script = document.createElement('script');
+    script.id = id;
+    script.type = 'application/ld+json';
+    script.text = JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: KLINIK_ENTRIES.map((e) => ({
+        '@type': 'Question',
+        name: e.question,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: `${e.summary} ${e.answer.join(' ')}`,
+        },
+      })),
+    });
+    document.head.appendChild(script);
+    return () => {
+      document.getElementById(id)?.remove();
+    };
+  }, []);
 
   // --- Form Ajukan Pertanyaan ---
   const [askName, setAskName] = useState('');
