@@ -333,21 +333,50 @@ const KlinikHukumPage: React.FC<KlinikHukumPageProps> = ({ onBack, onNavigate })
           )}
         </section>
 
-        {/* Mandatory Educational Disclaimer */}
-        <div className="mt-10 bg-white border border-navy-950/10 rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row gap-4 items-start">
-          <AlertTriangle className="text-gold-600 shrink-0 mt-0.5" size={20} />
-          <div className="text-xs sm:text-sm text-navy-800/85 leading-relaxed">
-            <strong className="text-navy-950">Disclaimer Edukasi:</strong> Seluruh ulasan di Ruang Tanya Halopengacara ini disusun untuk tujuan literasi dan edukasi hukum umum, serta <strong>bukan nasihat hukum resmi</strong>. Untuk kasus spesifik, selalu konsultasikan dengan advokat berlisensi.
-            {onNavigate && (
-              <button
-                onClick={() => onNavigate('calculator')}
-                className="block mt-2 text-navy-950 font-semibold underline underline-offset-4 hover:text-gold-700"
-              >
-                Butuh simulasi hitung pesangon atau waris? Buka Kalkulator Hukum →
-              </button>
-            )}
+        {/* Comprehensive Legal Disclaimer */}
+        <section className="mt-10 bg-white border border-navy-950/10 rounded-2xl p-6 sm:p-8">
+          <div className="flex items-start gap-3 mb-4">
+            <AlertTriangle className="text-gold-600 shrink-0 mt-0.5" size={20} />
+            <div>
+              <h3 className="font-serif text-lg sm:text-xl font-semibold text-navy-950">
+                Disclaimer Ruang Tanya Halopengacara
+              </h3>
+              <p className="text-[11px] text-navy-700/65 mt-0.5">
+                Pembaruan Terakhir: 29 Desember 2026
+              </p>
+            </div>
           </div>
-        </div>
+
+          <ul className="space-y-2.5 text-xs sm:text-sm text-navy-800/85 leading-relaxed list-disc pl-5">
+            <li>
+              Seluruh informasi dan data yang disediakan di <strong>Ruang Tanya Halopengacara</strong> bersifat umum dan hanya ditujukan untuk keperluan edukasi serta literasi hukum. Informasi tersebut <strong>bukan nasihat hukum resmi</strong> dan tidak dapat dijadikan alat bukti dalam proses peradilan, arbitrase, maupun penyelesaian sengketa di luar pengadilan, termasuk perselisihan hubungan industrial.
+            </li>
+            <li>
+              Dengan mengirimkan pertanyaan melalui formulir di halaman ini, Anda memahami bahwa <strong>tidak terbentuk hubungan klien dan penasihat hukum</strong> antara Anda dengan Halopengacara.id, serta setuju untuk tidak bergantung sepenuhnya pada informasi yang disajikan tanpa berkonsultasi terlebih dahulu dengan advokat atau penasihat hukum Anda.
+            </li>
+            <li>
+              Ruang Tanya Halopengacara tidak diperuntukkan untuk pertukaran informasi rahasia. Mohon tidak mencantumkan data pribadi sensitif atau dokumen rahasia dalam pertanyaan Anda. Untuk penanganan kasus yang spesifik, silakan hubungi advokat yang kompeten dan berlisensi.
+            </li>
+            <li>
+              Halopengacara.id tidak bertanggung jawab dan tidak dapat digugat maupun dituntut atas segala pernyataan, kekeliruan, ketidaktepatan, atau kekurangan dalam materi yang disajikan di Ruang Tanya Halopengacara.
+            </li>
+            <li>
+              Tim redaksi Halopengacara.id berhak sepenuhnya menyunting judul dan/atau isi pertanyaan yang masuk demi kejelasan, kerahasiaan data, dan kelayakan publikasi tanpa mengubah substansi pertanyaan.
+            </li>
+            <li>
+              Sebagian jawaban di Ruang Tanya Halopengacara mungkin perlu disesuaikan seiring perubahan peraturan perundang-undangan. Anda disarankan untuk selalu memverifikasi kembali keberlakuan dasar hukum yang dirujuk.
+            </li>
+          </ul>
+
+          {onNavigate && (
+            <button
+              onClick={() => onNavigate('calculator')}
+              className="mt-5 inline-flex items-center text-xs sm:text-sm text-navy-950 font-semibold underline underline-offset-4 hover:text-gold-700"
+            >
+              Butuh simulasi hitung pesangon atau waris? Buka Kalkulator Hukum →
+            </button>
+          )}
+        </section>
       </main>
     </div>
   );
