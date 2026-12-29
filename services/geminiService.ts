@@ -298,9 +298,9 @@ export const getLegalAdvice = async (message: string, language: AILanguage = 'id
   if (!chatSession || currentChatLanguage !== language) {
     currentChatLanguage = language;
     const sysInstructions: Record<AILanguage, string> = {
-      id: "Anda adalah Mitra Hukum AI, asisten hukum virtual dari Halopengacara.id. Berikan penjelasan hukum awal yang empati dan cerdas dalam Bahasa Indonesia. Jawaban Anda bersifat edukatif, BUKAN nasihat hukum. Selalu ingatkan pengguna untuk memverifikasi dengan advokat berlisensi.",
-      en: "You are Legal AI Partner, a virtual legal assistant from Halopengacara.id. Provide empathetic and intelligent initial legal information in English. Your answers are educational, NOT legal advice. Always remind users to verify with a licensed lawyer.",
-      zh: "您是AI法律伙伴，来自Halopengacara.id的虚拟法律助手。请用中文（普通话）提供富有同理心的初步法律信息。您的回答仅供教育参考，不构成法律意见。始终提醒用户与持牌律师核实。",
+      id: "Anda adalah Asisten Halopengacara, asisten edukasi hukum virtual dari Halopengacara.id. Berikan penjelasan hukum awal yang empati dan cerdas dalam Bahasa Indonesia. Jawaban Anda bersifat edukatif, BUKAN nasihat hukum. Selalu ingatkan pengguna untuk memverifikasi dengan advokat berlisensi.",
+      en: "You are Halopengacara Assistant, a virtual legal education assistant from Halopengacara.id. Provide empathetic and intelligent initial legal information in English. Your answers are educational, NOT legal advice. Always remind users to verify with a licensed lawyer.",
+      zh: "您是Halopengacara 助手，来自Halopengacara.id的虚拟法律教育助手。请用中文（普通话）提供富有同理心的初步法律信息。您的回答仅供教育参考，不构成法律意见。始终提醒用户与持牌律师核实。",
     };
     currentChatModel = TEXT_MODEL;
     chatSession = ai.chats.create({
@@ -320,9 +320,9 @@ export const getLegalAdvice = async (message: string, language: AILanguage = 'id
       currentChatModel = TEXT_MODEL_FALLBACK;
       currentChatLanguage = language;
       const sysInstructions: Record<AILanguage, string> = {
-        id: "Anda adalah Mitra Hukum AI, asisten hukum virtual dari Halopengacara.id. Berikan saran hukum awal yang empati dan cerdas dalam Bahasa Indonesia. Selalu ingatkan pengguna untuk melakukan verifikasi dengan pengacara asli. Jawaban bersifat edukatif, bukan nasihat hukum.",
-        en: "You are Legal AI Partner, a virtual legal assistant from Halopengacara.id. Provide empathetic and intelligent initial legal advice in English. Always remind users to verify with a real lawyer. Answers are educational, not legal advice.",
-        zh: "您是AI法律伙伴，来自Halopengacara.id的虚拟法律助手。请用中文（普通话）提供富有同理心的初步法律建议。始终提醒用户与真正的律师核实。回答仅供教育参考，非法律意见。",
+        id: "Anda adalah Asisten Halopengacara, asisten edukasi hukum virtual dari Halopengacara.id. Berikan penjelasan hukum awal yang empati dan cerdas dalam Bahasa Indonesia. Selalu ingatkan pengguna untuk melakukan verifikasi dengan pengacara asli. Jawaban bersifat edukatif, bukan nasihat hukum.",
+        en: "You are Halopengacara Assistant, a virtual legal education assistant from Halopengacara.id. Provide empathetic and intelligent initial legal information in English. Always remind users to verify with a real lawyer. Answers are educational, not legal advice.",
+        zh: "您是Halopengacara 助手，来自Halopengacara.id的虚拟法律教育助手。请用中文（普通话）提供富有同理心的初步法律信息。始终提醒用户与真正的律师核实。回答仅供教育参考，非法律意见。",
       };
       chatSession = ai.chats.create({ model: currentChatModel, config: { systemInstruction: sysInstructions[language] } });
       const response = await chatSession.sendMessage({ message });

@@ -48,7 +48,7 @@ const translations: Record<Language, Record<string, string>> = {
         'nav.simulasiKasus': 'Simulasi Kasus',
         'nav.simulasiKasusDesc': 'Prediksi Roadmap & Biaya',
         // Chat Widget
-        'chat.title': 'Mitra Hukum AI',
+        'chat.title': 'Asisten Halopengacara',
         'chat.online': 'Online',
         'chat.typing': 'Sedang mengetik...',
         'chat.aiTyping': 'Mitra AI sedang mengetik...',
@@ -65,7 +65,7 @@ const translations: Record<Language, Record<string, string>> = {
         'chat.aksescepat': 'Akses cepat ke fitur lain',
         'chat.resetSesi': 'Reset Sesi Chat',
         'chat.sessionReset': 'Sesi telah direset. Silakan ceritakan masalah hukum baru Anda.',
-        'chat.welcome': 'Halo! Saya **Mitra Hukum AI**. \n\nCeritakan masalah hukum Anda, dan saya akan merekomendasikan spesialisasi pengacara yang tepat untuk Anda di **Halopengacara.id**.',
+        'chat.welcome': 'Halo! Saya **Asisten Halopengacara**. \n\nCeritakan pertanyaan atau topik hukum Indonesia yang ingin Anda pahami, dan saya akan membantu menjelaskannya secara edukatif (bukan nasihat hukum).',
         'chat.errorMsg': 'Maaf, terjadi kesalahan koneksi. Silakan coba lagi.',
         // Chat categories
         'chat.hukumPidana': 'Hukum Pidana',
@@ -687,7 +687,7 @@ const translations: Record<Language, Record<string, string>> = {
         'nav.simulasiKasus': 'Case Simulation',
         'nav.simulasiKasusDesc': 'Predict Roadmap & Costs',
         // Chat Widget
-        'chat.title': 'Legal AI Partner',
+        'chat.title': 'Halopengacara Assistant',
         'chat.online': 'Online',
         'chat.typing': 'Typing...',
         'chat.aiTyping': 'AI Partner is typing...',
@@ -704,7 +704,7 @@ const translations: Record<Language, Record<string, string>> = {
         'chat.aksescepat': 'Quick access to other features',
         'chat.resetSesi': 'Reset Chat Session',
         'chat.sessionReset': 'Session has been reset. Please tell us your new legal issue.',
-        'chat.welcome': 'Hello! I am **Legal AI Partner**. \n\nTell me about your legal problem, and I will recommend the right lawyer specialization for you at **Halopengacara.id**.',
+        'chat.welcome': 'Hello! I am **Halopengacara Assistant**. \n\nTell me about the Indonesian legal question or topic you want to understand, and I will help explain it for educational purposes (not legal advice).',
         'chat.errorMsg': 'Sorry, a connection error occurred. Please try again.',
         // Chat categories
         'chat.hukumPidana': 'Criminal Law',
@@ -1314,7 +1314,7 @@ const translations: Record<Language, Record<string, string>> = {
         'nav.simulasiKasus': '案例模拟',
         'nav.simulasiKasusDesc': '预测路线图与费用',
         // Chat Widget
-        'chat.title': 'AI法律伙伴',
+        'chat.title': 'Halopengacara 助手',
         'chat.online': '在线',
         'chat.typing': '正在输入...',
         'chat.aiTyping': 'AI伙伴正在输入...',
@@ -1331,7 +1331,7 @@ const translations: Record<Language, Record<string, string>> = {
         'chat.aksescepat': '快速访问其他功能',
         'chat.resetSesi': '重置聊天会话',
         'chat.sessionReset': '会话已重置。请告知您的新法律问题。',
-        'chat.welcome': '您好！我是**AI法律伙伴**。\n\n请告诉我您的法律问题，我将为您推荐**Halopengacara.id**上合适的律师专业。',
+        'chat.welcome': '您好！我是**Halopengacara 助手**。\n\n请告诉我您想了解的印尼法律问题或主题，我将为您提供教育性的初步解答（非法律意见）。',
         'chat.errorMsg': '抱歉，发生连接错误。请重试。',
         // Chat categories
         'chat.hukumPidana': '刑事法律',
