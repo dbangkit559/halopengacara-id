@@ -320,8 +320,8 @@ const ConsultationSimulator: React.FC<SimulatorProps> = ({ onBack, onFindLawyer 
                                                         />
                                                     </div>
                                                 </div>
-                                                <div className="text-base text-slate-200 leading-relaxed font-medium italic opacity-90 border-l-2 border-gold-500/50 pl-6">
-                                                    <Markdown content={simulationResult.aiAdvice} className="prose-invert" />
+                                                <div className="bg-ivory-50 text-navy-950 rounded-2xl p-5 sm:p-6 border-l-4 border-gold-500 shadow-inner">
+                                                    <Markdown content={simulationResult.aiAdvice} className="max-w-none text-sm sm:text-[15px] leading-relaxed" />
                                                 </div>
                                             </div>
                                         </div>

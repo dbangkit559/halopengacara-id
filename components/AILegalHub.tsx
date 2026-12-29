@@ -264,29 +264,29 @@ const AILegalHub: React.FC = () => {
                                             />
                                         </div>
                                     </div>
-                                    <div className="bg-slate-50 p-6 rounded-2xl">
+                                    <div className="bg-ivory-50 border border-navy-950/10 p-6 rounded-2xl text-navy-900 leading-relaxed">
                                         <Markdown content={auditResult.summary} />
                                     </div>
 
                                     <h4 className="font-black text-navy-900 uppercase text-xs tracking-widest border-l-4 border-red-500 pl-4">{t('hub.klausulBerbahaya')}</h4>
                                     <div className="space-y-3">
                                         {auditResult.traps.map((trap: string, i: number) => (
-                                            <div key={i} className="flex gap-4 p-5 bg-red-50 rounded-2xl text-red-700 border border-red-100">
-                                                <AlertTriangle size={18} className="shrink-0" />
-                                                <div className="text-xs font-bold leading-relaxed italic">
+                                            <div key={i} className="flex gap-3.5 p-5 bg-red-50/80 rounded-2xl text-red-900 border border-red-200/80">
+                                                <AlertTriangle size={18} className="shrink-0 mt-0.5 text-red-600" />
+                                                <div className="text-sm font-medium leading-relaxed">
                                                     <Markdown content={trap} />
                                                 </div>
                                             </div>
                                         ))}
-                                        {auditResult.traps.length === 0 && <p className="text-slate-400 text-xs italic ml-4">{t('hub.tidakAdaKlausul')}</p>}
+                                        {auditResult.traps.length === 0 && <p className="text-slate-500 text-xs italic ml-4">{t('hub.tidakAdaKlausul')}</p>}
                                     </div>
 
-                                    <h4 className="font-black text-navy-900 uppercase text-xs tracking-widest border-l-4 border-green-500 pl-4">{t('hub.rekomendasi')}</h4>
+                                    <h4 className="font-black text-navy-900 uppercase text-xs tracking-widest border-l-4 border-emerald-500 pl-4">{t('hub.rekomendasi')}</h4>
                                     <div className="space-y-3">
                                         {auditResult.recommendations.map((rec: string, i: number) => (
-                                            <div key={i} className="flex gap-4 p-5 bg-green-50 rounded-2xl text-green-700 border border-green-100">
-                                                <CheckCircle size={18} className="shrink-0" />
-                                                <div className="text-xs font-bold leading-relaxed">
+                                            <div key={i} className="flex gap-3.5 p-5 bg-emerald-50/80 rounded-2xl text-emerald-950 border border-emerald-200/80">
+                                                <CheckCircle size={18} className="shrink-0 mt-0.5 text-emerald-600" />
+                                                <div className="text-sm font-medium leading-relaxed">
                                                     <Markdown content={rec} />
                                                 </div>
                                             </div>
