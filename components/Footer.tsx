@@ -50,10 +50,10 @@ const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
           </div>
 
           {/* Links */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 md:col-span-12 lg:col-span-7 gap-8 lg:gap-6">
-            <div>
+          <div className="grid grid-cols-2 sm:grid-cols-5 md:col-span-12 lg:col-span-7 gap-8 lg:gap-6">
+            <div className="col-span-2">
               <h4 className="kicker text-gold-400 mb-5">Edukasi</h4>
-              <ul className="space-y-3 text-[13px] text-ivory-200/80">
+              <ul className="grid grid-cols-2 gap-x-4 gap-y-2.5 text-[13px] text-ivory-200/80">
                 <li><button onClick={() => onNavigate('articles')} className="hover:text-gold-300 transition-colors text-left">{t('nav.literasi')}</button></li>
                 <li><button onClick={() => onNavigate('category-hub')} className="hover:text-gold-300 transition-colors text-left">{t('nav.hubKategori')}</button></li>
                 <li><button onClick={() => onNavigate('glossary')} className="hover:text-gold-300 transition-colors text-left">{t('nav.pustaka')}</button></li>
