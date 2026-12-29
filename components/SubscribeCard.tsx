@@ -21,26 +21,35 @@ const SubscribeCard: React.FC<SubscribeCardProps> = ({ className = '' }) => {
 
     setStatus('submitting');
     try {
+      const formData = new FormData();
+      formData.append('email', trimmed);
+      formData.append('_subject', '[Halopengacara] Pelanggan Baru Artikel & Regulasi');
+      formData.append('_template', 'table');
+      formData.append('_captcha', 'false');
+      formData.append('Tanggal', new Date().toLocaleDateString('id-ID'));
+
       const res = await fetch('https://formsubmit.co/ajax/info@halopengacara.id', {
         method: 'POST',
         headers: {
-          'Content-Type': 'application/json',
           Accept: 'application/json',
         },
-        body: JSON.stringify({
-          _subject: '[Halopengacara] Pelanggan Baru Artikel & Regulasi',
-          _template: 'table',
-          _captcha: 'false',
-          Email_Pelanggan: trimmed,
-          Tanggal: new Date().toLocaleDateString('id-ID'),
-        }),
+        body: formData,
       });
-      if (!res.ok) throw new Error('Request failed');
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || data?.success === 'false' || data?.success === false) {
+        const msg = String(data?.message || '');
+        if (msg.toLowerCase().includes('activation')) {
+          setStatus('error');
+          setErrorMsg('Menunggu aktivasi email info@halopengacara.id dari FormSubmit. Silakan cek inbox/spam info@halopengacara.id lalu klik Activate.');
+          return;
+        }
+        throw new Error(msg || 'Request failed');
+      }
       setStatus('success');
       setEmail('');
     } catch {
       setStatus('error');
-      setErrorMsg('Gagal mengirim otomatis. Silakan coba lagi beberapa saat.');
+      setErrorMsg('Gagal mengirim otomatis. Anda bisa kirim manual lewat tombol di bawah.');
     }
   };
 
@@ -81,7 +90,15 @@ const SubscribeCard: React.FC<SubscribeCardProps> = ({ className = '' }) => {
       )}
 
       {errorMsg && (
-        <p className="mt-2 text-[11px] text-amber-300">{errorMsg}</p>
+        <p className="mt-2 text-[11px] text-amber-300 leading-relaxed">
+          {errorMsg}{' '}
+          <a
+            href={`mailto:info@halopengacara.id?subject=${encodeURIComponent('[Halopengacara] Berlangganan Artikel')}&body=${encodeURIComponent(`Saya ingin berlangganan artikel Halopengacara.id dengan email: ${email.trim()}`)}`}
+            className="underline underline-offset-2 font-semibold text-gold-300 hover:text-white"
+          >
+            Kirim via Email
+          </a>
+        </p>
       )}
     </div>
   );
