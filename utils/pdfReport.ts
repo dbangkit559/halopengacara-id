@@ -19,6 +19,49 @@ const esc = (s: string) =>
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;');
 
+/** Render subset Markdown aman (heading, bold, bullet list, paragraf) ke HTML rapi untuk PDF */
+const renderRichText = (raw: string): string => {
+  const lines = String(raw || '').split(/\r?\n/);
+  const out: string[] = [];
+  let inList = false;
+
+  const formatInline = (text: string) =>
+    esc(text).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+
+  for (const line of lines) {
+    const trimmed = line.trim();
+    if (!trimmed) {
+      if (inList) {
+        out.push('</ul>');
+        inList = false;
+      }
+      continue;
+    }
+    if (/^#{1,4}\s+/.test(trimmed)) {
+      if (inList) {
+        out.push('</ul>');
+        inList = false;
+      }
+      out.push(`<h3 class="subhead">${formatInline(trimmed.replace(/^#{1,4}\s+/, ''))}</h3>`);
+    } else if (/^[-*•]\s+/.test(trimmed) || /^\d+\.\s+/.test(trimmed)) {
+      if (!inList) {
+        out.push('<ul class="bullet-list">');
+        inList = true;
+      }
+      const itemText = trimmed.replace(/^([-*•]|\d+\.)\s+/, '');
+      out.push(`<li>${formatInline(itemText)}</li>`);
+    } else {
+      if (inList) {
+        out.push('</ul>');
+        inList = false;
+      }
+      out.push(`<p class="body-text">${formatInline(trimmed)}</p>`);
+    }
+  }
+  if (inList) out.push('</ul>');
+  return out.join('\n');
+};
+
 /**
  * Membuka jendela laporan HTML resmi yang diformat rapi untuk dicetak/disimpan sebagai PDF
  * (bukan hasil screenshot layar web).
@@ -64,7 +107,7 @@ export function openOfficialPdfReport(params: PdfReportParams): void {
       ? params.sections
           .map(
             (sec) => `<h2>${esc(sec.heading)}</h2>
-              ${sec.body ? `<p class="body-text">${esc(sec.body).replace(/\n/g, '<br/>')}</p>` : ''}
+              ${sec.body ? renderRichText(sec.body) : ''}
               ${
                 sec.items && sec.items.length > 0
                   ? `<ul class="bullet-list">${sec.items.map((it) => `<li>${esc(it)}</li>`).join('')}</ul>`
@@ -102,6 +145,7 @@ export function openOfficialPdfReport(params: PdfReportParams): void {
     .num { text-align: right; white-space: nowrap; font-weight: 600; }
     .detail { font-size: 11px; color: #64748b; display: block; margin-top: 2px; }
     .body-text { font-size: 13px; color: #1e293b; margin: 0 0 8px; }
+    .subhead { font-size: 13px; font-weight: 700; color: #0b1f3a; margin: 14px 0 6px; }
     .bullet-list { margin: 4px 0 0; padding-left: 18px; font-size: 13px; color: #1e293b; }
     .bullet-list li { margin-bottom: 5px; }
     .basis { background: #fffbeb; border: 1px solid #fde68a; border-radius: 8px; padding: 11px 14px; font-size: 12px; color: #78350f; margin-top: 18px; }
