@@ -5,9 +5,9 @@ import {
   AlertTriangle,
   ShieldCheck,
   RotateCcw,
-  FileText,
   ArrowRight,
   Building2,
+  ExternalLink,
 } from 'lucide-react';
 import LegalDisclaimer from './LegalDisclaimer';
 
@@ -22,6 +22,9 @@ interface Question {
   text: string;
   hint: string;
   action: string;
+  officialLabel: string;
+  officialUrl: string;
+  isInternal?: boolean;
 }
 
 const QUESTIONS: Question[] = [
@@ -31,6 +34,8 @@ const QUESTIONS: Question[] = [
     text: 'Apakah usaha Anda sudah memiliki bentuk badan usaha yang jelas (PT, PT Perorangan, CV, atau Yayasan) atau terdaftar sebagai usaha perorangan?',
     hint: 'Memisahkan aset pribadi dan aset usaha melindungi Anda dari risiko utang bisnis.',
     action: 'Pertimbangkan mendaftarkan PT Perorangan (UU Cipta Kerja) atau CV melalui AHU Kemenkumham.',
+    officialLabel: 'AHU Online Kemenkumham',
+    officialUrl: 'https://ahu.go.id',
   },
   {
     id: 'nib',
@@ -38,6 +43,8 @@ const QUESTIONS: Question[] = [
     text: 'Apakah Anda sudah memiliki NIB (Nomor Induk Berusaha) aktif melalui sistem OSS-RBA?',
     hint: 'NIB adalah identitas resmi pelaku usaha yang wajib dimiliki sejak usaha beroperasi.',
     action: 'Ajukan NIB secara gratis dan online melalui portal OSS-RBA (oss.go.id).',
+    officialLabel: 'Portal OSS-RBA',
+    officialUrl: 'https://oss.go.id',
   },
   {
     id: 'npwp',
@@ -45,6 +52,8 @@ const QUESTIONS: Question[] = [
     text: 'Apakah usaha Anda memiliki NPWP (atau NIK yang telah terintegrasi) dan mencatat pembukuan/keuangan secara rutin?',
     hint: 'Kepatuhan pajak dan pembukuan rapi memudahkan pengajuan pembiayaan dan menghindari sanksi.',
     action: 'Lakukan pemadanan NIK-NPWP dan mulai pencatatan omzet bulanan secara konsisten.',
+    officialLabel: 'DJP Online (Pajak)',
+    officialUrl: 'https://djponline.pajak.go.id',
   },
   {
     id: 'merek',
@@ -52,6 +61,8 @@ const QUESTIONS: Question[] = [
     text: 'Apakah nama merek atau logo utama bisnis Anda sudah didaftarkan ke DJKI Kemenkumham?',
     hint: 'Indonesia menganut sistem first-to-file: pihak pertama yang mendaftar adalah pemegang hak sah.',
     action: 'Cek ketersediaan merek di Pangkalan Data Kekayaan Intelektual (PDKI) lalu daftarkan segera.',
+    officialLabel: 'DJKI Kemenkumham',
+    officialUrl: 'https://www.dgip.go.id',
   },
   {
     id: 'kontrak-mitra',
@@ -59,6 +70,9 @@ const QUESTIONS: Question[] = [
     text: 'Apakah kerja sama dengan vendor, klien, atau investor selalu dituangkan dalam perjanjian tertulis yang jelas?',
     hint: 'Perjanjian tertulis mencegah sengketa terkait ruang lingkup kerja, pembayaran, dan pengakhiran.',
     action: 'Siapkan template perjanjian kerja sama atau NDA yang mencakup klausul pembayaran dan penyelesaian sengketa.',
+    officialLabel: 'Lihat Bedah Contoh Kontrak',
+    officialUrl: 'templates',
+    isInternal: true,
   },
   {
     id: 'kontrak-kerja',
@@ -66,6 +80,8 @@ const QUESTIONS: Question[] = [
     text: 'Apakah seluruh karyawan atau pekerja lepas Anda sudah memiliki kontrak kerja tertulis (PKWT/PKWTT) dan pemahaman hak dasar?',
     hint: 'Hubungan kerja wajib mengacu pada UU Ketenagakerjaan dan PP No. 35 Tahun 2021.',
     action: 'Buat kontrak tertulis yang memuat tugas, upah, jam kerja, serta aturan lembur dan pemutusan hubungan kerja.',
+    officialLabel: 'Portal Kemnaker RI',
+    officialUrl: 'https://kemnaker.go.id',
   },
   {
     id: 'pdp',
@@ -73,6 +89,8 @@ const QUESTIONS: Question[] = [
     text: 'Jika usaha Anda mengumpulkan data pelanggan (nama, HP, alamat, email), apakah Anda memiliki kebijakan privasi dan menjaga keamanannya?',
     hint: 'UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi (UU PDP) berlaku bagi pengendali data.',
     action: 'Susun pemberitahuan privasi sederhana dan batasi akses data pelanggan hanya pada pihak yang berwenang.',
+    officialLabel: 'Portal Komdigi RI',
+    officialUrl: 'https://www.komdigi.go.id',
   },
   {
     id: 'izin-khusus',
@@ -80,6 +98,8 @@ const QUESTIONS: Question[] = [
     text: 'Untuk produk makanan, minuman, kosmetik, atau jasa khusus, apakah Anda sudah memeriksa kewajiban sertifikasi Halal, BPOM, atau izin sektoral?',
     hint: 'Produk tanpa izin edar yang diwajibkan berisiko dikenai sanksi administratif hingga penarikan produk.',
     action: 'Periksa kewajiban sertifikasi sesuai KBLI usaha Anda melalui OSS dan instansi teknis terkait.',
+    officialLabel: 'Sertifikasi Halal (BPJPH)',
+    officialUrl: 'https://bpjph.halal.go.id',
   },
 ];
 
@@ -288,10 +308,30 @@ const LegalCheckupPage: React.FC<LegalCheckupPageProps> = ({ onBack, onNavigate 
                       <p className="text-sm font-semibold text-[#071936] mb-1">
                         {item.text}
                       </p>
-                      <p className="text-sm text-slate-600">
+                      <p className="text-sm text-slate-600 mb-3">
                         <span className="font-medium text-[#071936]">Langkah disarankan:</span>{' '}
                         {item.action}
                       </p>
+                      {item.isInternal && onNavigate ? (
+                        <button
+                          type="button"
+                          onClick={() => onNavigate(item.officialUrl)}
+                          className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0B2D6B] hover:text-[#C9A15A] transition-colors"
+                        >
+                          {item.officialLabel}
+                          <ArrowRight className="w-3.5 h-3.5" />
+                        </button>
+                      ) : (
+                        <a
+                          href={item.officialUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-slate-300 text-xs font-semibold text-[#071936] hover:border-[#C9A15A] hover:text-[#0B2D6B] transition-colors"
+                        >
+                          {item.officialLabel}
+                          <ExternalLink className="w-3.5 h-3.5" />
+                        </a>
+                      )}
                     </div>
                   ))}
                 </div>
@@ -306,19 +346,11 @@ const LegalCheckupPage: React.FC<LegalCheckupPageProps> = ({ onBack, onNavigate 
               <div className="pt-4 border-t border-slate-100 flex flex-wrap gap-3">
                 <button
                   type="button"
-                  onClick={() => onNavigate('buat-surat')}
-                  className="px-4 py-2.5 rounded-xl bg-[#C9A15A] text-[#071936] font-semibold text-sm hover:brightness-95 transition inline-flex items-center gap-2"
-                >
-                  <FileText className="w-4 h-4" />
-                  Buat Draf Surat Resmi
-                </button>
-                <button
-                  type="button"
                   onClick={() => onNavigate('direktori-resmi')}
-                  className="px-4 py-2.5 rounded-xl border border-[#071936] text-[#071936] font-semibold text-sm hover:bg-[#071936] hover:text-white transition inline-flex items-center gap-2"
+                  className="px-4 py-2.5 rounded-xl bg-[#071936] text-white font-semibold text-sm hover:bg-[#0B2D6B] transition inline-flex items-center gap-2"
                 >
                   Lihat Direktori Portal Resmi
-                  <ArrowRight className="w-4 h-4" />
+                  <ArrowRight className="w-4 h-4 text-[#C9A15A]" />
                 </button>
               </div>
             )}
