@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import LegalDisclaimer from './LegalDisclaimer';
+import PkwtOvertimePanel from './PkwtOvertimePanel';
 import { Printer } from 'lucide-react';
 import {
   Calculator,
@@ -16,7 +17,7 @@ interface LegalCalculatorPageProps {
   onNavigate?: (page: string) => void;
 }
 
-type CalcTab = 'pesangon' | 'waris';
+type CalcTab = 'pesangon' | 'waris' | 'pkwt-lembur';
 type WarisSystem = 'islam' | 'perdata';
 
 interface PhkReason {
@@ -632,10 +633,10 @@ const LegalCalculatorPage: React.FC<LegalCalculatorPageProps> = ({ onBack, onNav
           </p>
 
           {/* Tab Switcher */}
-          <div className="mt-8 inline-flex p-1.5 rounded-2xl bg-white/10 border border-white/15 backdrop-blur-sm">
+          <div className="mt-8 inline-flex flex-wrap p-1.5 rounded-2xl bg-white/10 border border-white/15 backdrop-blur-sm gap-1">
             <button
               onClick={() => setActiveTab('pesangon')}
-              className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all ${
+              className={`inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all ${
                 activeTab === 'pesangon'
                   ? 'bg-gold-500 text-navy-950 shadow-md'
                   : 'text-ivory-100/80 hover:text-white'
@@ -645,7 +646,7 @@ const LegalCalculatorPage: React.FC<LegalCalculatorPageProps> = ({ onBack, onNav
             </button>
             <button
               onClick={() => setActiveTab('waris')}
-              className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all ${
+              className={`inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all ${
                 activeTab === 'waris'
                   ? 'bg-gold-500 text-navy-950 shadow-md'
                   : 'text-ivory-100/80 hover:text-white'
@@ -653,13 +654,25 @@ const LegalCalculatorPage: React.FC<LegalCalculatorPageProps> = ({ onBack, onNav
             >
               <Scale size={16} /> Pembagian Waris
             </button>
+            <button
+              onClick={() => setActiveTab('pkwt-lembur')}
+              className={`inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all ${
+                activeTab === 'pkwt-lembur'
+                  ? 'bg-gold-500 text-navy-950 shadow-md'
+                  : 'text-ivory-100/80 hover:text-white'
+              }`}
+            >
+              <Calculator size={16} /> PKWT &amp; Lembur
+            </button>
           </div>
         </div>
       </section>
 
       {/* Main Content */}
       <main className="max-w-5xl mx-auto px-5 sm:px-8 py-10 sm:py-14">
-        {activeTab === 'pesangon' ? (
+        {activeTab === 'pkwt-lembur' ? (
+          <PkwtOvertimePanel />
+        ) : activeTab === 'pesangon' ? (
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
             {/* Input Panel */}
             <div className="lg:col-span-7 bg-white border border-navy-950/10 rounded-3xl p-6 sm:p-8 shadow-sm">

@@ -10,6 +10,7 @@ import { GLOSSARY_TERMS } from '../constants/glossary';
 import { useLanguage } from '../contexts/LanguageContext';
 import LiteracyHero from './LiteracyHero';
 import LegalDisclaimer from './LegalDisclaimer';
+import DailyQuizWidget from './DailyQuizWidget';
 
 interface LiteracyHomeProps {
   articles: Article[];
@@ -312,6 +313,9 @@ const LiteracyHome: React.FC<LiteracyHomeProps> = ({ articles, onNavigate, onArt
             </div>
           );
         })()}
+
+        {/* ===== Kuis Cepat 1 Soal Hari Ini ===== */}
+        <DailyQuizWidget onOpenFullQuiz={() => onNavigate('quiz')} />
 
         {/* ===== Quick shortcuts to new Edukasi & Alat features ===== */}
         <div className="mt-10 lg:mt-14">

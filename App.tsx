@@ -845,13 +845,32 @@ const AppContent: React.FC<AppContentProps> = ({
           window.history.replaceState({}, '', url.toString());
         }} onPublishClick={() => setCurrentPage('publish-article')} />;
 
-      case 'article-detail':
-        return selectedArticle && <ArticleDetail article={selectedArticle} onBack={() => {
-          const url = new URL(window.location.href);
-          url.searchParams.delete('artikel');
-          window.history.replaceState({}, '', url.toString());
-          setCurrentPage('articles');
-        }} />;
+      case 'article-detail': {
+        if (!selectedArticle) return null;
+        const sameCat = articles.filter((a) => a.category === selectedArticle.category);
+        const pool = sameCat.length > 1 ? sameCat : articles;
+        const idx = pool.findIndex((a) => a.id === selectedArticle.id);
+        const prevArticle = idx > 0 ? pool[idx - 1] : null;
+        const nextArticle = idx >= 0 && idx < pool.length - 1 ? pool[idx + 1] : null;
+        return (
+          <ArticleDetail
+            article={selectedArticle}
+            onHome={() => handleNavigate('home')}
+            prevArticle={prevArticle}
+            nextArticle={nextArticle}
+            onSelectArticle={(a) => {
+              setSelectedArticle(a);
+              const slug = a.slug || a.id;
+              window.history.pushState({}, '', `/artikel/${encodeURIComponent(slug)}`);
+              window.scrollTo(0, 0);
+            }}
+            onBack={() => {
+              window.history.pushState({}, '', '/artikel');
+              setCurrentPage('articles');
+            }}
+          />
+        );
+      }
 
       case 'publish-article':
         return <PublishArticle onBack={() => setCurrentPage('articles')} onSuccess={() => setCurrentPage('articles')} />;

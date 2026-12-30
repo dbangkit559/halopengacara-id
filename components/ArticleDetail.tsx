@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Article } from '../types';
-import { ArrowLeft, Clock, Calendar, Bookmark, Check, Facebook, Twitter, Linkedin, BookOpen, ExternalLink, Scale, AlertTriangle, ShieldCheck, Sparkles } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ChevronRight, Clock, Calendar, Bookmark, Check, Facebook, Twitter, Linkedin, BookOpen, ExternalLink, Scale, AlertTriangle, ShieldCheck, Sparkles } from 'lucide-react';
 import LegalDisclaimer from './LegalDisclaimer';
 import BookmarkButton from './BookmarkButton';
 import Markdown from './Markdown';
@@ -9,6 +9,10 @@ import FeedbackModal from './FeedbackModal';
 interface ArticleDetailProps {
   article: Article;
   onBack: () => void;
+  onHome?: () => void;
+  prevArticle?: Article | null;
+  nextArticle?: Article | null;
+  onSelectArticle?: (article: Article) => void;
 }
 
 const upsertMeta = (attr: 'name' | 'property', key: string, value: string): (() => void) => {
@@ -28,7 +32,7 @@ const upsertMeta = (attr: 'name' | 'property', key: string, value: string): (() 
   };
 };
 
-const ArticleDetail: React.FC<ArticleDetailProps> = ({ article, onBack }) => {
+const ArticleDetail: React.FC<ArticleDetailProps> = ({ article, onBack, onHome, prevArticle, nextArticle, onSelectArticle }) => {
   const [copied, setCopied] = useState(false);
 
   const shareUrl = useMemo(() => {
@@ -123,6 +127,27 @@ const ArticleDetail: React.FC<ArticleDetailProps> = ({ article, onBack }) => {
           <div className="absolute inset-0 bg-law-lines opacity-40" />
         </div>
         <div className="relative max-w-3xl mx-auto px-5 sm:px-8 pt-32 pb-14 sm:pt-36 sm:pb-16">
+          {/* Breadcrumb */}
+          <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1.5 text-[11px] text-ivory-200/65 mb-6">
+            <button
+              type="button"
+              onClick={onHome || onBack}
+              className="hover:text-gold-300 transition-colors"
+            >
+              Beranda
+            </button>
+            <ChevronRight size={12} className="text-ivory-200/40" />
+            <button
+              type="button"
+              onClick={onBack}
+              className="hover:text-gold-300 transition-colors"
+            >
+              Artikel
+            </button>
+            <ChevronRight size={12} className="text-ivory-200/40" />
+            <span className="text-gold-300 truncate max-w-[200px] sm:max-w-[320px]">{article.category}</span>
+          </nav>
+
           <button
             onClick={onBack}
             className="flex w-fit items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.22em] text-ivory-200/60 hover:text-gold-300 mb-8 transition-colors"
@@ -240,6 +265,42 @@ const ArticleDetail: React.FC<ArticleDetailProps> = ({ article, onBack }) => {
           <div className="mt-6 flex justify-end">
             <FeedbackModal contextTitle={article.title} contextType="artikel" />
           </div>
+
+          {/* Prev / Next Article Navigation */}
+          {(prevArticle || nextArticle) && onSelectArticle && (
+            <nav aria-label="Artikel Sebelumnya dan Selanjutnya" className="mt-12 grid grid-cols-1 sm:grid-cols-2 gap-4">
+              {prevArticle ? (
+                <button
+                  type="button"
+                  onClick={() => onSelectArticle(prevArticle)}
+                  className="text-left p-5 rounded-2xl bg-white border border-navy-950/10 hover:border-gold-500 transition-all group"
+                >
+                  <span className="inline-flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-gold-700 mb-2">
+                    <ArrowLeft size={12} /> Artikel Sebelumnya
+                  </span>
+                  <span className="block font-serif text-base text-navy-950 leading-snug group-hover:text-navy-800 line-clamp-2">
+                    {prevArticle.title}
+                  </span>
+                </button>
+              ) : (
+                <div className="hidden sm:block" />
+              )}
+              {nextArticle && (
+                <button
+                  type="button"
+                  onClick={() => onSelectArticle(nextArticle)}
+                  className="text-left sm:text-right p-5 rounded-2xl bg-white border border-navy-950/10 hover:border-gold-500 transition-all group"
+                >
+                  <span className="inline-flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-gold-700 mb-2">
+                    Artikel Selanjutnya <ArrowRight size={12} />
+                  </span>
+                  <span className="block font-serif text-base text-navy-950 leading-snug group-hover:text-navy-800 line-clamp-2">
+                    {nextArticle.title}
+                  </span>
+                </button>
+              )}
+            </nav>
+          )}
 
           {/* Share */}
           <div className="mt-14 pt-8 border-t border-navy-950/[0.08]">
