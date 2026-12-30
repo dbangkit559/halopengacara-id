@@ -4,6 +4,10 @@ import {
   ShieldAlert,
   Briefcase,
   Smartphone,
+  CreditCard,
+  Car,
+  Lock,
+  HeartHandshake,
   CheckCircle2,
   ArrowRight,
   ExternalLink,
@@ -34,7 +38,7 @@ interface CrisisGuide {
 const CRISIS_GUIDES: CrisisGuide[] = [
   {
     id: 'phk',
-    title: 'Mengalami PHK Mendadak',
+    title: 'PHK Mendadak',
     subtitle: 'Langkah tenang dan terukur untuk melindungi hak normatif pekerja sesuai UU Ketenagakerjaan & PP No. 35 Tahun 2021.',
     icon: <Briefcase className="w-5 h-5" />,
     warning: 'Jangan terburu-buru menandatangani surat pengunduran diri (resign) atau kesepakatan pelepasan hak jika Anda belum membaca dan menghitung nilainya.',
@@ -68,12 +72,12 @@ const CRISIS_GUIDES: CrisisGuide[] = [
     links: [
       { label: 'Hitung Estimasi Pesangon', page: 'kalkulator-hukum' },
       { label: 'Cek Kelayakan Bantuan Hukum Gratis', page: 'bantuan-hukum' },
-      { label: 'Buat Draf Surat Resmi', page: 'buat-surat' },
+      { label: 'Buat Draf Surat Bipartit', page: 'buat-surat' },
     ],
   },
   {
     id: 'penipuan',
-    title: 'Korban Penipuan Online',
+    title: 'Penipuan Online',
     subtitle: 'Tindakan cepat 24 jam pertama untuk mengamankan bukti, melapor ke bank, dan mengajukan laporan resmi.',
     icon: <Smartphone className="w-5 h-5" />,
     warning: 'Hati-hati terhadap pihak yang menawarkan jasa "pemulihan dana" dengan meminta biaya di muka atau kode OTP. Itu merupakan modus penipuan lanjutan.',
@@ -110,6 +114,162 @@ const CRISIS_GUIDES: CrisisGuide[] = [
       { label: 'CekRekening.id (Komdigi)', href: 'https://cekrekening.id' },
     ],
   },
+  {
+    id: 'pinjol',
+    title: 'Teror Pinjol Ilegal',
+    subtitle: 'Langkah perlindungan menghadapi penagihan kasar, intimidasi, atau ancaman penyebaran data pribadi.',
+    icon: <CreditCard className="w-5 h-5" />,
+    warning: 'Jangan melakukan praktik "gali lubang tutup lubang" (meminjam dari aplikasi baru untuk menutup pinjaman lama) karena hanya memperbesar jeratan bunga ilegal.',
+    steps: [
+      {
+        title: '1. Pastikan legalitas aplikasi di OJK',
+        detail: 'Cek apakah penyedia pinjaman terdaftar dan berizin di OJK melalui Kontak OJK 157 atau situs resmi OJK.',
+      },
+      {
+        title: '2. Simpan seluruh bukti intimidasi dan ancaman',
+        detail: 'Ambil tangkapan layar chat, rekaman panggilan, nomor penagih, serta bukti transfer yang menunjukkan bunga/denda tidak wajar atau ancaman sebar data.',
+      },
+      {
+        title: '3. Beri tahu kontak terdekat secara singkat',
+        detail: 'Jika khawatir data kontak disalahgunakan, sampaikan pesan singkat kepada keluarga/teman agar mengabaikan pesan intimidasi atau penagihan yang mengatasnamakan Anda.',
+      },
+      {
+        title: '4. Laporkan ke Satgas PASTI (OJK) dan Komdigi',
+        detail: 'Ajukan laporan pinjol ilegal melalui kanal resmi Satgas PASTI / Kontak OJK 157 dan laporkan konten/nomor pengganggu melalui kanal aduan Komdigi.',
+      },
+      {
+        title: '5. Laporkan ke kepolisian bila ada pemerasan atau pengancaman',
+        detail: 'Jika penagih melakukan ancaman fisik, pemerasan, atau penyebaran konten tidak pantas, buat laporan ke Polres/Polda terdekat dengan membawa bukti lengkap.',
+      },
+    ],
+    donts: [
+      'Menyerahkan izin akses kontak/galeri pada aplikasi pinjaman baru yang tidak resmi.',
+      'Menghapus pesan ancaman sebelum dicadangkan sebagai alat bukti.',
+      'Panik dan langsung mentransfer uang ke rekening pribadi penagih di luar sistem resmi.',
+    ],
+    links: [
+      { label: 'Buka Direktori Lembaga Resmi', page: 'direktori-resmi' },
+      { label: 'Susun Kronologi Kasus dengan AI', page: 'ai-tools' },
+      { label: 'Kontak OJK Resmi', href: 'https://www.ojk.go.id' },
+    ],
+  },
+  {
+    id: 'laka-lantas',
+    title: 'Kecelakaan Lalu Lintas',
+    subtitle: 'Prosedur aman di lokasi kejadian, pengamanan bukti, pelaporan Laka Lantas, dan informasi santunan.',
+    icon: <Car className="w-5 h-5" />,
+    warning: 'Jangan pernah meninggalkan lokasi kejadian atau melarikan diri setelah terlibat kecelakaan karena dapat memperberat sanksi hukum.',
+    steps: [
+      {
+        title: '1. Utamakan keselamatan dan pertolongan pertama',
+        detail: 'Pastikan area aman, nyalakan lampu hazard, dan segera hubungi bantuan medis (112/119) atau bawa korban ke fasilitas kesehatan terdekat bila ada luka.',
+      },
+      {
+        title: '2. Dokumentasikan posisi kendaraan dan lokasi',
+        detail: 'Jika kondisi aman, foto posisi kendaraan, plat nomor, kerusakan, rambu jalan, serta catat waktu, alamat, dan kontak saksi di sekitar kejadian.',
+      },
+      {
+        title: '3. Hindari kesepakatan lisan di bawah tekanan',
+        detail: 'Jika terjadi luka atau kerugian besar, sebaiknya tunggu petugas kepolisian lalu lintas (Polantas) untuk melakukan olah TKP secara objektif.',
+      },
+      {
+        title: '4. Buat laporan polisi (LP) di unit Laka Lantas',
+        detail: 'Laporan resmi kepolisian diperlukan baik untuk proses hukum maupun sebagai salah satu syarat klaim asuransi atau santunan Jasa Raharja.',
+      },
+      {
+        title: '5. Simpan seluruh kuitansi medis dan surat keterangan',
+        detail: 'Kumpulkan rekam medis, kuitansi rumah sakit, foto luka, dan berita acara polisi untuk kepentingan pengajuan klaim atau penyelesaian ganti rugi.',
+      },
+    ],
+    donts: [
+      'Menyerahkan KTP/STNK asli kepada orang yang tidak dikenal di lokasi kejadian.',
+      'Terpancing emosi atau melakukan tindakan kekerasan terhadap pihak lain.',
+      'Mengubah posisi kendaraan sebelum didokumentasikan jika terjadi kecelakaan berat.',
+    ],
+    links: [
+      { label: 'Susun Kronologi Kasus dengan AI', page: 'ai-tools' },
+      { label: 'Cek Kelayakan Bantuan Hukum Gratis', page: 'bantuan-hukum' },
+      { label: 'Jasa Raharja Resmi', href: 'https://www.jasaraharja.co.id' },
+    ],
+  },
+  {
+    id: 'data-bocor',
+    title: 'Kebocoran Data / Akun Diretas',
+    subtitle: 'Langkah darurat saat email, media sosial, atau data pribadi Anda diambil alih atau disalahgunakan.',
+    icon: <Lock className="w-5 h-5" />,
+    warning: 'Semakin cepat Anda memutus sesi login aktif dan mengganti kata sandi email utama, semakin kecil risiko pengambilalihan akun lain yang terhubung.',
+    steps: [
+      {
+        title: '1. Amankan email utama dan nomor telepon terlebih dahulu',
+        detail: 'Ganti kata sandi email utama dengan kombinasi unik, keluarkan (log out) semua perangkat yang tidak dikenal, dan aktifkan verifikasi dua langkah (2FA).',
+      },
+      {
+        title: '2. Periksa akses m-banking dan e-wallet',
+        detail: 'Hubungi bank segera jika ada transaksi tidak dikenal, notifikasi OTP mencurigakan, atau indikasi SIM swap (sinyal seluler mendadak hilang).',
+      },
+      {
+        title: '3. Kumpulkan bukti pengambilalihan atau kebocoran',
+        detail: 'Simpan tangkapan layar notifikasi login asing, email peringatan perubahan sandi, tautan phishing, serta bukti penyalahgunaan akun.',
+      },
+      {
+        title: '4. Laporkan ke platform resmi',
+        detail: 'Gunakan fitur pemulihan akun resmi di platform terkait (Google, WhatsApp, Instagram, e-commerce) agar akun segera dibekukan atau dikembalikan.',
+      },
+      {
+        title: '5. Ajukan laporan jika terjadi kerugian atau penyalahgunaan',
+        detail: 'Laporkan tindak pidana akses ilegal atau penyalahgunaan data ke kepolisian serta kanal pengaduan siber dan pelindungan data resmi.',
+      },
+    ],
+    donts: [
+      'Mengklik tautan "verifikasi pemulihan akun" dari pesan atau email yang pengirimnya mencurigakan.',
+      'Menggunakan kata sandi yang sama di banyak layanan sekaligus.',
+      'Membayar tebusan kepada peretas tanpa jaminan hukum.',
+    ],
+    links: [
+      { label: 'Buka Direktori Lembaga Resmi', page: 'direktori-resmi' },
+      { label: 'Susun Kronologi Kasus dengan AI', page: 'ai-tools' },
+      { label: 'Portal Komdigi RI', href: 'https://www.komdigi.go.id' },
+    ],
+  },
+  {
+    id: 'kdrt',
+    title: 'Kekerasan Dalam Rumah Tangga (KDRT)',
+    subtitle: 'Prioritas keselamatan, layanan pendampingan darurat, visum medis, dan akses perlindungan hukum.',
+    icon: <HeartHandshake className="w-5 h-5" />,
+    warning: 'Keselamatan fisik Anda dan anak adalah prioritas utama. Jika sedang berada dalam bahaya segera, menjauhlah ke tempat aman dan hubungi 112 atau orang terpercaya.',
+    steps: [
+      {
+        title: '1. Segera cari tempat aman dan hubungi layanan darurat',
+        detail: 'Hubungi kepolisian terdekat (110/112), keluarga tepercaya, atau layanan pengaduan resmi SAPA 129 KemenPPPA (telepon 129 / WhatsApp 08111-129-129).',
+      },
+      {
+        title: '2. Lakukan pemeriksaan medis dan visum et repertum',
+        detail: 'Segera datangi rumah sakit atau puskesmas untuk mendapatkan perawatan dan dokumentasi medis resmi atas luka fisik maupun dampak psikis.',
+      },
+      {
+        title: '3. Simpan bukti secara aman',
+        detail: 'Dokumentasikan luka, kerusakan barang, pesan ancaman, dan catatan tanggal kejadian di tempat yang aman atau titipkan salinannya kepada orang tepercaya.',
+      },
+      {
+        title: '4. Hubungi pendamping atau lembaga bantuan hukum',
+        detail: 'Anda dapat meminta pendampingan psikologis dan hukum dari UPTD PPA daerah, Komnas Perempuan, atau LBH/OBH terakreditasi.',
+      },
+      {
+        title: '5. Ajukan laporan dan perlindungan bila diperlukan',
+        detail: 'Laporan dapat diajukan ke Unit Pelayanan Perempuan dan Anak (PPA) di Polres/Polda. Korban juga berhak meminta perlindungan hukum sesuai UU PKDRT.',
+      },
+    ],
+    donts: [
+      'Menyimpan bukti hanya di perangkat yang mudah diakses dan dihapus oleh pelaku.',
+      'Menunda pemeriksaan medis saat terdapat luka atau trauma serius.',
+      'Merasa harus menghadapi situasi kekerasan seorang diri tanpa dukungan pihak tepercaya.',
+    ],
+    links: [
+      { label: 'Cek Kelayakan Bantuan Hukum Gratis', page: 'bantuan-hukum' },
+      { label: 'Buka Direktori Lembaga Resmi', page: 'direktori-resmi' },
+      { label: 'Layanan KemenPPPA (SAPA 129)', href: 'https://www.kemenpppa.go.id' },
+    ],
+  },
 ];
 
 const SurvivalKitPage: React.FC<SurvivalKitPageProps> = ({ onBack, onNavigate }) => {
@@ -137,13 +297,13 @@ const SurvivalKitPage: React.FC<SurvivalKitPageProps> = ({ onBack, onNavigate })
             Survival Kit Menghadapi Krisis
           </h1>
           <p className="text-slate-300 text-base sm:text-lg max-w-2xl leading-relaxed">
-            Panduan langkah demi langkah yang praktis saat Anda menghadapi situasi hukum mendesak agar tidak salah langkah dalam mengambil keputusan awal.
+            Panduan langkah demi langkah untuk 6 situasi darurat hukum yang paling sering terjadi di Indonesia agar Anda tidak salah langkah saat mengambil keputusan awal.
           </p>
         </div>
       </div>
 
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-6">
-        <div className="flex flex-wrap gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
           {CRISIS_GUIDES.map((guide) => {
             const active = guide.id === activeId;
             return (
@@ -151,14 +311,16 @@ const SurvivalKitPage: React.FC<SurvivalKitPageProps> = ({ onBack, onNavigate })
                 key={guide.id}
                 type="button"
                 onClick={() => setActiveId(guide.id)}
-                className={`inline-flex items-center gap-2 px-5 py-3 rounded-xl font-semibold text-sm border transition-all ${
+                className={`inline-flex items-center gap-2.5 px-4 py-3.5 rounded-xl font-semibold text-sm border text-left transition-all ${
                   active
                     ? 'bg-[#071936] text-white border-[#071936] shadow-sm'
                     : 'bg-white text-[#071936] border-slate-200 hover:border-[#C9A15A]'
                 }`}
               >
-                <span className={active ? 'text-[#C9A15A]' : 'text-slate-500'}>{guide.icon}</span>
-                {guide.title}
+                <span className={`shrink-0 ${active ? 'text-[#C9A15A]' : 'text-slate-500'}`}>
+                  {guide.icon}
+                </span>
+                <span className="leading-snug">{guide.title}</span>
               </button>
             );
           })}
