@@ -9,11 +9,18 @@ import {
   CheckCircle2,
   Info,
   Sparkles,
+  ExternalLink,
 } from 'lucide-react';
 import LegalDisclaimer from './LegalDisclaimer';
 
 interface HierarkiHukumPageProps {
   onBack: () => void;
+}
+
+interface ExampleItem {
+  text: string;
+  url: string;
+  label: string;
 }
 
 interface HierarchyLevel {
@@ -24,7 +31,7 @@ interface HierarchyLevel {
   strength: string;
   material: string;
   reviewForum: string;
-  examples: string[];
+  examples: ExampleItem[];
   widthClass: string;
   colorClass: string;
   activeClass: string;
@@ -42,9 +49,21 @@ const LEVELS: HierarchyLevel[] = [
       'Struktur ketatanegaraan, pembagian kekuasaan (legislatif, eksekutif, yudikatif), hak asasi manusia (HAM), serta prinsip dasar negara hukum Indonesia.',
     reviewForum: 'Tidak diuji oleh pengadilan; perubahan dilakukan melalui prosedur amendemen MPR (Pasal 37 UUD 1945).',
     examples: [
-      'Pasal 1 ayat (3): Negara Indonesia adalah negara hukum.',
-      'Pasal 28D ayat (1): Hak atas pengakuan, jaminan, perlindungan, dan kepastian hukum yang adil.',
-      'Pasal 24 ayat (2): Kekuasaan kehakiman dilakukan oleh Mahkamah Agung dan Mahkamah Konstitusi.',
+      {
+        text: 'Pasal 1 ayat (3): Negara Indonesia adalah negara hukum.',
+        url: 'https://www.mkri.id/',
+        label: 'MKRI (Naskah UUD 1945)',
+      },
+      {
+        text: 'Pasal 28D ayat (1): Hak atas pengakuan, jaminan, perlindungan, dan kepastian hukum yang adil.',
+        url: 'https://www.mkri.id/',
+        label: 'MKRI (Naskah UUD 1945)',
+      },
+      {
+        text: 'Pasal 24 ayat (2): Kekuasaan kehakiman dilakukan oleh Mahkamah Agung dan Mahkamah Konstitusi.',
+        url: 'https://www.mkri.id/',
+        label: 'MKRI (Naskah UUD 1945)',
+      },
     ],
     widthClass: 'w-full sm:w-[38%]',
     colorClass: 'bg-[#071936] text-gold-300 border-[#C9A15A]/50',
@@ -61,8 +80,16 @@ const LEVELS: HierarchyLevel[] = [
       'Ketentuan pokok ketatanegaraan tertentu yang ditetapkan berdasarkan Tap MPR No. I/MPR/2003.',
     reviewForum: 'Ditetapkan dan ditinjau oleh MPR sendiri sesuai kewenangan konstitusional.',
     examples: [
-      'Tap MPR No. XI/MPR/1998 tentang Penyelenggara Negara yang Bersih dan Bebas KKN.',
-      'Tap MPR No. IX/MPR/2001 tentang Pembaruan Agraria dan Pengelolaan Sumber Daya Alam.',
+      {
+        text: 'Tap MPR No. XI/MPR/1998 tentang Penyelenggara Negara yang Bersih dan Bebas KKN.',
+        url: 'https://peraturan.bpk.go.id/Search?keywords=TAP+MPR+XI+1998',
+        label: 'JDIH BPK RI',
+      },
+      {
+        text: 'Tap MPR No. IX/MPR/2001 tentang Pembaruan Agraria dan Pengelolaan Sumber Daya Alam.',
+        url: 'https://peraturan.bpk.go.id/Search?keywords=TAP+MPR+IX+2001',
+        label: 'JDIH BPK RI',
+      },
     ],
     widthClass: 'w-full sm:w-[48%]',
     colorClass: 'bg-[#0B2D6B] text-ivory-50 border-white/20',
@@ -79,9 +106,21 @@ const LEVELS: HierarchyLevel[] = [
       'Pengaturan lebih lanjut UUD 1945, perintah suatu UU, ratifikasi perjanjian internasional tertentu, serta pemenuhan kebutuhan hukum dalam masyarakat.',
     reviewForum: 'Mahkamah Konstitusi (MK) — pengujian UU terhadap UUD 1945 (judicial review).',
     examples: [
-      'UU No. 1 Tahun 2023 tentang Kitab Undang-Undang Hukum Pidana (KUHP Nasional).',
-      'UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi (UU PDP).',
-      'UU No. 6 Tahun 2023 tentang Penetapan Perppu Cipta Kerja menjadi UU.',
+      {
+        text: 'UU No. 1 Tahun 2023 tentang Kitab Undang-Undang Hukum Pidana (KUHP Nasional).',
+        url: 'https://peraturan.bpk.go.id/Details/234935/uu-no-1-tahun-2023',
+        label: 'JDIH BPK RI',
+      },
+      {
+        text: 'UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi (UU PDP).',
+        url: 'https://peraturan.bpk.go.id/Details/229798/uu-no-27-tahun-2022',
+        label: 'JDIH BPK RI',
+      },
+      {
+        text: 'UU No. 6 Tahun 2023 tentang Penetapan Perppu Cipta Kerja menjadi UU.',
+        url: 'https://peraturan.bpk.go.id/Details/246523/uu-no-6-tahun-2023',
+        label: 'JDIH BPK RI',
+      },
     ],
     widthClass: 'w-full sm:w-[58%]',
     colorClass: 'bg-[#123A82] text-ivory-50 border-white/20',
@@ -98,9 +137,21 @@ const LEVELS: HierarchyLevel[] = [
       'Aturan teknis dan prosedural yang diperintahkan oleh Undang-Undang agar UU dapat diterapkan di lapangan.',
     reviewForum: 'Mahkamah Agung (MA) — pengujian peraturan perundang-undangan di bawah UU terhadap UU.',
     examples: [
-      'PP No. 35 Tahun 2021 tentang PKWT, Alih Daya, Waktu Kerja dan Waktu Istirahat, dan PHK.',
-      'PP No. 24 Tahun 1997 tentang Pendaftaran Tanah.',
-      'PP No. 8 Tahun 2021 tentang Modal Dasar Perseroan.',
+      {
+        text: 'PP No. 35 Tahun 2021 tentang PKWT, Alih Daya, Waktu Kerja dan Waktu Istirahat, dan PHK.',
+        url: 'https://peraturan.bpk.go.id/Details/161904/pp-no-35-tahun-2021',
+        label: 'JDIH BPK RI',
+      },
+      {
+        text: 'PP No. 24 Tahun 1997 tentang Pendaftaran Tanah.',
+        url: 'https://peraturan.bpk.go.id/Search?keywords=PP+24+1997+Pendaftaran+Tanah',
+        label: 'JDIH BPK RI',
+      },
+      {
+        text: 'PP No. 8 Tahun 2021 tentang Modal Dasar Perseroan.',
+        url: 'https://peraturan.bpk.go.id/Search?keywords=PP+8+2021+Modal+Dasar+Perseroan',
+        label: 'JDIH BPK RI',
+      },
     ],
     widthClass: 'w-full sm:w-[68%]',
     colorClass: 'bg-[#1B499B] text-ivory-50 border-white/20',
@@ -117,8 +168,16 @@ const LEVELS: HierarchyLevel[] = [
       'Materi yang diperintahkan oleh UU, materi untuk melaksanakan PP, atau materi untuk menyelenggarakan kekuasaan pemerintahan.',
     reviewForum: 'Mahkamah Agung (MA) — pengujian terhadap UU.',
     examples: [
-      'Perpres tentang pengadaan barang dan jasa pemerintah.',
-      'Perpres tentang percepatan layanan publik atau program strategis nasional.',
+      {
+        text: 'Perpres tentang pengadaan barang dan jasa pemerintah.',
+        url: 'https://peraturan.bpk.go.id/Search?keywords=Perpres+pengadaan+barang+dan+jasa+pemerintah',
+        label: 'JDIH BPK RI',
+      },
+      {
+        text: 'Perpres tentang percepatan layanan publik atau program strategis nasional.',
+        url: 'https://peraturan.bpk.go.id/Search?keywords=Perpres+program+strategis+nasional',
+        label: 'JDIH BPK RI',
+      },
     ],
     widthClass: 'w-full sm:w-[78%]',
     colorClass: 'bg-[#2559B5] text-ivory-50 border-white/20',
@@ -135,8 +194,16 @@ const LEVELS: HierarchyLevel[] = [
       'Penyelenggaraan otonomi daerah tingkat provinsi, tugas pembantuan, serta penampungan kondisi khusus daerah provinsi.',
     reviewForum: 'Mahkamah Agung (MA) — pengujian terhadap peraturan yang lebih tinggi.',
     examples: [
-      'Perda Provinsi tentang Pajak Daerah dan Retribusi Daerah.',
-      'Perda Provinsi tentang Rencana Tata Ruang Wilayah (RTRW) Provinsi.',
+      {
+        text: 'Perda Provinsi tentang Pajak Daerah dan Retribusi Daerah.',
+        url: 'https://peraturan.bpk.go.id/Search?keywords=Perda+Provinsi+Pajak+Daerah+Retribusi',
+        label: 'JDIH BPK RI',
+      },
+      {
+        text: 'Perda Provinsi tentang Rencana Tata Ruang Wilayah (RTRW) Provinsi.',
+        url: 'https://peraturan.bpk.go.id/Search?keywords=Perda+Provinsi+RTRW',
+        label: 'JDIH BPK RI',
+      },
     ],
     widthClass: 'w-full sm:w-[89%]',
     colorClass: 'bg-[#3168C8] text-ivory-50 border-white/20',
@@ -153,8 +220,16 @@ const LEVELS: HierarchyLevel[] = [
       'Ketertiban umum, perizinan lokal, retribusi daerah, pengelolaan sampah, dan penjabaran teknis kebutuhan kabupaten/kota.',
     reviewForum: 'Mahkamah Agung (MA) — pengujian terhadap peraturan yang lebih tinggi.',
     examples: [
-      'Perda Kabupaten/Kota tentang Ketertiban Umum dan Ketenteraman Masyarakat.',
-      'Perda Kota tentang Kawasan Tanpa Rokok (KTR).',
+      {
+        text: 'Perda Kabupaten/Kota tentang Ketertiban Umum dan Ketenteraman Masyarakat.',
+        url: 'https://peraturan.bpk.go.id/Search?keywords=Perda+Ketertiban+Umum',
+        label: 'JDIH BPK RI',
+      },
+      {
+        text: 'Perda Kota tentang Kawasan Tanpa Rokok (KTR).',
+        url: 'https://peraturan.bpk.go.id/Search?keywords=Perda+Kawasan+Tanpa+Rokok',
+        label: 'JDIH BPK RI',
+      },
     ],
     widthClass: 'w-full sm:w-full',
     colorClass: 'bg-[#3F78D8] text-ivory-50 border-white/20',
@@ -309,11 +384,21 @@ const HierarkiHukumPage: React.FC<HierarkiHukumPageProps> = ({ onBack }) => {
                   <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-gold-800 mb-2">
                     <BookOpen size={14} /> Contoh Nyata
                   </div>
-                  <ul className="space-y-1.5 text-xs sm:text-sm text-navy-900">
+                  <ul className="space-y-2.5 text-xs sm:text-sm text-navy-900">
                     {selected.examples.map((ex, i) => (
                       <li key={i} className="flex items-start gap-2">
                         <CheckCircle2 size={13} className="text-gold-700 shrink-0 mt-1" />
-                        <span>{ex}</span>
+                        <div>
+                          <span>{ex.text}</span>
+                          <a
+                            href={ex.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="mt-1 inline-flex items-center gap-1 text-[11px] font-semibold text-navy-950 hover:text-gold-700 underline underline-offset-4 block"
+                          >
+                            Sumber: {ex.label} <ExternalLink size={10} />
+                          </a>
+                        </div>
                       </li>
                     ))}
                   </ul>
