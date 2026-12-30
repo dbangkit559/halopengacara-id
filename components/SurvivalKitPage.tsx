@@ -120,13 +120,15 @@ const SurvivalKitPage: React.FC<SurvivalKitPageProps> = ({ onBack, onNavigate })
     <div className="min-h-screen bg-[#F5F7FA] text-[#071936] overflow-x-hidden">
       <div className="bg-[#071936] text-white pt-28 pb-14 px-4 sm:px-6 lg:px-8">
         <div className="max-w-5xl mx-auto">
-          <button
-            onClick={onBack}
-            className="inline-flex items-center gap-2 text-sm text-[#C9A15A] hover:text-white transition-colors mb-6"
-          >
-            <ArrowLeft className="w-4 h-4" />
-            Kembali ke Beranda
-          </button>
+          <div className="mb-6">
+            <button
+              onClick={onBack}
+              className="inline-flex items-center gap-2 text-sm text-[#C9A15A] hover:text-white transition-colors"
+            >
+              <ArrowLeft className="w-4 h-4" />
+              Kembali ke Beranda
+            </button>
+          </div>
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#C9A15A]/20 border border-[#C9A15A]/40 text-[#C9A15A] text-xs font-semibold mb-4">
             <ShieldAlert className="w-3.5 h-3.5" />
             Panduan Darurat Hukum
