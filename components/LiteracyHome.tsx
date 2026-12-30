@@ -389,6 +389,35 @@ const LiteracyHome: React.FC<LiteracyHomeProps> = ({ articles, onNavigate, onArt
         </div>
       </section>
 
+      {/* ===== Video Pengenalan Platform ===== */}
+      <section className="pb-16 sm:pb-20 max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
+        <div className="bg-white border border-navy-950/[0.08] rounded-3xl p-6 sm:p-10 shadow-sm">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6">
+            <div>
+              <span className="kicker text-gold-700 block mb-1.5">Kenali Platform</span>
+              <h2 className="font-display font-semibold text-2xl sm:text-3xl text-navy-950">
+                Video Pengenalan Halopengacara.id
+              </h2>
+            </div>
+            <p className="text-xs sm:text-sm text-navy-700/75 max-w-md">
+              Ringkasan 32 detik mengenai fitur edukasi, referensi hukum, dan alat bantu AI di Halopengacara.id.
+            </p>
+          </div>
+          <div className="relative w-full aspect-video rounded-2xl overflow-hidden bg-navy-950 border border-navy-950/10 shadow-md">
+            <video
+              controls
+              playsInline
+              preload="metadata"
+              className="w-full h-full object-cover"
+              aria-label="Video pengenalan Halopengacara.id"
+            >
+              <source src="/halopengacara-promo.mp4" type="video/mp4" />
+              Browser Anda tidak mendukung pemutar video HTML5.
+            </video>
+          </div>
+        </div>
+      </section>
+
       {/* ===== Quote band ===== */}
       <section className="pb-20 sm:pb-24 max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
         <div className="relative rounded-3xl border border-navy-900/[0.08] bg-white px-7 py-10 sm:px-14 sm:py-14 text-center overflow-hidden">
