@@ -436,7 +436,7 @@ export const LEGAL_QUIZ_QUESTIONS: LegalQuizQuestion[] = [
     statement: 'NIB (Nomor Induk Berusaha) yang diterbitkan melalui sistem OSS berfungsi sebagai identitas resmi pelaku usaha di Indonesia.',
     isFact: true,
     explanation: 'NIB merupakan identitas wajib pelaku usaha berbasis risiko yang menggantikan sejumlah izin dasar lama dan diterbitkan melalui portal OSS.',
-    legalBasis: 'PP No. 5 Tahun 2021 tentang Perizinan Berusaha Berbasis Risiko',
+    legalBasis: 'PP No. 28 Tahun 2025 tentang Perizinan Berusaha Berbasis Risiko (menggantikan PP No. 5 Tahun 2021)',
     sourceUrl: 'https://peraturan.go.id',
     tip: 'Pastikan kode KBLI pada NIB sesuai dengan kegiatan usaha yang benar-benar dijalankan.',
   },

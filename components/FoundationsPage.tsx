@@ -440,8 +440,8 @@ const MODULES: LearningModule[] = [
     duration: '12 menit',
     icon: <Briefcase className="w-5 h-5" />,
     legalBasis: [
-      'UU No. 13 Tahun 2003 tentang Ketenagakerjaan (sebagaimana diubah UU Cipta Kerja)',
-      'PP No. 35 Tahun 2021 (PKWT, Alih Daya, Waktu Kerja, & PHK)',
+      'UU No. 27 Tahun 2026 tentang Pelindungan Ketenagakerjaan (berlaku 28 Oktober 2026, mencabut UU 13/2003 & sebagian klaster ketenagakerjaan UU 6/2023)',
+      'PP No. 35 Tahun 2021 (tetap berlaku sebagai aturan pelaksana sepanjang tidak bertentangan dengan UU 27/2026)',
       'UU No. 2 Tahun 2004 tentang Penyelesaian Perselisihan Hubungan Industrial (PPHI)',
     ],
     objectives: [
@@ -475,7 +475,7 @@ const MODULES: LearningModule[] = [
         body: 'Jika terjadi perselisihan hak atau PHK, penyelesaian wajib dilakukan secara bertahap:',
         points: [
           '1) Bipartit: perundingan langsung antara pekerja dan pengusaha (maksimal 30 hari kerja).',
-          '2) Mediasi / Tripartit: bila bipartit gagal, catatkan ke Disnaker setempat untuk difasilitasi mediator.',
+          '2) Mediasi / Konsiliasi (Tripartit): bila bipartit gagal, catatkan ke Disnaker setempat untuk difasilitasi mediator atau konsiliator (tidak langsung menggugat ke pengadilan).',
           '3) Pengadilan Hubungan Industrial (PHI): langkah hukum lanjutan bila mediasi belum mencapai kesepakatan.',
         ],
       },
