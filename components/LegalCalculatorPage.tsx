@@ -362,16 +362,24 @@ const LegalCalculatorPage: React.FC<LegalCalculatorPageProps> = ({ onBack, onNav
           });
         }
         remainingFraction = 0;
-      } else if (hasFather && !hasChildren) {
+      } else if (hasFather) {
         const shareTotal = remainingFraction * harta;
-        rows.push({
-          label: 'Ayah Kandung',
-          count: 1,
-          basis: 'Pasal 177 KHI (Ashabah)',
-          fractionLabel: 'Sisa harta (Ashabah)',
-          shareTotal,
-          shareEach: shareTotal,
-        });
+        const existingFather = rows.find((r) => r.label === 'Ayah Kandung');
+        if (existingFather) {
+          existingFather.shareTotal += shareTotal;
+          existingFather.shareEach += shareTotal;
+          existingFather.fractionLabel = '1/6 + Sisa (Ashabah)';
+          existingFather.basis = 'Pasal 177 KHI (Fardh & Ashabah)';
+        } else {
+          rows.push({
+            label: 'Ayah Kandung',
+            count: 1,
+            basis: 'Pasal 177 KHI (Ashabah)',
+            fractionLabel: 'Sisa harta (Ashabah)',
+            shareTotal,
+            shareEach: shareTotal,
+          });
+        }
         remainingFraction = 0;
       }
     }
