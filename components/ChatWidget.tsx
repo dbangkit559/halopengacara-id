@@ -191,6 +191,9 @@ const ChatWidget: React.FC<ChatWidgetProps> = ({
       case 'peradilan':
         window.location.href = '/alur-peradilan';
         break;
+      case 'direktori_resmi':
+        window.location.href = '/direktori-resmi';
+        break;
       case 'how_to_use':
         handleSend(language === 'zh' ? '如何使用Halopengacara.id的服务？' : language === 'en' ? 'How do I use Halopengacara.id services?' : 'Bagaimana cara menggunakan layanan Halopengacara.id?');
         break;
@@ -375,6 +378,7 @@ const ChatWidget: React.FC<ChatWidgetProps> = ({
                           { action: 'flashcard', label: 'Flashcard Istilah' },
                           { action: 'hierarki', label: 'Hierarki Hukum' },
                           { action: 'peradilan', label: 'Alur Peradilan' },
+                          { action: 'direktori_resmi', label: 'Direktori Resmi' },
                         ].map((s) => (
                           <button
                             key={s.action}
