@@ -189,8 +189,21 @@ export const LEGAL_TIMELINES: TimelineTrack[] = [
           'Menindaklanjuti dinamika putusan Mahkamah Konstitusi terkait uji formil UU Cipta Kerja sebelumnya, pemerintah menerbitkan Perppu No. 2 Tahun 2022 yang kemudian disahkan DPR menjadi UU No. 6 Tahun 2023.',
           'Undang-undang ini mengukuhkan kembali keberlakuan klaster ketenagakerjaan dan perizinan berusaha berbasis risiko, meski dalam perjalanannya beberapa pasal ketenagakerjaan terus diselaraskan dengan putusan MK terbaru.',
         ],
-        impact: 'Menegaskan payung hukum ketenagakerjaan dan iklim usaha yang berlaku saat ini.',
+        impact: 'Menegaskan payung hukum ketenagakerjaan dan iklim usaha sebelum pembaruan 2026.',
         sourceUrl: 'https://peraturan.bpk.go.id/Details/246523/uu-no-6-tahun-2023',
+      },
+      {
+        year: '2026',
+        title: 'UU Pelindungan Ketenagakerjaan',
+        regulation: 'UU No. 27 Tahun 2026',
+        summary:
+          'Berlaku sejak 28 Oktober 2026, mencabut UU No. 13 Tahun 2003 dan sebagian klaster ketenagakerjaan UU No. 6 Tahun 2023.',
+        story: [
+          'Pemerintah dan DPR mengesahkan UU No. 27 Tahun 2026 tentang Pelindungan Ketenagakerjaan yang mulai berlaku sejak 28 Oktober 2026.',
+          'Peraturan pelaksana lama seperti PP No. 35 Tahun 2021 tetap berlaku sepanjang tidak bertentangan dengan undang-undang baru ini. Pastikan selalu memverifikasi teks terbaru di JDIH BPK.',
+        ],
+        impact: 'Menjadi payung hukum ketenagakerjaan nasional yang berlaku saat ini.',
+        sourceUrl: 'https://peraturan.bpk.go.id/',
       },
     ],
   },

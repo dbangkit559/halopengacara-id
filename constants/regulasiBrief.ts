@@ -1,4 +1,4 @@
-export type RegulasiStatus = 'Masih Berlaku' | 'Sebagian Diubah' | 'Masa Transisi / Berlaku';
+export type RegulasiStatus = 'Berlaku' | 'Masih Berlaku' | 'Sebagian Diubah' | 'Masa Transisi / Berlaku';
 
 export interface RegulasiBrief {
   id: string;
@@ -31,6 +31,29 @@ export const REGULASI_CATEGORIES = [
 ] as const;
 
 export const REGULASI_BRIEFS: RegulasiBrief[] = [
+  {
+    id: 'reg-ketenagakerjaan-2026',
+    title: 'Undang-Undang Pelindungan Ketenagakerjaan',
+    number: 'UU No. 27 Tahun 2026',
+    category: 'Ketenagakerjaan',
+    status: 'Berlaku',
+    enactedDate: '2026',
+    effectiveDate: '28 Oktober 2026',
+    summary:
+      'Mencabut UU No. 13 Tahun 2003 tentang Ketenagakerjaan serta sebagian ketentuan klaster ketenagakerjaan dalam UU No. 6 Tahun 2023. Peraturan pelaksana lama tetap berlaku sepanjang tidak bertentangan dengan undang-undang ini.',
+    whoIsAffected: [
+      'Pekerja/buruh (PKWT dan PKWTT) serta serikat pekerja',
+      'Pengusaha, HRD, dan pelaku usaha di Indonesia',
+      'Instansi ketenagakerjaan (Kemnaker/Disnaker) dan PHI',
+    ],
+    keyPoints: [
+      'Menjadi payung hukum ketenagakerjaan terbaru yang menggantikan UU 13/2003 dan sebagian klaster ketenagakerjaan UU 6/2023.',
+      'Peraturan pelaksana sebelumnya (seperti PP No. 35 Tahun 2021) tetap berlaku sepanjang tidak bertentangan.',
+      'Alur penyelesaian perselisihan tetap mengedepankan Bipartit, Mediasi/Konsiliasi (Tripartit), hingga Pengadilan Hubungan Industrial (PHI).',
+    ],
+    officialSourceUrl: 'https://peraturan.bpk.go.id/',
+    officialSourceLabel: 'JDIH BPK RI',
+  },
   {
     id: 'reg-kuhp-2023',
     title: 'Kitab Undang-Undang Hukum Pidana (KUHP Nasional)',

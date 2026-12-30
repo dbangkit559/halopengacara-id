@@ -25,6 +25,7 @@ interface RegulasiBriefPageProps {
 }
 
 const STATUS_STYLE: Record<RegulasiStatus, string> = {
+  Berlaku: 'bg-emerald-50 text-emerald-800 border-emerald-200',
   'Masih Berlaku': 'bg-emerald-50 text-emerald-800 border-emerald-200',
   'Sebagian Diubah': 'bg-amber-50 text-amber-800 border-amber-200',
   'Masa Transisi / Berlaku': 'bg-sky-50 text-sky-800 border-sky-200',

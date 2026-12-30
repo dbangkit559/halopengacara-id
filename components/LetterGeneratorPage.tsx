@@ -7,13 +7,15 @@ interface LetterGeneratorPageProps {
   onBack: () => void;
 }
 
-type LetterType = 'resign' | 'somasi' | 'bipartit' | 'utang';
+type LetterType = 'resign' | 'somasi' | 'bipartit' | 'utang' | 'sewa' | 'kuasa';
 
 const LETTERS: { id: LetterType; label: string; desc: string }[] = [
   { id: 'resign', label: 'Surat Pengunduran Diri (Resign)', desc: 'Pengajuan resign 30 hari sebelumnya (Pasal 36 huruf i jo. Pasal 50 PP 35/2021)' },
   { id: 'somasi', label: 'Surat Somasi Pertama', desc: 'Teguran resmi atas keterlambatan pembayaran / wanprestasi' },
   { id: 'bipartit', label: 'Surat Permohonan Bipartit', desc: 'Ajakan perundingan resmi perselisihan hubungan industrial' },
   { id: 'utang', label: 'Perjanjian Utang Piutang Sederhana', desc: 'Bukti kesepakatan pinjam-meminjam beserta jadwal pelunasan' },
+  { id: 'sewa', label: 'Perjanjian Sewa Kost / Rumah', desc: 'Kesepakatan sewa hunian, nilai sewa, deposit, dan jangka waktu' },
+  { id: 'kuasa', label: 'Surat Kuasa Khusus Sederhana', desc: 'Pemberian kuasa tertulis untuk pengurusan administrasi tertentu' },
 ];
 
 const LetterGeneratorPage: React.FC<LetterGeneratorPageProps> = ({ onBack }) => {
@@ -44,6 +46,12 @@ const LetterGeneratorPage: React.FC<LetterGeneratorPageProps> = ({ onBack }) => 
     }
     if (type === 'bipartit') {
       return `${kota}, ${tanggal}\n\nKepada Yth.\nManajemen / HRD ${penerima}\nDi tempat\n\nHal: Permohonan Perundingan Bipartit\n\nDengan hormat,\n\nSaya yang bertanda tangan di bawah ini:\nNama: ${pengirim}\nJabatan / Info: ${infoPengirim}\n\nSehubungan dengan permasalahan hubungan kerja sebagai berikut:\n${uraian}\n\nSesuai ketentuan penyelesaian perselisihan hubungan industrial, bersama ini saya mengajukan permohonan perundingan bipartit untuk mencari penyelesaian musyawarah secara kekeluargaan dalam waktu paling lama 30 (tiga puluh) hari kerja.\n\nMohon konfirmasi jadwal dan tempat pertemuan. Atas perhatiannya saya ucapkan terima kasih.\n\nHormat saya,\n\n\n(${pengirim})`;
+    }
+    if (type === 'sewa') {
+      return `PERJANJIAN SEWA MENYEWA HUNIAN (KOST / RUMAH)\n\nPada hari ini, tanggal ${tanggal}, di ${kota}, kami yang bertanda tangan di bawah ini:\n\n1. ${pengirim} (${infoPengirim}), selanjutnya disebut PIHAK PERTAMA (Pemilik / Yang Menyewakan).\n2. ${penerima}, selanjutnya disebut PIHAK KEDUA (Penyewa).\n\nKedua belah pihak sepakat mengadakan perjanjian sewa menyewa dengan ketentuan:\n- Nilai Sewa / Deposit: ${nominal}\n- Alamat Objek, Jangka Waktu & Ketentuan Lain:\n${uraian}\n\nPIHAK KEDUA wajib menjaga kondisi bangunan dan tidak mengalihkan sewa tanpa izin tertulis PIHAK PERTAMA.\n\nPIHAK PERTAMA                    PIHAK KEDUA\n\n\n(${pengirim})                    (${penerima})`;
+    }
+    if (type === 'kuasa') {
+      return `${kota}, ${tanggal}\n\nSURAT KUASA KHUSUS SEDERHANA\n\nSaya yang bertanda tangan di bawah ini:\nNama: ${pengirim}\nIdentitas / Alamat: ${infoPengirim}\nSelanjutnya disebut PEMBERI KUASA.\n\nDengan ini memberikan kuasa kepada:\nNama: ${penerima}\nSelanjutnya disebut PENERIMA KUASA.\n\nKHUSUS\nUntuk mengurus keperluan sebagai berikut:\n${uraian}\n\nDemikian surat kuasa ini dibuat dengan sebenarnya untuk dipergunakan sebagaimana mestinya.\n\nPEMBERI KUASA                    PENERIMA KUASA\n\n\n(${pengirim})                    (${penerima})`;
     }
     return `SURAT PERJANJIAN UTANG PIUTANG SEDERHANA\n\nPada hari ini, tanggal ${tanggal}, di ${kota}, kami yang bertanda tangan di bawah ini:\n\n1. ${pengirim} (${infoPengirim}), selanjutnya disebut PIHAK PERTAMA (Pemberi Pinjaman).\n2. ${penerima}, selanjutnya disebut PIHAK KEDUA (Penerima Pinjaman).\n\nKedua belah pihak sepakat untuk mengikatkan diri dalam perjanjian utang piutang dengan ketentuan:\n- Jumlah Pinjaman: ${nominal}\n- Ketentuan & Jadwal Pelunasan:\n${uraian}\n\nDemikian perjanjian ini dibuat dalam rangkap dua yang ditandatangani kedua belah pihak dalam keadaan sadar dan tanpa paksaan.\n\nPIHAK PERTAMA                    PIHAK KEDUA\n\n\n(${pengirim})                    (${penerima})`;
   }, [type, senderName, senderInfo, recipientName, city, dateStr, amount, detail]);

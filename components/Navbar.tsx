@@ -121,6 +121,8 @@ const Navbar: React.FC<NavbarProps> = ({ onNavigate, pendingBookings = 0, user, 
 
   const toolItems = [
     { id: 'calculator', label: t('nav.kalkulatorHukum'), desc: t('nav.kalkulatorHukumDesc'), icon: <Calculator size={16} /> },
+    { id: 'kalkulator-properti', label: 'Kalkulator Properti', desc: 'Estimasi PPh Final, BPHTB (UU HKPD) & biaya PPAT/AJB', icon: <Calculator size={16} /> },
+    { id: 'laporan-polisi', label: 'Checklist Laporan Polisi', desc: 'Kesiapan bukti & tahapan SPKT, lidik, sidik, SP2HP', icon: <ListChecks size={16} /> },
     { id: 'bantuan-hukum', label: 'Cek Bantuan Hukum', desc: 'Cek kelayakan bantuan hukum gratis (UU 16/2011)', icon: <Scale size={16} /> },
     { id: 'buat-surat', label: 'Buat Draf Surat', desc: 'Generator surat somasi, bipartit & kuasa ke PDF resmi', icon: <FileText size={16} /> },
     { id: 'legal-checkup', label: 'Legal Check-Up UMKM', desc: 'Diagnostik kesiapan hukum usaha dengan skor & checklist', icon: <ListChecks size={16} /> },
