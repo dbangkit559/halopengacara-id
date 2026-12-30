@@ -8,6 +8,7 @@ import {
   ArrowRight,
   Building2,
   ExternalLink,
+  User,
 } from 'lucide-react';
 import LegalDisclaimer from './LegalDisclaimer';
 
@@ -27,7 +28,7 @@ interface Question {
   isInternal?: boolean;
 }
 
-const QUESTIONS: Question[] = [
+const BUSINESS_QUESTIONS: Question[] = [
   {
     id: 'badan-usaha',
     category: 'Legalitas Usaha',
@@ -103,9 +104,104 @@ const QUESTIONS: Question[] = [
   },
 ];
 
+const PERSONAL_QUESTIONS: Question[] = [
+  {
+    id: 'ktp-kk',
+    category: 'Kependudukan',
+    text: 'Apakah dokumen kependudukan utama Anda (KTP elektronik, KK, Akta Kelahiran/Nikah) sudah aktif, akurat, dan tersimpan salinan digitalnya?',
+    hint: 'Kesalahan ejaan nama atau tanggal lahir pada dokumen dasar sering menghambat urusan bank, paspor, BPJS, hingga waris.',
+    action: 'Periksa kesesuaian data pada Dukcapil setempat dan simpan cadangan digital di tempat aman.',
+    officialLabel: 'Ditjen Dukcapil Kemendagri',
+    officialUrl: 'https://dukcapil.kemendagri.go.id',
+  },
+  {
+    id: 'nik-npwp',
+    category: 'Perpajakan',
+    text: 'Apakah Anda sudah melakukan pemadanan NIK sebagai NPWP dan memahami kewajiban pelaporan SPT Tahunan?',
+    hint: 'Kepatuhan administrasi pajak mencegah sanksi denda dan memudahkan proses administrasi keuangan.',
+    action: 'Cek status NIK-NPWP dan kewajiban pelaporan melalui portal resmi DJP.',
+    officialLabel: 'DJP Online (Pajak)',
+    officialUrl: 'https://djponline.pajak.go.id',
+  },
+  {
+    id: 'bpjs',
+    category: 'Jaminan Sosial',
+    text: 'Apakah Anda dan keluarga inti terdaftar aktif di BPJS Kesehatan (serta BPJS Ketenagakerjaan bila bekerja)?',
+    hint: 'Jaminan sosial melindungi Anda dari risiko biaya pengobatan besar dan risiko kerja.',
+    action: 'Periksa status kepesertaan aktif melalui kanal resmi BPJS Kesehatan atau BPJS Ketenagakerjaan.',
+    officialLabel: 'BPJS Kesehatan',
+    officialUrl: 'https://www.bpjs-kesehatan.go.id',
+  },
+  {
+    id: 'aset-properti',
+    category: 'Aset & Properti',
+    text: 'Untuk rumah, tanah, atau kendaraan yang Anda miliki, apakah bukti kepemilikan (SHM/SHGB, BPKB/STNK) atas nama yang sah dan bebas sengketa?',
+    hint: 'Dokumen kepemilikan yang jelas melindungi aset dari klaim pihak ketiga di kemudian hari.',
+    action: 'Cek keaslian dan status sertifikat tanah melalui layanan resmi Kementerian ATR/BPN.',
+    officialLabel: 'ATR/BPN RI',
+    officialUrl: 'https://www.atrbpn.go.id',
+  },
+  {
+    id: 'kontrak-pribadi',
+    category: 'Perjanjian Pribadi',
+    text: 'Saat menyewa rumah/kos, meminjamkan uang, atau membeli aset besar, apakah Anda selalu membuat perjanjian tertulis yang jelas?',
+    hint: 'Perjanjian tertulis melindungi kedua belah pihak jika terjadi wanprestasi atau perbedaan pemahaman.',
+    action: 'Pelajari klausul dasar kontrak dan simpan salinan bukti transfer serta kesepakatan.',
+    officialLabel: 'Lihat Bedah Contoh Kontrak',
+    officialUrl: 'templates',
+    isInternal: true,
+  },
+  {
+    id: 'kontrak-kerja-pribadi',
+    category: 'Pekerjaan',
+    text: 'Jika Anda bekerja sebagai karyawan, apakah Anda memegang salinan kontrak kerja (PKWT/PKWTT) dan slip gaji bulanan?',
+    hint: 'Kontrak dan slip gaji adalah bukti utama apabila terjadi perselisihan upah, lembur, atau PHK.',
+    action: 'Simpan salinan pribadi kontrak kerja, slip gaji, dan riwayat korespondensi pekerjaan penting.',
+    officialLabel: 'Portal Kemnaker RI',
+    officialUrl: 'https://kemnaker.go.id',
+  },
+  {
+    id: 'keamanan-data',
+    category: 'Keamanan Digital',
+    text: 'Apakah akun penting Anda (email utama, m-banking, media sosial) sudah memakai kata sandi unik dan autentikasi dua faktor (2FA)?',
+    hint: 'Perlindungan akun sejak dini menurunkan risiko penipuan online, phishing, dan penyalahgunaan data pribadi.',
+    action: 'Aktifkan 2FA dan jangan pernah membagikan OTP, PIN, atau foto KTP kepada pihak tidak dikenal.',
+    officialLabel: 'CekRekening.id (Komdigi)',
+    officialUrl: 'https://cekrekening.id',
+  },
+  {
+    id: 'waris-kuasa',
+    category: 'Keluarga & Waris',
+    text: 'Apakah keluarga inti mengetahui daftar aset penting, rekening, asuransi, dan dokumen berharga Anda untuk keadaan darurat?',
+    hint: 'Transparansi inventaris aset memudahkan keluarga mengurus administrasi hukum apabila terjadi hal tak terduga.',
+    action: 'Buat daftar inventaris dokumen penting secara rapi dan pelajari dasar pembagian waris.',
+    officialLabel: 'Simulasi Waris (Kalkulator)',
+    officialUrl: 'calculator',
+    isInternal: true,
+  },
+];
+
 const LegalCheckupPage: React.FC<LegalCheckupPageProps> = ({ onBack, onNavigate }) => {
-  const [answers, setAnswers] = useState<Record<string, boolean | null>>({});
-  const [showResult, setShowResult] = useState(false);
+  const [mode, setMode] = useState<'business' | 'personal'>('business');
+  const [answersByMode, setAnswersByMode] = useState<Record<'business' | 'personal', Record<string, boolean | null>>>({
+    business: {},
+    personal: {},
+  });
+  const [showResult, setShowResult] = useState<Record<'business' | 'personal', boolean>>({
+    business: false,
+    personal: false,
+  });
+
+  const QUESTIONS = mode === 'business' ? BUSINESS_QUESTIONS : PERSONAL_QUESTIONS;
+  const answers = answersByMode[mode];
+  const isShowingResult = showResult[mode];
+
+  const setAnswer = (id: string, value: boolean) => {
+    setAnswersByMode((prev) => ({
+      ...prev,
+      [mode]: { ...prev[mode], [id]: value },
+    }));
+  };
 
   const answeredCount = Object.values(answers).filter((v) => v !== null && v !== undefined).length;
   const yesCount = Object.values(answers).filter((v) => v === true).length;
@@ -118,7 +214,10 @@ const LegalCheckupPage: React.FC<LegalCheckupPageProps> = ({ onBack, onNavigate 
         label: 'Kesiapan Hukum Baik',
         color: 'text-emerald-700',
         bg: 'bg-emerald-50 border-emerald-200',
-        desc: 'Fondasi legalitas usaha Anda sudah cukup kuat. Tetap lakukan evaluasi berkala seiring pertumbuhan bisnis.',
+        desc:
+          mode === 'business'
+            ? 'Fondasi legalitas usaha Anda sudah cukup kuat. Tetap lakukan evaluasi berkala seiring pertumbuhan bisnis.'
+            : 'Fondasi administrasi dan perlindungan hukum pribadi Anda sudah cukup kuat. Tetap perbarui dokumen secara berkala.',
       };
     }
     if (score >= 50) {
@@ -133,13 +232,16 @@ const LegalCheckupPage: React.FC<LegalCheckupPageProps> = ({ onBack, onNavigate 
       label: 'Perlu Prioritas Pembenahan Legal',
       color: 'text-red-700',
       bg: 'bg-red-50 border-red-200',
-      desc: 'Risiko hukum usaha Anda tergolong tinggi. Fokuskan pembenahan pada poin-poin prioritas di bawah ini.',
+      desc:
+        mode === 'business'
+          ? 'Risiko hukum usaha Anda tergolong tinggi. Fokuskan pembenahan pada poin-poin prioritas di bawah ini.'
+          : 'Beberapa perlindungan dasar pribadi belum terpenuhi. Fokuskan pembenahan pada poin-poin prioritas di bawah ini.',
     };
   };
 
   const handleReset = () => {
-    setAnswers({});
-    setShowResult(false);
+    setAnswersByMode((prev) => ({ ...prev, [mode]: {} }));
+    setShowResult((prev) => ({ ...prev, [mode]: false }));
   };
 
   const status = getStatus();
@@ -159,18 +261,45 @@ const LegalCheckupPage: React.FC<LegalCheckupPageProps> = ({ onBack, onNavigate 
           </div>
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#C9A15A]/20 border border-[#C9A15A]/40 text-[#C9A15A] text-xs font-semibold mb-4">
             <Building2 className="w-3.5 h-3.5" />
-            Diagnostik Mandiri UMKM & Bisnis
+            Diagnostik Mandiri Pribadi &amp; UMKM
           </div>
           <h1 className="text-3xl sm:text-4xl font-bold tracking-tight mb-4">
             Legal Check-Up Mandiri
           </h1>
           <p className="text-slate-300 text-base sm:text-lg max-w-2xl leading-relaxed">
-            Jawab 8 pertanyaan singkat untuk memetakan tingkat kesiapan hukum usaha Anda, mulai dari legalitas, perizinan, merek, kontrak, hingga pelindungan data pribadi.
+            Pilih kategori <strong>UMKM &amp; Bisnis</strong> atau <strong>Pribadi / Individu</strong> untuk memetakan tingkat kesiapan hukum Anda lengkap dengan skor dan tautan resmi pengajuan.
           </p>
         </div>
       </div>
 
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-6">
+        {/* Mode Tabs */}
+        <div className="flex flex-wrap gap-3">
+          <button
+            type="button"
+            onClick={() => setMode('business')}
+            className={`inline-flex items-center gap-2 px-5 py-3 rounded-xl font-semibold text-sm border transition-all ${
+              mode === 'business'
+                ? 'bg-[#071936] text-white border-[#071936] shadow-sm'
+                : 'bg-white text-[#071936] border-slate-200 hover:border-[#C9A15A]'
+            }`}
+          >
+            <Building2 className={`w-4 h-4 ${mode === 'business' ? 'text-[#C9A15A]' : 'text-slate-500'}`} />
+            UMKM &amp; Bisnis
+          </button>
+          <button
+            type="button"
+            onClick={() => setMode('personal')}
+            className={`inline-flex items-center gap-2 px-5 py-3 rounded-xl font-semibold text-sm border transition-all ${
+              mode === 'personal'
+                ? 'bg-[#071936] text-white border-[#071936] shadow-sm'
+                : 'bg-white text-[#071936] border-slate-200 hover:border-[#C9A15A]'
+            }`}
+          >
+            <User className={`w-4 h-4 ${mode === 'personal' ? 'text-[#C9A15A]' : 'text-slate-500'}`} />
+            Pribadi / Individu
+          </button>
+        </div>
         <div className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-6 pb-4 border-b border-slate-100">
             <div>
@@ -208,7 +337,7 @@ const LegalCheckupPage: React.FC<LegalCheckupPageProps> = ({ onBack, onNavigate 
                     <div className="flex flex-wrap gap-2.5">
                       <button
                         type="button"
-                        onClick={() => setAnswers((prev) => ({ ...prev, [q.id]: true }))}
+                        onClick={() => setAnswer(q.id, true)}
                         className={`px-4 py-2 rounded-lg text-sm font-semibold border transition-all ${
                           answers[q.id] === true
                             ? 'bg-emerald-600 text-white border-emerald-600'
@@ -219,7 +348,7 @@ const LegalCheckupPage: React.FC<LegalCheckupPageProps> = ({ onBack, onNavigate 
                       </button>
                       <button
                         type="button"
-                        onClick={() => setAnswers((prev) => ({ ...prev, [q.id]: false }))}
+                        onClick={() => setAnswer(q.id, false)}
                         className={`px-4 py-2 rounded-lg text-sm font-semibold border transition-all ${
                           answers[q.id] === false
                             ? 'bg-red-600 text-white border-red-600'
@@ -239,7 +368,7 @@ const LegalCheckupPage: React.FC<LegalCheckupPageProps> = ({ onBack, onNavigate 
             <button
               type="button"
               disabled={answeredCount < QUESTIONS.length}
-              onClick={() => setShowResult(true)}
+              onClick={() => setShowResult((prev) => ({ ...prev, [mode]: true }))}
               className="px-6 py-3 rounded-xl bg-[#071936] text-white font-semibold text-sm hover:bg-[#0B2D6B] disabled:opacity-40 disabled:cursor-not-allowed transition-colors inline-flex items-center gap-2"
             >
               <ShieldCheck className="w-4 h-4 text-[#C9A15A]" />
@@ -261,7 +390,7 @@ const LegalCheckupPage: React.FC<LegalCheckupPageProps> = ({ onBack, onNavigate 
           </div>
         </div>
 
-        {showResult && (
+        {isShowingResult && (
           <div className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-6">
             <div className={`p-5 rounded-xl border ${status.bg}`}>
               <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
