@@ -10,7 +10,7 @@ interface LetterGeneratorPageProps {
 type LetterType = 'resign' | 'somasi' | 'bipartit' | 'utang';
 
 const LETTERS: { id: LetterType; label: string; desc: string }[] = [
-  { id: 'resign', label: 'Surat Pengunduran Diri (Resign)', desc: 'Pengajuan resign 30 hari sebelumnya (Pasal 50 PP 35/2021)' },
+  { id: 'resign', label: 'Surat Pengunduran Diri (Resign)', desc: 'Pengajuan resign 30 hari sebelumnya (Pasal 36 huruf i jo. Pasal 50 PP 35/2021)' },
   { id: 'somasi', label: 'Surat Somasi Pertama', desc: 'Teguran resmi atas keterlambatan pembayaran / wanprestasi' },
   { id: 'bipartit', label: 'Surat Permohonan Bipartit', desc: 'Ajakan perundingan resmi perselisihan hubungan industrial' },
   { id: 'utang', label: 'Perjanjian Utang Piutang Sederhana', desc: 'Bukti kesepakatan pinjam-meminjam beserta jadwal pelunasan' },
