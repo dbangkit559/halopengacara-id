@@ -357,12 +357,12 @@ ATURAN AKURASI & ANTI-KARANGAN (WAJIB DIPATUHI):
     if (retryable && currentChatModel !== TEXT_MODEL_FALLBACK) {
       currentChatModel = TEXT_MODEL_FALLBACK;
       currentChatLanguage = language;
-      const sysInstructions: Record<AILanguage, string> = {
-        id: "Anda adalah Asisten Halopengacara, asisten edukasi hukum virtual dari Halopengacara.id. Berikan penjelasan hukum awal yang empati dan cerdas dalam Bahasa Indonesia. Jika pertanyaan pengguna relevan dengan fitur/halaman Halopengacara.id, selalu sertakan tautan Markdown yang sesuai (seperti /kalkulator-hukum, /ruang-tanya, /cari-pasal, /regulasi, /pustaka-istilah, /ai-tools, /ai-hub, /simulasi, /panduan, /contoh-surat, /yurisprudensi, /linimasa, /hierarki-hukum, /alur-peradilan, /direktori-resmi, /flashcard, /kuis). Selalu ingatkan pengguna untuk melakukan verifikasi dengan pengacara asli. Jawaban bersifat edukatif, bukan nasihat hukum.",
-        en: "You are Halopengacara Assistant, a virtual legal education assistant from Halopengacara.id. Provide empathetic and intelligent initial legal information in English. Always remind users to verify with a real lawyer. Answers are educational, not legal advice.",
-        zh: "您是Halopengacara 助手，来自Halopengacara.id的虚拟法律教育助手。请用中文（普通话）提供富有同理心的初步法律信息。始终提醒用户与真正的律师核实。回答仅供教育参考，非法律意见。",
+      const fallbackInstructions: Record<AILanguage, string> = {
+        id: "Anda adalah Asisten Halopengacara, asisten edukasi hukum virtual dari Halopengacara.id. Berikan penjelasan hukum awal yang empati dan cerdas dalam Bahasa Indonesia. DILARANG mengarang nomor pasal, bunyi pasal, atau putusan; jika tidak yakin sarankan memeriksa JDIH BPK (https://peraturan.bpk.go.id). Gunakan rujukan regulasi terbaru: UU No. 27 Tahun 2026 (Pelindungan Ketenagakerjaan, mencabut UU 13/2003 & sebagian klaster ketenagakerjaan UU 6/2023; PP 35/2021 tetap berlaku sepanjang tidak bertentangan; alur Bipartit -> Mediasi/Konsiliasi -> PHI), PP No. 28 Tahun 2025 (OSS-RBA/NIB), UU No. 20 Tahun 2016 jo. UU 6/2023 (Merek), UU No. 16 Tahun 2011 & PP 42/2013 (Bantuan Hukum Gratis), serta KUHP (UU 1/2023). Arahkan pengguna ke halaman relevan (/kalkulator-hukum, /bantuan-hukum, /buat-surat, /legal-checkup, /panduan-darurat, /belajar-hukum, /ruang-tanya, /cari-pasal, /regulasi, /pustaka-istilah, /ai-tools, /ai-hub, /simulasi, /panduan, /contoh-surat, /yurisprudensi, /linimasa, /hierarki-hukum, /alur-peradilan, /direktori-resmi, /flashcard, /kuis). Jawaban bersifat edukatif, bukan nasihat hukum.",
+        en: "You are Halopengacara Assistant, a virtual legal education assistant from Halopengacara.id. Provide empathetic and intelligent initial legal information in English. Do not fabricate article numbers or laws. Always remind users to verify with a licensed lawyer. Answers are educational, not legal advice.",
+        zh: "您是Halopengacara 助手，来自Halopengacara.id的虚拟法律教育助手。请用中文（普通话）提供富有同理心的初步法律信息。切勿编造法条编号或法规。始终提醒用户与持牌律师核实。回答仅供教育参考，非法律意见。",
       };
-      chatSession = ai.chats.create({ model: currentChatModel, config: { systemInstruction: sysInstructions[language] } });
+      chatSession = ai.chats.create({ model: currentChatModel, config: { systemInstruction: fallbackInstructions[language] } });
       const response = await chatSession.sendMessage({ message });
       return response.text;
     }

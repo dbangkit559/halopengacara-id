@@ -938,13 +938,13 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
     term: 'Skorsing (Pembebasan Tugas Sementara)',
     category: Specialization.LABOR,
     definition: 'Tindakan pengusaha mengistirahatkan sementara pekerja yang sedang dalam proses pemutusan hubungan kerja, dengan tetap wajib membayar upah beserta hak lainnya yang biasa diterima pekerja.',
-    legalBasis: 'UU Ketenagakerjaan & UU Cipta Kerja',
+    legalBasis: 'UU No. 27 Tahun 2026 tentang Pelindungan Ketenagakerjaan',
   },
   {
     term: 'Surat Peringatan (SP 1, 2, 3)',
     category: Specialization.LABOR,
     definition: 'Teguran tertulis resmi dari pengusaha kepada pekerja atas pelanggaran disiplin atau perjanjian kerja yang berlaku berjenjang sebelum dapat dilakukan PHK karena pelanggaran.',
-    legalBasis: 'UU Ketenagakerjaan & PP No. 35 Tahun 2021',
+    legalBasis: 'UU No. 27 Tahun 2026 & PP No. 35 Tahun 2021',
   },
   {
     term: 'Tanah Ulayat',
@@ -1224,13 +1224,13 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
     term: 'Lock Out (Penutupan Perusahaan)',
     category: Specialization.LABOR,
     definition: 'Tindakan pengusaha menolak pekerja/buruh seluruhnya atau sebagian untuk menjalankan pekerjaan sebagai akibat gagalnya perundingan perselisihan hubungan industrial, yang wajib memenuhi syarat undang-undang.',
-    legalBasis: 'UU Ketenagakerjaan',
+    legalBasis: 'UU No. 27 Tahun 2026 tentang Pelindungan Ketenagakerjaan',
   },
   {
     term: 'Mogok Kerja',
     category: Specialization.LABOR,
     definition: 'Tindakan pekerja/buruh yang direncanakan dan dilaksanakan secara bersama-sama atau oleh serikat pekerja untuk menghentikan atau memperlambat pekerjaan akibat gagalnya perundingan, yang sah bila diberitahukan sesuai prosedur.',
-    legalBasis: 'UU Ketenagakerjaan',
+    legalBasis: 'UU No. 27 Tahun 2026 tentang Pelindungan Ketenagakerjaan',
   },
   {
     term: 'Noodweer (Pembelaan Terpaksa)',
