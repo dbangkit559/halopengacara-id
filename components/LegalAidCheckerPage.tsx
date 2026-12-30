@@ -97,7 +97,7 @@ const LegalAidCheckerPage: React.FC<LegalAidCheckerPageProps> = ({ onBack, onNav
         steps: [
           'Lengkapi seluruh berkas pada checklist dokumen di bawah, termasuk SKTM atau bukti pendukung kondisi ekonomi.',
           'Susun kronologi singkat yang runtut (Anda bisa menggunakan fitur Penyusun Kronologi AI di Halopengacara.id).',
-          'Ajukan permohonan tertulis atau lisan ke OBH/LBH terakreditasi BPHN Kemenkumham atau Posbakum Pengadilan Negeri/Agama/TUN setempat.',
+          'Ajukan permohonan tertulis atau lisan ke OBH/LBH terakreditasi BPHN Kementerian Hukum (Kemenkum) atau Posbakum Pengadilan Negeri/Agama/TUN setempat.',
           'Pemberi bantuan hukum memeriksa kelengkapan berkas paling lama 1 hari kerja, lalu menyampaikan keputusan diterima atau ditolak paling lama 3 hari kerja (Pasal 15 UU 16/2011).',
           'Jika disetujui, Anda akan menerima surat keputusan/penunjukan pendamping hukum beserta penjelasan tahapan penanganan.',
         ],
@@ -387,7 +387,7 @@ const LegalAidCheckerPage: React.FC<LegalAidCheckerPageProps> = ({ onBack, onNav
               <BookOpen size={18} className="text-gold-600" /> Catatan Penting
             </h3>
             <p className="text-sm text-navy-700 leading-relaxed">
-              Hasil pengecekan ini bersifat edukatif sebagai gambaran awal. Penetapan akhir penerima bantuan hukum gratis tetap menjadi kewenangan Organisasi Bantuan Hukum (OBH/LBH) terakreditasi Kemenkumham atau Posbakum pengadilan setelah memeriksa kelengkapan dokumen asli Anda. Sesuai <strong>Pasal 15 UU No. 16 Tahun 2011</strong>, pemeriksaan kelengkapan berkas dilakukan paling lama <strong>1 hari kerja</strong> dan keputusan diterima atau ditolak disampaikan paling lama <strong>3 hari kerja</strong> sejak berkas dinyatakan lengkap.
+              Hasil pengecekan ini bersifat edukatif sebagai gambaran awal. Penetapan akhir penerima bantuan hukum gratis tetap menjadi kewenangan Organisasi Bantuan Hukum (OBH/LBH) terakreditasi Kementerian Hukum (Kemenkum) atau Posbakum pengadilan setelah memeriksa kelengkapan dokumen asli Anda. Sesuai <strong>Pasal 15 UU No. 16 Tahun 2011</strong>, pemeriksaan kelengkapan berkas dilakukan paling lama <strong>1 hari kerja</strong> dan keputusan diterima atau ditolak disampaikan paling lama <strong>3 hari kerja</strong> sejak berkas dinyatakan lengkap.
             </p>
           </div>
         </section>

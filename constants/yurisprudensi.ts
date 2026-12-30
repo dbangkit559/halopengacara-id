@@ -98,7 +98,7 @@ export const YURISPRUDENSI_ENTRIES: YurisprudensiEntry[] = [
     number: 'Putusan MK No. 012/PUU-I/2003',
     year: '2004',
     category: 'Ketenagakerjaan',
-    title: 'Larangan PHK karena Alasan Pekerja Menikah atau Hubungan Keluarga',
+    title: 'Larangan PHK Alasan Kesalahan Berat Tanpa Putusan Pidana Inkracht',
     summary:
       'Pengujian Pasal 158 dan ketentuan terkait PHK dalam UU No. 13 Tahun 2003 tentang Ketenagakerjaan.',
     holding:

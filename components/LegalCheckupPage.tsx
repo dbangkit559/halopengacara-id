@@ -34,8 +34,8 @@ const BUSINESS_QUESTIONS: Question[] = [
     category: 'Legalitas Usaha',
     text: 'Apakah usaha Anda sudah memiliki bentuk badan usaha yang jelas (PT, PT Perorangan, CV, atau Yayasan) atau terdaftar sebagai usaha perorangan?',
     hint: 'Memisahkan aset pribadi dan aset usaha melindungi Anda dari risiko utang bisnis.',
-    action: 'Pertimbangkan mendaftarkan PT Perorangan (UU Cipta Kerja) atau CV melalui AHU Kemenkumham.',
-    officialLabel: 'AHU Online Kemenkumham',
+    action: 'Pertimbangkan mendaftarkan PT Perorangan (UU Cipta Kerja) atau CV melalui AHU Kementerian Hukum (Kemenkum).',
+    officialLabel: 'AHU Online Kemenkum',
     officialUrl: 'https://ahu.go.id',
   },
   {
@@ -59,10 +59,10 @@ const BUSINESS_QUESTIONS: Question[] = [
   {
     id: 'merek',
     category: 'Kekayaan Intelektual',
-    text: 'Apakah nama merek atau logo utama bisnis Anda sudah didaftarkan ke DJKI Kemenkumham?',
+    text: 'Apakah nama merek atau logo utama bisnis Anda sudah didaftarkan ke DJKI Kementerian Hukum (Kemenkum)?',
     hint: 'Indonesia menganut sistem first-to-file berdasarkan UU No. 20 Tahun 2016 jo. UU No. 6 Tahun 2023: pihak pertama yang mendaftar adalah pemegang hak sah.',
     action: 'Cek ketersediaan merek di Pangkalan Data Kekayaan Intelektual (PDKI) lalu daftarkan segera.',
-    officialLabel: 'DJKI Kemenkumham',
+    officialLabel: 'DJKI Kemenkum',
     officialUrl: 'https://www.dgip.go.id',
   },
   {
@@ -79,7 +79,7 @@ const BUSINESS_QUESTIONS: Question[] = [
     id: 'kontrak-kerja',
     category: 'Ketenagakerjaan',
     text: 'Apakah seluruh karyawan atau pekerja lepas Anda sudah memiliki kontrak kerja tertulis (PKWT/PKWTT) dan pemahaman hak dasar?',
-    hint: 'Hubungan kerja wajib mengacu pada UU Ketenagakerjaan dan PP No. 35 Tahun 2021.',
+    hint: 'Hubungan kerja mengacu pada UU No. 27 Tahun 2026 tentang Pelindungan Ketenagakerjaan dan PP No. 35 Tahun 2021 (sepanjang tidak bertentangan).',
     action: 'Buat kontrak tertulis yang memuat tugas, upah, jam kerja, serta aturan lembur dan pemutusan hubungan kerja.',
     officialLabel: 'Portal Kemnaker RI',
     officialUrl: 'https://kemnaker.go.id',

@@ -532,7 +532,7 @@ const LegalCalculatorPage: React.FC<LegalCalculatorPageProps> = ({ onBack, onNav
   const handlePrintPesangon = () => {
     openPdfReport({
       title: 'Laporan Simulasi Pesangon & Hak PHK',
-      subtitle: 'Estimasi berdasarkan rumus PP No. 35 Tahun 2021 jo. UU No. 6 Tahun 2023 (Cipta Kerja)',
+      subtitle: 'Estimasi berdasarkan rumus PP No. 35 Tahun 2021 (tetap berlaku sepanjang tidak bertentangan dengan UU No. 27 Tahun 2026 tentang Pelindungan Ketenagakerjaan)',
       totalLabel: 'Estimasi Total Hak PHK',
       totalValue: formatRupiah(pesangonResult.total),
       inputs: [
@@ -841,7 +841,7 @@ const LegalCalculatorPage: React.FC<LegalCalculatorPageProps> = ({ onBack, onNav
               <div className="bg-amber-50 border border-amber-200 rounded-2xl p-4 text-xs text-amber-900 leading-relaxed">
                 <p className="font-semibold mb-1">Dasar Hukum:</p>
                 <p>
-                  PP No. 35 Tahun 2021 tentang PKWT, Alih Daya, Waktu Kerja dan Waktu Istirahat, dan PHK (turunan UU Cipta Kerja / UU No. 6 Tahun 2023). Perhitungan belum mencakup Uang Pisah yang besarannya diatur khusus di PK/PP/PKB.
+                  PP No. 35 Tahun 2021 tentang PKWT, Alih Daya, Waktu Kerja dan Waktu Istirahat, dan PHK (tetap berlaku sepanjang tidak bertentangan dengan UU No. 27 Tahun 2026 tentang Pelindungan Ketenagakerjaan). Perhitungan belum mencakup Uang Pisah yang besarannya diatur khusus di PK/PP/PKB.
                 </p>
               </div>
             </div>

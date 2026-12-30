@@ -36,7 +36,7 @@ export const REGULASI_BRIEFS: RegulasiBrief[] = [
     title: 'Kitab Undang-Undang Hukum Pidana (KUHP Nasional)',
     number: 'UU No. 1 Tahun 2023',
     category: 'Pidana',
-    status: 'Masa Transisi / Berlaku',
+    status: 'Berlaku',
     enactedDate: '2 Januari 2023',
     effectiveDate: '2 Januari 2026 (3 tahun sejak diundangkan)',
     summary:

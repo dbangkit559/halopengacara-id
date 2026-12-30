@@ -39,7 +39,7 @@ const CRISIS_GUIDES: CrisisGuide[] = [
   {
     id: 'phk',
     title: 'PHK Mendadak',
-    subtitle: 'Langkah tenang dan terukur untuk melindungi hak normatif pekerja sesuai UU Ketenagakerjaan & PP No. 35 Tahun 2021.',
+    subtitle: 'Langkah tenang dan terukur untuk melindungi hak normatif pekerja sesuai UU No. 27 Tahun 2026 tentang Pelindungan Ketenagakerjaan & PP No. 35 Tahun 2021 (sepanjang tidak bertentangan).',
     icon: <Briefcase className="w-5 h-5" />,
     warning: 'Jangan terburu-buru menandatangani surat pengunduran diri (resign) atau kesepakatan pelepasan hak jika Anda belum membaca dan menghitung nilainya.',
     steps: [

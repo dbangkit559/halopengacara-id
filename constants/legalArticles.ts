@@ -136,7 +136,7 @@ export const CURATED_LAW_ARTICLES: CuratedLawArticle[] = [
       'Unsur kunci penipuan adalah adanya rangkaian kebohongan atau tipu muslihat sejak awal untuk menggerakkan korban menyerahkan sesuatu, berbeda dengan utang piutang perdata biasa.',
     caseExample:
       'Seseorang mengaku sebagai distributor resmi elektronik dengan dokumen fiktif agar pembeli mentransfer uang muka lalu menghilang; hal ini memenuhi unsur penipuan.',
-    status: 'Transisi',
+    status: 'Berlaku',
     officialUrl: 'https://peraturan.go.id',
   },
   {
@@ -153,7 +153,7 @@ export const CURATED_LAW_ARTICLES: CuratedLawArticle[] = [
       'Dalam penggelapan, barang awalnya diserahkan secara sah (misalnya dipinjamkan, disewa, atau dititipkan), lalu pelaku mengalihkan atau menguasainya seolah milik sendiri tanpa izin.',
     caseExample:
       'Penyewa mobil rental menjual atau menggadaikan mobil sewaan tersebut kepada pihak ketiga tanpa seizin pemilik rental.',
-    status: 'Transisi',
+    status: 'Berlaku',
     officialUrl: 'https://peraturan.go.id',
   },
   {
