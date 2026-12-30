@@ -1,0 +1,332 @@
+import React, { useState } from 'react';
+import {
+  ArrowLeft,
+  CheckCircle2,
+  AlertTriangle,
+  ShieldCheck,
+  RotateCcw,
+  FileText,
+  ArrowRight,
+  Building2,
+} from 'lucide-react';
+import LegalDisclaimer from './LegalDisclaimer';
+
+interface LegalCheckupPageProps {
+  onBack: () => void;
+  onNavigate?: (page: string) => void;
+}
+
+interface Question {
+  id: string;
+  category: string;
+  text: string;
+  hint: string;
+  action: string;
+}
+
+const QUESTIONS: Question[] = [
+  {
+    id: 'badan-usaha',
+    category: 'Legalitas Usaha',
+    text: 'Apakah usaha Anda sudah memiliki bentuk badan usaha yang jelas (PT, PT Perorangan, CV, atau Yayasan) atau terdaftar sebagai usaha perorangan?',
+    hint: 'Memisahkan aset pribadi dan aset usaha melindungi Anda dari risiko utang bisnis.',
+    action: 'Pertimbangkan mendaftarkan PT Perorangan (UU Cipta Kerja) atau CV melalui AHU Kemenkumham.',
+  },
+  {
+    id: 'nib',
+    category: 'Perizinan',
+    text: 'Apakah Anda sudah memiliki NIB (Nomor Induk Berusaha) aktif melalui sistem OSS-RBA?',
+    hint: 'NIB adalah identitas resmi pelaku usaha yang wajib dimiliki sejak usaha beroperasi.',
+    action: 'Ajukan NIB secara gratis dan online melalui portal OSS-RBA (oss.go.id).',
+  },
+  {
+    id: 'npwp',
+    category: 'Perpajakan',
+    text: 'Apakah usaha Anda memiliki NPWP (atau NIK yang telah terintegrasi) dan mencatat pembukuan/keuangan secara rutin?',
+    hint: 'Kepatuhan pajak dan pembukuan rapi memudahkan pengajuan pembiayaan dan menghindari sanksi.',
+    action: 'Lakukan pemadanan NIK-NPWP dan mulai pencatatan omzet bulanan secara konsisten.',
+  },
+  {
+    id: 'merek',
+    category: 'Kekayaan Intelektual',
+    text: 'Apakah nama merek atau logo utama bisnis Anda sudah didaftarkan ke DJKI Kemenkumham?',
+    hint: 'Indonesia menganut sistem first-to-file: pihak pertama yang mendaftar adalah pemegang hak sah.',
+    action: 'Cek ketersediaan merek di Pangkalan Data Kekayaan Intelektual (PDKI) lalu daftarkan segera.',
+  },
+  {
+    id: 'kontrak-mitra',
+    category: 'Perjanjian & Kontrak',
+    text: 'Apakah kerja sama dengan vendor, klien, atau investor selalu dituangkan dalam perjanjian tertulis yang jelas?',
+    hint: 'Perjanjian tertulis mencegah sengketa terkait ruang lingkup kerja, pembayaran, dan pengakhiran.',
+    action: 'Siapkan template perjanjian kerja sama atau NDA yang mencakup klausul pembayaran dan penyelesaian sengketa.',
+  },
+  {
+    id: 'kontrak-kerja',
+    category: 'Ketenagakerjaan',
+    text: 'Apakah seluruh karyawan atau pekerja lepas Anda sudah memiliki kontrak kerja tertulis (PKWT/PKWTT) dan pemahaman hak dasar?',
+    hint: 'Hubungan kerja wajib mengacu pada UU Ketenagakerjaan dan PP No. 35 Tahun 2021.',
+    action: 'Buat kontrak tertulis yang memuat tugas, upah, jam kerja, serta aturan lembur dan pemutusan hubungan kerja.',
+  },
+  {
+    id: 'pdp',
+    category: 'Data Pribadi',
+    text: 'Jika usaha Anda mengumpulkan data pelanggan (nama, HP, alamat, email), apakah Anda memiliki kebijakan privasi dan menjaga keamanannya?',
+    hint: 'UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi (UU PDP) berlaku bagi pengendali data.',
+    action: 'Susun pemberitahuan privasi sederhana dan batasi akses data pelanggan hanya pada pihak yang berwenang.',
+  },
+  {
+    id: 'izin-khusus',
+    category: 'Sertifikasi & Standar',
+    text: 'Untuk produk makanan, minuman, kosmetik, atau jasa khusus, apakah Anda sudah memeriksa kewajiban sertifikasi Halal, BPOM, atau izin sektoral?',
+    hint: 'Produk tanpa izin edar yang diwajibkan berisiko dikenai sanksi administratif hingga penarikan produk.',
+    action: 'Periksa kewajiban sertifikasi sesuai KBLI usaha Anda melalui OSS dan instansi teknis terkait.',
+  },
+];
+
+const LegalCheckupPage: React.FC<LegalCheckupPageProps> = ({ onBack, onNavigate }) => {
+  const [answers, setAnswers] = useState<Record<string, boolean | null>>({});
+  const [showResult, setShowResult] = useState(false);
+
+  const answeredCount = Object.values(answers).filter((v) => v !== null && v !== undefined).length;
+  const yesCount = Object.values(answers).filter((v) => v === true).length;
+  const score = Math.round((yesCount / QUESTIONS.length) * 100);
+  const missingItems = QUESTIONS.filter((q) => answers[q.id] === false);
+
+  const getStatus = () => {
+    if (score >= 80) {
+      return {
+        label: 'Kesiapan Hukum Baik',
+        color: 'text-emerald-700',
+        bg: 'bg-emerald-50 border-emerald-200',
+        desc: 'Fondasi legalitas usaha Anda sudah cukup kuat. Tetap lakukan evaluasi berkala seiring pertumbuhan bisnis.',
+      };
+    }
+    if (score >= 50) {
+      return {
+        label: 'Kesiapan Hukum Cukup (Perlu Penguatan)',
+        color: 'text-amber-700',
+        bg: 'bg-amber-50 border-amber-200',
+        desc: 'Beberapa aspek dasar sudah terpenuhi, namun masih ada celah penting yang sebaiknya segera dilengkapi.',
+      };
+    }
+    return {
+      label: 'Perlu Prioritas Pembenahan Legal',
+      color: 'text-red-700',
+      bg: 'bg-red-50 border-red-200',
+      desc: 'Risiko hukum usaha Anda tergolong tinggi. Fokuskan pembenahan pada poin-poin prioritas di bawah ini.',
+    };
+  };
+
+  const handleReset = () => {
+    setAnswers({});
+    setShowResult(false);
+  };
+
+  const status = getStatus();
+
+  return (
+    <div className="min-h-screen bg-[#F5F7FA] text-[#071936] overflow-x-hidden">
+      <div className="bg-[#071936] text-white pt-28 pb-14 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-5xl mx-auto">
+          <button
+            onClick={onBack}
+            className="inline-flex items-center gap-2 text-sm text-[#C9A15A] hover:text-white transition-colors mb-6"
+          >
+            <ArrowLeft className="w-4 h-4" />
+            Kembali ke Beranda
+          </button>
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#C9A15A]/20 border border-[#C9A15A]/40 text-[#C9A15A] text-xs font-semibold mb-4">
+            <Building2 className="w-3.5 h-3.5" />
+            Diagnostik Mandiri UMKM & Bisnis
+          </div>
+          <h1 className="text-3xl sm:text-4xl font-bold tracking-tight mb-4">
+            Legal Check-Up Mandiri
+          </h1>
+          <p className="text-slate-300 text-base sm:text-lg max-w-2xl leading-relaxed">
+            Jawab 8 pertanyaan singkat untuk memetakan tingkat kesiapan hukum usaha Anda, mulai dari legalitas, perizinan, merek, kontrak, hingga pelindungan data pribadi.
+          </p>
+        </div>
+      </div>
+
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-6">
+        <div className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-6 pb-4 border-b border-slate-100">
+            <div>
+              <h2 className="text-lg font-bold text-[#071936]">Kuesioner Kesiapan Hukum</h2>
+              <p className="text-sm text-slate-500">
+                Terjawab {answeredCount} dari {QUESTIONS.length} pertanyaan
+              </p>
+            </div>
+            <div className="w-full sm:w-48 h-2.5 bg-slate-100 rounded-full overflow-hidden">
+              <div
+                className="h-full bg-[#C9A15A] transition-all duration-300"
+                style={{ width: `${(answeredCount / QUESTIONS.length) * 100}%` }}
+              />
+            </div>
+          </div>
+
+          <div className="space-y-5">
+            {QUESTIONS.map((q, idx) => (
+              <div
+                key={q.id}
+                className="p-4 sm:p-5 rounded-xl border border-slate-200 bg-slate-50/50"
+              >
+                <div className="flex items-start gap-3">
+                  <span className="shrink-0 w-7 h-7 rounded-lg bg-[#071936] text-[#C9A15A] text-xs font-bold flex items-center justify-center mt-0.5">
+                    {idx + 1}
+                  </span>
+                  <div className="flex-1 min-w-0">
+                    <span className="inline-block text-xs font-semibold text-[#C9A15A] uppercase tracking-wider mb-1">
+                      {q.category}
+                    </span>
+                    <p className="font-medium text-[#071936] text-sm sm:text-base mb-1.5">
+                      {q.text}
+                    </p>
+                    <p className="text-xs sm:text-sm text-slate-500 mb-3">{q.hint}</p>
+                    <div className="flex flex-wrap gap-2.5">
+                      <button
+                        type="button"
+                        onClick={() => setAnswers((prev) => ({ ...prev, [q.id]: true }))}
+                        className={`px-4 py-2 rounded-lg text-sm font-semibold border transition-all ${
+                          answers[q.id] === true
+                            ? 'bg-emerald-600 text-white border-emerald-600'
+                            : 'bg-white text-slate-700 border-slate-300 hover:border-emerald-500'
+                        }`}
+                      >
+                        Ya, Sudah
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setAnswers((prev) => ({ ...prev, [q.id]: false }))}
+                        className={`px-4 py-2 rounded-lg text-sm font-semibold border transition-all ${
+                          answers[q.id] === false
+                            ? 'bg-red-600 text-white border-red-600'
+                            : 'bg-white text-slate-700 border-slate-300 hover:border-red-500'
+                        }`}
+                      >
+                        Belum / Tidak Yakin
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-8 flex flex-wrap items-center gap-3">
+            <button
+              type="button"
+              disabled={answeredCount < QUESTIONS.length}
+              onClick={() => setShowResult(true)}
+              className="px-6 py-3 rounded-xl bg-[#071936] text-white font-semibold text-sm hover:bg-[#0B2D6B] disabled:opacity-40 disabled:cursor-not-allowed transition-colors inline-flex items-center gap-2"
+            >
+              <ShieldCheck className="w-4 h-4 text-[#C9A15A]" />
+              Lihat Hasil Check-Up
+            </button>
+            <button
+              type="button"
+              onClick={handleReset}
+              className="px-4 py-3 rounded-xl border border-slate-300 text-slate-700 font-semibold text-sm hover:bg-slate-50 transition-colors inline-flex items-center gap-2"
+            >
+              <RotateCcw className="w-4 h-4" />
+              Ulangi
+            </button>
+            {answeredCount < QUESTIONS.length && (
+              <span className="text-xs text-slate-500">
+                Lengkapi semua pertanyaan untuk melihat skor dan checklist prioritas.
+              </span>
+            )}
+          </div>
+        </div>
+
+        {showResult && (
+          <div className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-6">
+            <div className={`p-5 rounded-xl border ${status.bg}`}>
+              <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1">
+                    Skor Kesiapan Hukum
+                  </p>
+                  <h3 className={`text-xl sm:text-2xl font-bold ${status.color}`}>
+                    {status.label}
+                  </h3>
+                  <p className="text-sm text-slate-700 mt-1">{status.desc}</p>
+                </div>
+                <div className="shrink-0 w-24 h-24 rounded-2xl bg-white border border-slate-200 flex flex-col items-center justify-center shadow-sm">
+                  <span className={`text-3xl font-extrabold ${status.color}`}>{score}</span>
+                  <span className="text-xs text-slate-500">/ 100</span>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <h4 className="font-bold text-[#071936] mb-3 flex items-center gap-2">
+                {missingItems.length > 0 ? (
+                  <>
+                    <AlertTriangle className="w-5 h-5 text-amber-600" />
+                    Checklist Prioritas yang Perlu Dilengkapi ({missingItems.length})
+                  </>
+                ) : (
+                  <>
+                    <CheckCircle2 className="w-5 h-5 text-emerald-600" />
+                    Seluruh Poin Dasar Sudah Terpenuhi
+                  </>
+                )}
+              </h4>
+              {missingItems.length > 0 ? (
+                <div className="space-y-3">
+                  {missingItems.map((item) => (
+                    <div
+                      key={item.id}
+                      className="p-4 rounded-xl bg-slate-50 border border-slate-200"
+                    >
+                      <p className="text-xs font-semibold text-[#C9A15A] uppercase mb-1">
+                        {item.category}
+                      </p>
+                      <p className="text-sm font-semibold text-[#071936] mb-1">
+                        {item.text}
+                      </p>
+                      <p className="text-sm text-slate-600">
+                        <span className="font-medium text-[#071936]">Langkah disarankan:</span>{' '}
+                        {item.action}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <p className="text-sm text-slate-600">
+                  Pertahankan kepatuhan dan lakukan tinjauan kontrak serta perizinan minimal setahun sekali.
+                </p>
+              )}
+            </div>
+
+            {onNavigate && (
+              <div className="pt-4 border-t border-slate-100 flex flex-wrap gap-3">
+                <button
+                  type="button"
+                  onClick={() => onNavigate('buat-surat')}
+                  className="px-4 py-2.5 rounded-xl bg-[#C9A15A] text-[#071936] font-semibold text-sm hover:brightness-95 transition inline-flex items-center gap-2"
+                >
+                  <FileText className="w-4 h-4" />
+                  Buat Draf Surat Resmi
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onNavigate('direktori-resmi')}
+                  className="px-4 py-2.5 rounded-xl border border-[#071936] text-[#071936] font-semibold text-sm hover:bg-[#071936] hover:text-white transition inline-flex items-center gap-2"
+                >
+                  Lihat Direktori Portal Resmi
+                  <ArrowRight className="w-4 h-4" />
+                </button>
+              </div>
+            )}
+          </div>
+        )}
+
+        <LegalDisclaimer />
+      </div>
+    </div>
+  );
+};
+
+export default LegalCheckupPage;

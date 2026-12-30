@@ -40,6 +40,11 @@ import HierarkiHukumPage from './components/HierarkiHukumPage';
 import AlurPeradilanPage from './components/AlurPeradilanPage';
 import AIToolsPage from './components/AIToolsPage';
 import OfficialDirectoryPage from './components/OfficialDirectoryPage';
+import LegalAidCheckerPage from './components/LegalAidCheckerPage';
+import LetterGeneratorPage from './components/LetterGeneratorPage';
+import LegalCheckupPage from './components/LegalCheckupPage';
+import SurvivalKitPage from './components/SurvivalKitPage';
+import FoundationsPage from './components/FoundationsPage';
 import LegalQuizPage from './components/LegalQuizPage';
 import CategoryHubPage from './components/CategoryHubPage';
 import GlobalSearchModal from './components/GlobalSearchModal';
@@ -55,7 +60,7 @@ type Page =
   | 'services' | 'service-detail' | 'lawyer-detail' | 'articles' | 'article-detail'
   | 'publish-article' | 'consultation-list' | 'consultation-room' | 'simulation'
   | 'about' | 'contact' | 'terms' | 'privacy' | 'lawyer-portal' | 'register-client'
-  | 'glossary' | 'guides' | 'templates' | 'pasal' | 'calculator' | 'ruang-tanya' | 'regulasi' | 'linimasa' | 'yurisprudensi' | 'flashcard' | 'hierarki-hukum' | 'alur-peradilan' | 'direktori-resmi' | 'ai-tools' | 'quiz' | 'category-hub';
+  | 'glossary' | 'guides' | 'templates' | 'pasal' | 'calculator' | 'ruang-tanya' | 'regulasi' | 'linimasa' | 'yurisprudensi' | 'flashcard' | 'hierarki-hukum' | 'alur-peradilan' | 'direktori-resmi' | 'bantuan-hukum' | 'buat-surat' | 'legal-checkup' | 'panduan-darurat' | 'belajar-hukum' | 'ai-tools' | 'quiz' | 'category-hub';
 
 type SortOption = 'default' | 'rating-desc';
 
@@ -74,6 +79,11 @@ const PAGE_TO_PATH: Partial<Record<Page, string>> = {
   'hierarki-hukum': '/hierarki-hukum',
   'alur-peradilan': '/alur-peradilan',
   'direktori-resmi': '/direktori-resmi',
+  'bantuan-hukum': '/bantuan-hukum',
+  'buat-surat': '/buat-surat',
+  'legal-checkup': '/legal-checkup',
+  'panduan-darurat': '/panduan-darurat',
+  'belajar-hukum': '/belajar-hukum',
   quiz: '/kuis',
   guides: '/panduan',
   templates: '/contoh-surat',
@@ -110,7 +120,7 @@ const App: React.FC = () => {
     const params = new URLSearchParams(window.location.search);
     const pageParam = params.get('halaman');
     const validPages: Page[] = [
-      'home', 'articles', 'glossary', 'pasal', 'calculator', 'ruang-tanya', 'regulasi', 'linimasa', 'yurisprudensi', 'flashcard', 'hierarki-hukum', 'alur-peradilan', 'direktori-resmi', 'ai-tools', 'quiz', 'guides',
+      'home', 'articles', 'glossary', 'pasal', 'calculator', 'ruang-tanya', 'regulasi', 'linimasa', 'yurisprudensi', 'flashcard', 'hierarki-hukum', 'alur-peradilan', 'direktori-resmi', 'bantuan-hukum', 'buat-surat', 'legal-checkup', 'panduan-darurat', 'belajar-hukum', 'ai-tools', 'quiz', 'guides',
       'templates', 'category-hub', 'ai-hub', 'simulation', 'about', 'contact', 'terms', 'privacy'
     ];
     if (pageParam && validPages.includes(pageParam as Page)) {
@@ -369,6 +379,26 @@ const App: React.FC = () => {
       'direktori-resmi': {
         title: 'Direktori Lembaga Hukum & Kanal Resmi Indonesia | Halopengacara.id',
         desc: 'Daftar tautan resmi BPHN/LBH, Ombudsman, Komnas HAM, OJK, CekRekening, YLKI, Kemnaker, BPJS TK, BPN, DJKI, OSS, DJP, JDIH BPK, MK, dan MA.',
+      },
+      'bantuan-hukum': {
+        title: 'Cek Kelayakan Bantuan Hukum Gratis (UU 16/2011) | Halopengacara.id',
+        desc: 'Cek kriteria awal kelayakan bantuan hukum gratis melalui LBH/OBH terakreditasi Kemenkumham berdasarkan UU No. 16 Tahun 2011.',
+      },
+      'buat-surat': {
+        title: 'Generator Draf Surat Resmi Hukum (PDF) | Halopengacara.id',
+        desc: 'Buat draf surat somasi, permohonan bipartit, atau surat kuasa sederhana dalam format PDF resmi yang rapi.',
+      },
+      'legal-checkup': {
+        title: 'Legal Check-Up Mandiri UMKM & Bisnis | Halopengacara.id',
+        desc: 'Diagnostik mandiri 8 poin kesiapan hukum usaha lengkap dengan skor dan checklist prioritas pembenahan.',
+      },
+      'panduan-darurat': {
+        title: 'Survival Kit / Panduan Darurat Hukum | Halopengacara.id',
+        desc: 'Panduan langkah demi langkah menghadapi situasi darurat hukum seperti PHK mendadak dan penipuan online.',
+      },
+      'belajar-hukum': {
+        title: 'Jalur Belajar Hukum Dasar untuk Pemula | Halopengacara.id',
+        desc: 'Pelajari fondasi hukum perdata, pidana, kontrak, dan ketenagakerjaan secara ringkas lengkap dengan kuis pemahaman.',
       },
       quiz: {
         title: 'Kuis Mitos vs Fakta Hukum Indonesia | Halopengacara.id',
@@ -717,6 +747,21 @@ const AppContent: React.FC<AppContentProps> = ({
       case 'direktori-resmi':
         return <OfficialDirectoryPage onBack={() => setCurrentPage('home')} />;
 
+      case 'bantuan-hukum':
+        return <LegalAidCheckerPage onBack={() => setCurrentPage('home')} onNavigate={(page) => handleNavigate(page)} />;
+
+      case 'buat-surat':
+        return <LetterGeneratorPage onBack={() => setCurrentPage('home')} />;
+
+      case 'legal-checkup':
+        return <LegalCheckupPage onBack={() => setCurrentPage('home')} onNavigate={(page) => handleNavigate(page)} />;
+
+      case 'panduan-darurat':
+        return <SurvivalKitPage onBack={() => setCurrentPage('home')} onNavigate={(page) => handleNavigate(page)} />;
+
+      case 'belajar-hukum':
+        return <FoundationsPage onBack={() => setCurrentPage('home')} />;
+
       case 'ai-tools':
         return <AIToolsPage onBack={() => setCurrentPage('home')} />;
 
@@ -1019,7 +1064,7 @@ const AppContent: React.FC<AppContentProps> = ({
         user={user}
         onLogout={handleLogout}
         onOpenSearch={() => setIsGlobalSearchOpen(true)}
-        darkHeader={['glossary', 'articles', 'article-detail', 'about', 'terms', 'privacy', 'pasal', 'calculator', 'ruang-tanya', 'regulasi', 'linimasa', 'yurisprudensi', 'flashcard', 'hierarki-hukum', 'alur-peradilan', 'direktori-resmi', 'ai-tools', 'guides', 'templates', 'quiz', 'category-hub', 'contact', 'ai-hub'].includes(currentPage)}
+        darkHeader={['glossary', 'articles', 'article-detail', 'about', 'terms', 'privacy', 'pasal', 'calculator', 'ruang-tanya', 'regulasi', 'linimasa', 'yurisprudensi', 'flashcard', 'hierarki-hukum', 'alur-peradilan', 'direktori-resmi', 'bantuan-hukum', 'buat-surat', 'legal-checkup', 'panduan-darurat', 'belajar-hukum', 'ai-tools', 'guides', 'templates', 'quiz', 'category-hub', 'contact', 'ai-hub'].includes(currentPage)}
       />
       <main className="flex-grow">{renderPage()}</main>
       <Footer onNavigate={handleNavigate} />
