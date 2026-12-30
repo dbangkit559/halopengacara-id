@@ -52,6 +52,7 @@ export default async function handler(req, res) {
     { loc: `${baseUrl}/belajar-hukum`, lastmod: today, changefreq: 'monthly', priority: '0.8' },
     { loc: `${baseUrl}/kalkulator-properti`, lastmod: today, changefreq: 'monthly', priority: '0.8' },
     { loc: `${baseUrl}/laporan-polisi`, lastmod: today, changefreq: 'monthly', priority: '0.8' },
+    { loc: `${baseUrl}/bandingkan-kontrak`, lastmod: today, changefreq: 'weekly', priority: '0.8' },
     { loc: `${baseUrl}/kuis`, lastmod: today, changefreq: 'weekly', priority: '0.8' },
     { loc: `${baseUrl}/panduan`, lastmod: today, changefreq: 'weekly', priority: '0.9' },
     { loc: `${baseUrl}/contoh-surat`, lastmod: today, changefreq: 'weekly', priority: '0.9' },

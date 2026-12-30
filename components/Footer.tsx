@@ -84,6 +84,7 @@ const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                 <li><button onClick={() => onNavigate('buat-surat')} className="hover:text-gold-300 transition-colors text-left">Buat Draf Surat</button></li>
                 <li><button onClick={() => onNavigate('legal-checkup')} className="hover:text-gold-300 transition-colors text-left">Legal Check-Up</button></li>
                 <li><button onClick={() => onNavigate('ai-tools')} className="hover:text-gold-300 transition-colors text-left">Bahasa Awam &amp; Kronologi</button></li>
+                <li><button onClick={() => onNavigate('bandingkan-kontrak')} className="hover:text-gold-300 transition-colors text-left">Pembanding Kontrak</button></li>
                 <li><button onClick={() => onNavigate('ai-hub')} className="hover:text-gold-300 transition-colors text-left">{t('nav.aiLegalHub')}</button></li>
                 <li><button onClick={() => onNavigate('simulation')} className="hover:text-gold-300 transition-colors text-left">{t('nav.simulasiKasus')}</button></li>
                 {LAWYER_MARKETPLACE_ENABLED && (

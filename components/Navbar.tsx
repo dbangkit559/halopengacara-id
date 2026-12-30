@@ -127,6 +127,7 @@ const Navbar: React.FC<NavbarProps> = ({ onNavigate, pendingBookings = 0, user, 
     { id: 'buat-surat', label: 'Buat Draf Surat', desc: 'Generator surat somasi, bipartit & kuasa ke PDF resmi', icon: <FileText size={16} /> },
     { id: 'legal-checkup', label: 'Legal Check-Up UMKM', desc: 'Diagnostik kesiapan hukum usaha dengan skor & checklist', icon: <ListChecks size={16} /> },
     { id: 'ai-tools', label: 'Bahasa Awam & Kronologi', desc: 'Sederhanakan teks hukum & susun kronologi perkara dengan AI', icon: <FileText size={16} /> },
+    { id: 'bandingkan-kontrak', label: 'Pembanding Kontrak', desc: 'Bandingkan draf kontrak lama vs revisi dengan AI', icon: <FileText size={16} /> },
     { id: 'ai-hub', label: t('nav.aiLegalHub'), desc: t('nav.aiLegalHubDesc'), icon: <Sparkles size={16} /> },
     { id: 'simulation', label: t('nav.simulasiKasus'), desc: t('nav.simulasiKasusDesc'), icon: <Sparkle size={16} /> },
   ];

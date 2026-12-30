@@ -945,3 +945,51 @@ ${rawStory}
   });
   return response.text || 'Tidak ada hasil yang dapat ditampilkan.';
 }
+
+/**
+ * AI Pembanding Klausul Kontrak (Draf Lama vs Draf Revisi).
+ */
+export async function compareContractDrafts(
+  draftA: string,
+  draftB: string,
+  language: AILanguage = 'id'
+): Promise<string> {
+  if (!ai) throw new AIUnavailableError('Fitur AI belum dikonfigurasi.', 'NO_KEY');
+  const prompt = `${LANGUAGE_INSTRUCTION[language]}
+Anda adalah Asisten Halopengacara, asisten literasi hukum Indonesia.
+Tugas Anda: bandingkan dua versi draf kontrak di bawah ini (Draf A = Versi Awal, Draf B = Versi Revisi) secara objektif dan mudah dipahami.
+
+Struktur jawaban (gunakan Markdown rapi):
+### 1. Ringkasan Perubahan Utama
+(poin-poin perubahan paling penting antara Draf A dan Draf B)
+
+### 2. Klausul yang Ditambah / Dihapus / Diubah
+(sebutkan secara jelas perubahannya dan pihak yang terdampak)
+
+### 3. Potensi Risiko Hukum Baru
+(soroti jika revisi menimbulkan beban, denda, pelepasan hak, atau kewajiban sepihak yang lebih berat)
+
+### 4. Rekomendasi Tindak Lanjut Edukatif
+(hal yang sebaiknya ditanyakan atau dinegosiasikan kembali sebelum tanda tangan)
+
+Aturan wajib:
+- DILARANG mengarang nomor pasal atau fakta yang tidak ada dalam draf.
+- Jika merujuk hukum Indonesia, gunakan regulasi terbaru (misalnya UU 27/2026 & PP 35/2021 untuk ketenagakerjaan, KUHPerdata Pasal 1320/1338 untuk kontrak).
+- Akhiri dengan pengingat bahwa hasil ini bersifat edukatif, bukan nasihat hukum resmi.
+
+=== DRAF A (VERSI AWAL) ===
+"""
+${draftA}
+"""
+
+=== DRAF B (VERSI REVISI) ===
+"""
+${draftB}
+"""`;
+
+  const response = await ai.models.generateContent({
+    model: 'gemini-3.5-flash-lite',
+    contents: prompt,
+  });
+  return response.text || 'Tidak ada hasil perbandingan yang dapat ditampilkan.';
+}

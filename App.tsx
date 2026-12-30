@@ -47,6 +47,7 @@ import SurvivalKitPage from './components/SurvivalKitPage';
 import FoundationsPage from './components/FoundationsPage';
 import PropertyTaxCalculatorPage from './components/PropertyTaxCalculatorPage';
 import PoliceReportChecklistPage from './components/PoliceReportChecklistPage';
+import ContractComparePage from './components/ContractComparePage';
 import LegalQuizPage from './components/LegalQuizPage';
 import CategoryHubPage from './components/CategoryHubPage';
 import GlobalSearchModal from './components/GlobalSearchModal';
@@ -62,7 +63,7 @@ type Page =
   | 'services' | 'service-detail' | 'lawyer-detail' | 'articles' | 'article-detail'
   | 'publish-article' | 'consultation-list' | 'consultation-room' | 'simulation'
   | 'about' | 'contact' | 'terms' | 'privacy' | 'lawyer-portal' | 'register-client'
-  | 'glossary' | 'guides' | 'templates' | 'pasal' | 'calculator' | 'ruang-tanya' | 'regulasi' | 'linimasa' | 'yurisprudensi' | 'flashcard' | 'hierarki-hukum' | 'alur-peradilan' | 'direktori-resmi' | 'bantuan-hukum' | 'buat-surat' | 'legal-checkup' | 'panduan-darurat' | 'belajar-hukum' | 'kalkulator-properti' | 'laporan-polisi' | 'ai-tools' | 'quiz' | 'category-hub';
+  | 'glossary' | 'guides' | 'templates' | 'pasal' | 'calculator' | 'ruang-tanya' | 'regulasi' | 'linimasa' | 'yurisprudensi' | 'flashcard' | 'hierarki-hukum' | 'alur-peradilan' | 'direktori-resmi' | 'bantuan-hukum' | 'buat-surat' | 'legal-checkup' | 'panduan-darurat' | 'belajar-hukum' | 'kalkulator-properti' | 'laporan-polisi' | 'bandingkan-kontrak' | 'ai-tools' | 'quiz' | 'category-hub';
 
 type SortOption = 'default' | 'rating-desc';
 
@@ -88,6 +89,7 @@ const PAGE_TO_PATH: Partial<Record<Page, string>> = {
   'belajar-hukum': '/belajar-hukum',
   'kalkulator-properti': '/kalkulator-properti',
   'laporan-polisi': '/laporan-polisi',
+  'bandingkan-kontrak': '/bandingkan-kontrak',
   quiz: '/kuis',
   guides: '/panduan',
   templates: '/contoh-surat',
@@ -124,7 +126,7 @@ const App: React.FC = () => {
     const params = new URLSearchParams(window.location.search);
     const pageParam = params.get('halaman');
     const validPages: Page[] = [
-      'home', 'articles', 'glossary', 'pasal', 'calculator', 'ruang-tanya', 'regulasi', 'linimasa', 'yurisprudensi', 'flashcard', 'hierarki-hukum', 'alur-peradilan', 'direktori-resmi', 'bantuan-hukum', 'buat-surat', 'legal-checkup', 'panduan-darurat', 'belajar-hukum', 'kalkulator-properti', 'laporan-polisi', 'ai-tools', 'quiz', 'guides',
+      'home', 'articles', 'glossary', 'pasal', 'calculator', 'ruang-tanya', 'regulasi', 'linimasa', 'yurisprudensi', 'flashcard', 'hierarki-hukum', 'alur-peradilan', 'direktori-resmi', 'bantuan-hukum', 'buat-surat', 'legal-checkup', 'panduan-darurat', 'belajar-hukum', 'kalkulator-properti', 'laporan-polisi', 'bandingkan-kontrak', 'ai-tools', 'quiz', 'guides',
       'templates', 'category-hub', 'ai-hub', 'simulation', 'about', 'contact', 'terms', 'privacy'
     ];
     if (pageParam && validPages.includes(pageParam as Page)) {
@@ -411,6 +413,10 @@ const App: React.FC = () => {
       'laporan-polisi': {
         title: 'Checklist Bukti & Tahapan Laporan Polisi | Halopengacara.id',
         desc: 'Checklist interaktif bukti yang perlu disiapkan sebelum melapor ke SPKT beserta tahapan penyelidikan, penyidikan, dan SP2HP.',
+      },
+      'bandingkan-kontrak': {
+        title: 'Pembanding Klausul Kontrak AI | Halopengacara.id',
+        desc: 'Bandingkan dua versi draf kontrak untuk menyoroti perubahan klausul dan potensi risiko hukum barunya.',
       },
       quiz: {
         title: 'Kuis Mitos vs Fakta Hukum Indonesia | Halopengacara.id',
@@ -780,6 +786,9 @@ const AppContent: React.FC<AppContentProps> = ({
       case 'laporan-polisi':
         return <PoliceReportChecklistPage onBack={() => setCurrentPage('home')} onNavigate={(page) => handleNavigate(page)} />;
 
+      case 'bandingkan-kontrak':
+        return <ContractComparePage onBack={() => setCurrentPage('home')} />;
+
       case 'ai-tools':
         return <AIToolsPage onBack={() => setCurrentPage('home')} />;
 
@@ -1082,7 +1091,7 @@ const AppContent: React.FC<AppContentProps> = ({
         user={user}
         onLogout={handleLogout}
         onOpenSearch={() => setIsGlobalSearchOpen(true)}
-        darkHeader={['glossary', 'articles', 'article-detail', 'about', 'terms', 'privacy', 'pasal', 'calculator', 'ruang-tanya', 'regulasi', 'linimasa', 'yurisprudensi', 'flashcard', 'hierarki-hukum', 'alur-peradilan', 'direktori-resmi', 'bantuan-hukum', 'buat-surat', 'legal-checkup', 'panduan-darurat', 'belajar-hukum', 'kalkulator-properti', 'laporan-polisi', 'ai-tools', 'guides', 'templates', 'quiz', 'category-hub', 'contact', 'ai-hub'].includes(currentPage)}
+        darkHeader={['glossary', 'articles', 'article-detail', 'about', 'terms', 'privacy', 'pasal', 'calculator', 'ruang-tanya', 'regulasi', 'linimasa', 'yurisprudensi', 'flashcard', 'hierarki-hukum', 'alur-peradilan', 'direktori-resmi', 'bantuan-hukum', 'buat-surat', 'legal-checkup', 'panduan-darurat', 'belajar-hukum', 'kalkulator-properti', 'laporan-polisi', 'bandingkan-kontrak', 'ai-tools', 'guides', 'templates', 'quiz', 'category-hub', 'contact', 'ai-hub'].includes(currentPage)}
       />
       <main className="flex-grow">{renderPage()}</main>
       <Footer onNavigate={handleNavigate} />
