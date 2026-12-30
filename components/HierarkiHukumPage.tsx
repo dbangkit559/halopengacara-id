@@ -25,7 +25,7 @@ interface HierarchyLevel {
   material: string;
   reviewForum: string;
   examples: string[];
-  widthPercent: number;
+  widthClass: string;
   colorClass: string;
   activeClass: string;
 }
@@ -46,7 +46,7 @@ const LEVELS: HierarchyLevel[] = [
       'Pasal 28D ayat (1): Hak atas pengakuan, jaminan, perlindungan, dan kepastian hukum yang adil.',
       'Pasal 24 ayat (2): Kekuasaan kehakiman dilakukan oleh Mahkamah Agung dan Mahkamah Konstitusi.',
     ],
-    widthPercent: 34,
+    widthClass: 'w-full sm:w-[38%]',
     colorClass: 'bg-[#071936] text-gold-300 border-[#C9A15A]/50',
     activeClass: 'bg-[#C9A15A] text-[#071936] border-[#E8CA86] shadow-xl scale-[1.03]',
   },
@@ -64,7 +64,7 @@ const LEVELS: HierarchyLevel[] = [
       'Tap MPR No. XI/MPR/1998 tentang Penyelenggara Negara yang Bersih dan Bebas KKN.',
       'Tap MPR No. IX/MPR/2001 tentang Pembaruan Agraria dan Pengelolaan Sumber Daya Alam.',
     ],
-    widthPercent: 45,
+    widthClass: 'w-full sm:w-[48%]',
     colorClass: 'bg-[#0B2D6B] text-ivory-50 border-white/20',
     activeClass: 'bg-[#C9A15A] text-[#071936] border-[#E8CA86] shadow-xl scale-[1.03]',
   },
@@ -83,7 +83,7 @@ const LEVELS: HierarchyLevel[] = [
       'UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi (UU PDP).',
       'UU No. 6 Tahun 2023 tentang Penetapan Perppu Cipta Kerja menjadi UU.',
     ],
-    widthPercent: 56,
+    widthClass: 'w-full sm:w-[58%]',
     colorClass: 'bg-[#123A82] text-ivory-50 border-white/20',
     activeClass: 'bg-[#C9A15A] text-[#071936] border-[#E8CA86] shadow-xl scale-[1.03]',
   },
@@ -102,7 +102,7 @@ const LEVELS: HierarchyLevel[] = [
       'PP No. 24 Tahun 1997 tentang Pendaftaran Tanah.',
       'PP No. 8 Tahun 2021 tentang Modal Dasar Perseroan.',
     ],
-    widthPercent: 67,
+    widthClass: 'w-full sm:w-[68%]',
     colorClass: 'bg-[#1B499B] text-ivory-50 border-white/20',
     activeClass: 'bg-[#C9A15A] text-[#071936] border-[#E8CA86] shadow-xl scale-[1.03]',
   },
@@ -120,7 +120,7 @@ const LEVELS: HierarchyLevel[] = [
       'Perpres tentang pengadaan barang dan jasa pemerintah.',
       'Perpres tentang percepatan layanan publik atau program strategis nasional.',
     ],
-    widthPercent: 78,
+    widthClass: 'w-full sm:w-[78%]',
     colorClass: 'bg-[#2559B5] text-ivory-50 border-white/20',
     activeClass: 'bg-[#C9A15A] text-[#071936] border-[#E8CA86] shadow-xl scale-[1.03]',
   },
@@ -138,7 +138,7 @@ const LEVELS: HierarchyLevel[] = [
       'Perda Provinsi tentang Pajak Daerah dan Retribusi Daerah.',
       'Perda Provinsi tentang Rencana Tata Ruang Wilayah (RTRW) Provinsi.',
     ],
-    widthPercent: 89,
+    widthClass: 'w-full sm:w-[89%]',
     colorClass: 'bg-[#3168C8] text-ivory-50 border-white/20',
     activeClass: 'bg-[#C9A15A] text-[#071936] border-[#E8CA86] shadow-xl scale-[1.03]',
   },
@@ -156,7 +156,7 @@ const LEVELS: HierarchyLevel[] = [
       'Perda Kabupaten/Kota tentang Ketertiban Umum dan Ketenteraman Masyarakat.',
       'Perda Kota tentang Kawasan Tanpa Rokok (KTR).',
     ],
-    widthPercent: 100,
+    widthClass: 'w-full sm:w-full',
     colorClass: 'bg-[#3F78D8] text-ivory-50 border-white/20',
     activeClass: 'bg-[#C9A15A] text-[#071936] border-[#E8CA86] shadow-xl scale-[1.03]',
   },
@@ -238,8 +238,7 @@ const HierarkiHukumPage: React.FC<HierarkiHukumPageProps> = ({ onBack }) => {
                       key={lvl.rank}
                       type="button"
                       onClick={() => setSelected(lvl)}
-                      style={{ width: `${lvl.widthPercent}%` }}
-                      className={`min-w-[200px] sm:min-w-[220px] px-4 py-3.5 rounded-2xl border-2 text-center transition-all duration-200 flex items-center justify-center gap-2.5 cursor-pointer ${
+                      className={`${lvl.widthClass} px-4 py-3.5 rounded-2xl border-2 text-center transition-all duration-200 flex items-center justify-center gap-2.5 cursor-pointer ${
                         active ? lvl.activeClass : `${lvl.colorClass} hover:opacity-95 hover:scale-[1.01]`
                       }`}
                     >
