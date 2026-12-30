@@ -598,9 +598,9 @@ export const PRIVACY: Record<Language, LegalDoc> = {
         ],
       },
       {
-        title: '3. Pemrosesan oleh AI (Google Gemini)',
+        title: '3. Pemrosesan oleh Teknologi AI',
         body: [
-          'Fitur analisis dokumen, simulasi kasus, dan tanya-jawab memakai API Google Gemini. Teks yang Anda kirim diproses oleh penyedia tersebut untuk menghasilkan keluaran.',
+          'Fitur analisis dokumen, simulasi kasus, dan tanya-jawab diproses menggunakan layanan kecerdasan buatan (AI) pihak ketiga untuk menghasilkan keluaran edukatif.',
           'Karena itu, hindari memasukkan nama lengkap, nomor identitas, atau informasi rahasia pihak lain ke dalam fitur AI. Gunakan anonimisasi seperlunya.',
         ],
       },
@@ -683,9 +683,9 @@ export const PRIVACY: Record<Language, LegalDoc> = {
         ],
       },
       {
-        title: '3. AI Processing (Google Gemini)',
+        title: '3. AI Processing',
         body: [
-          'Document analysis, case simulation, and Q&A features use the Google Gemini API. Text you submit is processed by that provider to generate output.',
+          'Document analysis, case simulation, and Q&A features are processed using third-party artificial intelligence (AI) services to generate educational output.',
           'For that reason, avoid entering full names, ID numbers, or other people’s confidential information into AI features. Anonymise where necessary.',
         ],
       },
@@ -765,9 +765,9 @@ export const PRIVACY: Record<Language, LegalDoc> = {
         ],
       },
       {
-        title: '3. AI 处理（Google Gemini）',
+        title: '3. AI 处理',
         body: [
-          '文件分析、案例模拟与问答功能使用 Google Gemini API。你提交的文本由该提供方处理以生成输出。',
+          '文件分析、案例模拟与问答功能使用第三方人工智能（AI）服务处理，以生成教育参考内容。',
           '因此，请避免在 AI 功能中输入全名、证件号码或他人的机密信息。必要时请先做匿名化处理。',
         ],
       },
