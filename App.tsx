@@ -39,6 +39,7 @@ import FlashcardPage from './components/FlashcardPage';
 import HierarkiHukumPage from './components/HierarkiHukumPage';
 import AlurPeradilanPage from './components/AlurPeradilanPage';
 import AIToolsPage from './components/AIToolsPage';
+import OfficialDirectoryPage from './components/OfficialDirectoryPage';
 import LegalQuizPage from './components/LegalQuizPage';
 import CategoryHubPage from './components/CategoryHubPage';
 import GlobalSearchModal from './components/GlobalSearchModal';
@@ -54,7 +55,7 @@ type Page =
   | 'services' | 'service-detail' | 'lawyer-detail' | 'articles' | 'article-detail'
   | 'publish-article' | 'consultation-list' | 'consultation-room' | 'simulation'
   | 'about' | 'contact' | 'terms' | 'privacy' | 'lawyer-portal' | 'register-client'
-  | 'glossary' | 'guides' | 'templates' | 'pasal' | 'calculator' | 'ruang-tanya' | 'regulasi' | 'linimasa' | 'yurisprudensi' | 'flashcard' | 'hierarki-hukum' | 'alur-peradilan' | 'ai-tools' | 'quiz' | 'category-hub';
+  | 'glossary' | 'guides' | 'templates' | 'pasal' | 'calculator' | 'ruang-tanya' | 'regulasi' | 'linimasa' | 'yurisprudensi' | 'flashcard' | 'hierarki-hukum' | 'alur-peradilan' | 'direktori-resmi' | 'ai-tools' | 'quiz' | 'category-hub';
 
 type SortOption = 'default' | 'rating-desc';
 
@@ -72,6 +73,7 @@ const PAGE_TO_PATH: Partial<Record<Page, string>> = {
   flashcard: '/flashcard',
   'hierarki-hukum': '/hierarki-hukum',
   'alur-peradilan': '/alur-peradilan',
+  'direktori-resmi': '/direktori-resmi',
   quiz: '/kuis',
   guides: '/panduan',
   templates: '/contoh-surat',
@@ -108,7 +110,7 @@ const App: React.FC = () => {
     const params = new URLSearchParams(window.location.search);
     const pageParam = params.get('halaman');
     const validPages: Page[] = [
-      'home', 'articles', 'glossary', 'pasal', 'calculator', 'ruang-tanya', 'regulasi', 'linimasa', 'yurisprudensi', 'flashcard', 'hierarki-hukum', 'alur-peradilan', 'ai-tools', 'quiz', 'guides',
+      'home', 'articles', 'glossary', 'pasal', 'calculator', 'ruang-tanya', 'regulasi', 'linimasa', 'yurisprudensi', 'flashcard', 'hierarki-hukum', 'alur-peradilan', 'direktori-resmi', 'ai-tools', 'quiz', 'guides',
       'templates', 'category-hub', 'ai-hub', 'simulation', 'about', 'contact', 'terms', 'privacy'
     ];
     if (pageParam && validPages.includes(pageParam as Page)) {
@@ -363,6 +365,10 @@ const App: React.FC = () => {
       'alur-peradilan': {
         title: 'Peta & Alur Peradilan di Indonesia | Halopengacara.id',
         desc: 'Mengenal 4 lingkungan peradilan di bawah Mahkamah Agung serta alur upaya hukum dari tingkat pertama hingga Peninjauan Kembali (PK).',
+      },
+      'direktori-resmi': {
+        title: 'Direktori Lembaga Hukum & Kanal Resmi Indonesia | Halopengacara.id',
+        desc: 'Daftar tautan resmi BPHN/LBH, Ombudsman, Komnas HAM, OJK, CekRekening, YLKI, Kemnaker, BPJS TK, BPN, DJKI, OSS, DJP, JDIH BPK, MK, dan MA.',
       },
       quiz: {
         title: 'Kuis Mitos vs Fakta Hukum Indonesia | Halopengacara.id',
@@ -708,6 +714,9 @@ const AppContent: React.FC<AppContentProps> = ({
       case 'hierarki-hukum':
         return <HierarkiHukumPage onBack={() => setCurrentPage('home')} />;
 
+      case 'direktori-resmi':
+        return <OfficialDirectoryPage onBack={() => setCurrentPage('home')} />;
+
       case 'ai-tools':
         return <AIToolsPage onBack={() => setCurrentPage('home')} />;
 
@@ -1010,7 +1019,7 @@ const AppContent: React.FC<AppContentProps> = ({
         user={user}
         onLogout={handleLogout}
         onOpenSearch={() => setIsGlobalSearchOpen(true)}
-        darkHeader={['glossary', 'articles', 'article-detail', 'about', 'terms', 'privacy', 'pasal', 'calculator', 'ruang-tanya', 'regulasi', 'linimasa', 'yurisprudensi', 'flashcard', 'hierarki-hukum', 'alur-peradilan', 'ai-tools', 'guides', 'templates', 'quiz', 'category-hub', 'contact', 'ai-hub'].includes(currentPage)}
+        darkHeader={['glossary', 'articles', 'article-detail', 'about', 'terms', 'privacy', 'pasal', 'calculator', 'ruang-tanya', 'regulasi', 'linimasa', 'yurisprudensi', 'flashcard', 'hierarki-hukum', 'alur-peradilan', 'direktori-resmi', 'ai-tools', 'guides', 'templates', 'quiz', 'category-hub', 'contact', 'ai-hub'].includes(currentPage)}
       />
       <main className="flex-grow">{renderPage()}</main>
       <Footer onNavigate={handleNavigate} />
