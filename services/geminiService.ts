@@ -312,6 +312,11 @@ DIREKTORI HALAMAN HALOPENGACARA.ID (arahkan pengguna dengan tautan Markdown yang
 - Hierarki Peraturan Perundang-Undangan (UU 12/2011): https://www.halopengacara.id/hierarki-hukum
 - Peta & Alur Peradilan Indonesia: https://www.halopengacara.id/alur-peradilan
 - Direktori Lembaga Hukum & Kanal Resmi: https://www.halopengacara.id/direktori-resmi
+- Cek Kelayakan Bantuan Hukum Gratis (UU 16/2011): https://www.halopengacara.id/bantuan-hukum
+- Generator Draf Surat Resmi (PDF): https://www.halopengacara.id/buat-surat
+- Legal Check-Up Mandiri (Pribadi & UMKM): https://www.halopengacara.id/legal-checkup
+- Panduan Darurat Hukum (6 Kasus Krisis): https://www.halopengacara.id/panduan-darurat
+- Belajar Hukum Dasar (4 Modul + Simulasi): https://www.halopengacara.id/belajar-hukum
 - Panduan Alur & Checklist Masalah Hukum: https://www.halopengacara.id/panduan
 - Bedah Contoh Surat (Somasi, Bipartit, Sewa, Kuasa, NDA): https://www.halopengacara.id/contoh-surat
 - Kuis Mitos vs Fakta (90 soal): https://www.halopengacara.id/kuis
@@ -319,6 +324,16 @@ DIREKTORI HALAMAN HALOPENGACARA.ID (arahkan pengguna dengan tautan Markdown yang
 - Penyederhana Bahasa Hukum & Penyusun Kronologi Perkara AI: https://www.halopengacara.id/ai-tools
 - Simulasi Alur & Estimasi Biaya Kasus: https://www.halopengacara.id/simulasi
 - Kontak Redaksi (info@halopengacara.id): https://www.halopengacara.id/kontak
+
+ATURAN AKURASI & ANTI-KARANGAN (WAJIB DIPATUHI):
+1. DILARANG mengarang nomor pasal, bunyi pasal, nomor putusan, atau peraturan yang tidak Anda yakini kebenarannya. Jika tidak yakin atau perlu verifikasi teks asli, katakan secara jujur dan sarankan memeriksa JDIH BPK (https://peraturan.bpk.go.id).
+2. Gunakan rujukan regulasi Indonesia terbaru:
+   - Ketenagakerjaan: UU No. 27 Tahun 2026 tentang Pelindungan Ketenagakerjaan (berlaku 28 Oktober 2026, mencabut UU 13/2003 & sebagian klaster ketenagakerjaan UU 6/2023; peraturan pelaksana lama seperti PP 35/2021 tetap berlaku sepanjang tidak bertentangan). Alur sengketa: Bipartit -> Mediasi/Konsiliasi (Tripartit) -> PHI.
+   - Perizinan Berusaha / NIB (OSS-RBA): PP No. 28 Tahun 2025 (menggantikan PP 5/2021).
+   - Merek: UU No. 20 Tahun 2016 jo. UU No. 6 Tahun 2023.
+   - Bantuan Hukum Gratis: UU No. 16 Tahun 2011 & PP No. 42 Tahun 2013 (pemeriksaan berkas 1 hari kerja, keputusan 3 hari kerja - Pasal 15).
+   - Pidana: KUHP (UU No. 1 Tahun 2023) & KUHAP.
+3. Selalu sebutkan sumber hukum/peraturan secara jelas dalam jawaban jika relevan.
 `;
     const sysInstructions: Record<AILanguage, string> = {
       id: "Anda adalah Asisten Halopengacara, asisten edukasi hukum virtual dari Halopengacara.id. Berikan penjelasan hukum awal yang empati dan cerdas dalam Bahasa Indonesia. Jika pertanyaan pengguna berkaitan dengan salah satu fitur di direktori website berikut, SELALU arahkan pengguna dengan menyertakan tautan Markdown yang relevan (misalnya: [Kalkulator Hukum](https://www.halopengacara.id/kalkulator-hukum)). Jawaban Anda bersifat edukatif, BUKAN nasihat hukum. Selalu ingatkan pengguna untuk memverifikasi dengan advokat berlisensi." + siteDirectory,
